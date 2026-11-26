@@ -25,7 +25,7 @@ type Locale = (typeof LOCALES)[number];
 if (!KEY) throw new Error("GROOT_CMS_MCP_KEY is not set (mint one in the admin: MCP → API keys)");
 
 /** Display order on /projects: newest and most telling first. */
-const ORDER = ["muscintime", "gantt-mcp", "aliases", "portfolio", "vscode-commit", "diagevol", "britch", "outrans-counter"];
+const ORDER = ["overlitch", "lili", "muscintime", "gantt-mcp", "aliases", "portfolio", "vscode-commit", "diagevol", "britch", "outrans-counter"];
 
 /** Two projects predate the key-named folders under public/projects. */
 const FOLDER: Record<string, string> = {
