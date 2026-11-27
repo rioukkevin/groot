@@ -66,6 +66,7 @@ export const CONTACT_STEPS: readonly ContactStep[] = [
     question: "What kind of project do you have in mind?",
     perRow: 3,
     options: [
+      { value: "Permanent role (CDI)", label: "Permanent role", hint: "CDI · joining your team", icon: "∞" },
       { value: "Web application", label: "Web application", hint: "fullstack, front to deploy", icon: "</>" },
       { value: "Mobile application", label: "Mobile app", hint: "React Native · Expo", icon: "[·]" },
       { value: "Architecture & consulting", label: "Architecture", hint: "consulting · direction", icon: "◈" },
@@ -196,7 +197,8 @@ export function missingRequired(answers: ContactAnswers): ContactKey[] {
  * too; trusting the CMS for that would put validation behind an editor. Only
  * the words come from the CMS: the group, the question, the field label, and
  * each option's label and hint. Option *values* stay in code as well, so a
- * translated label never changes what gets emailed.
+ * translated label never changes what gets emailed; a CMS option whose value
+ * the code does not know is ignored.
  */
 export function localizeSteps(
   cms: {
@@ -223,8 +225,10 @@ export function localizeSteps(
     }
     return {
       ...base,
-      options: base.options.map((o, i) => {
-        const to = t.options[i];
+      // Matched by value, not position: an option added or reordered on
+      // either side must never put one option's words on another's value.
+      options: base.options.map((o) => {
+        const to = t.options.find((x) => x.value === o.value);
         return to
           ? { ...o, label: to.label || o.label, hint: to.hint || o.hint }
           : o;

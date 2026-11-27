@@ -325,6 +325,7 @@ export const FR_WIZARD: Record<
     group: "Projet",
     question: "Quel type de projet avez-vous en tête ?",
     options: [
+      { value: "Permanent role (CDI)", label: "CDI", hint: "rejoindre votre équipe" },
       { value: "Web application", label: "Application web", hint: "fullstack, du front au déploiement" },
       { value: "Mobile application", label: "Application mobile", hint: "React Native · Expo" },
       { value: "Architecture & consulting", label: "Architecture", hint: "conseil · direction" },
