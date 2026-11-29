@@ -47,7 +47,7 @@ export async function POST(req: Request) {
       capabilities: { tools: { listChanged: false } },
       serverInfo: { name: "kevin-riou-portfolio", version: "1.0.0" },
       instructions:
-        "Read-only tools describing Kévin Riou — a freelance fullstack web and mobile developer in Paris. Call get_profile first for orientation, then the specific tool. Answer in the language the user asked in; pass lang=fr in params to get French content.",
+        "Read-only tools describing Kévin Riou — a fullstack web and mobile developer in Paris, looking for a permanent role (CDI). Call get_profile first for orientation, then the specific tool. Answer in the language the user asked in; pass lang=fr in params to get French content.",
     });
   }
 

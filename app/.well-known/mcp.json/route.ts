@@ -10,7 +10,7 @@ export function GET() {
     {
       name: "kevin-riou-portfolio",
       description:
-        "Read-only tools describing Kévin Riou, freelance fullstack web and mobile developer, Paris.",
+        "Read-only tools describing Kévin Riou, fullstack web and mobile developer, Paris, looking for a permanent role (CDI).",
       version: "1.0.0",
       protocolVersion: "2024-11-05",
       endpoints: { jsonrpc: `${SITE_URL}/api/portfolio-mcp` },

@@ -18,9 +18,9 @@ export const EN_VOICED: Record<string, Voiced> = {
     terse: "Side projects. Client work is under /roles.",
   },
   about: {
-    warm: "I'm Kévin — fullstack web and mobile developer, freelance, in Paris. I run Nareli.\n\nNine years in — a cooperative, a food manufacturer, a SaaS, a Swiss sensor company, and now the teams that hire Nareli — the job has stayed the same: be the one person who owns the architecture, the interface, the deploy, and the call when it breaks. Lately that meant rebuilding Muscintime's Shopify store for its new brand, and shipping tools of my own: Gantt MCP, which plans a project from a conversation, and Localhost Aliases, which gives every dev server a name.\n\nI work with AI the way I'd work with a strong junior: it writes a lot, I review everything, and I stay accountable for what ships.",
-    brief: "Kévin — fullstack web and mobile, freelance, Paris. I run Nareli. Nine years of being the one person who owns the whole thing, architecture to support call; lately Muscintime's Shopify rebuild, Gantt MCP and Localhost Aliases. AI-assisted, human-reviewed.",
-    terse: "Kévin Riou. Fullstack web & mobile, freelance, Paris. Nareli. Nine years, whole stack. Ships with AI, reviews everything.",
+    warm: "I'm Kévin — fullstack web and mobile developer in Paris, looking for a permanent role. I run Nareli.\n\nNine years in — a cooperative, a food manufacturer, a SaaS, a Swiss sensor company, and now the teams that hire Nareli — the job has stayed the same: be the one person who owns the architecture, the interface, the deploy, and the call when it breaks. Lately that meant rebuilding Muscintime's Shopify store for its new brand, and shipping tools of my own: Gantt MCP, which plans a project from a conversation, and Localhost Aliases, which gives every dev server a name.\n\nI work with AI the way I'd work with a strong junior: it writes a lot, I review everything, and I stay accountable for what ships.",
+    brief: "Kévin — fullstack web and mobile, Paris, looking for a permanent role (CDI). I run Nareli. Nine years of being the one person who owns the whole thing, architecture to support call; lately Muscintime's Shopify rebuild, Gantt MCP and Localhost Aliases. AI-assisted, human-reviewed.",
+    terse: "Kévin Riou. Fullstack web & mobile, Paris. Looking for a CDI. Nareli. Nine years, whole stack. Ships with AI, reviews everything.",
   },
   skills: {
     warm: "The part of the job that isn't typing. Nine years across a cooperative, a manufacturer, a SaaS and a sensor company taught me more about people than about frameworks.",
@@ -70,7 +70,7 @@ export const EN_VOICED: Record<string, Voiced> = {
   intro: {
     warm: "Hey — I'm Kévin. This is my portfolio, but it runs like a shell, so you drive it.\n\nType a command or just ask a question in plain words. /roles is the usual first stop; /now tells you whether I'm free.",
     brief: "Hey — I'm Kévin. A portfolio that runs like a shell, so you drive it.\n\nType a command or ask a question in plain words. /roles is the usual first stop; /now says whether I'm free.",
-    terse: "Kévin Riou. Fullstack web and mobile developer, freelance.\nType a command or a question. /help lists everything.",
+    terse: "Kévin Riou. Fullstack web and mobile developer, looking for a permanent role.\nType a command or a question. /help lists everything.",
   },
   help: {
     warm: "Everything I can pull up is below. Plain questions work too — try \"are you free in September?\" or \"what do you charge?\".",

@@ -214,10 +214,10 @@ export const FR_EDUCATION: Record<string, string> = {
 };
 
 export const FR_SITE = {
-  tagline: "fullstack web & mobile, freelance",
+  tagline: "fullstack web & mobile, en recherche de CDI",
   location: "Paris, France",
   about:
-    "Développeur web et mobile fullstack, freelance, basé à Paris. Je dirige Nareli.",
+    "Développeur web et mobile fullstack, basé à Paris, à la recherche d'un CDI. Je dirige Nareli.",
   headline: "Disponible à partir de mi-septembre 2026.",
   contactFooter: "Paris, France · CET · français, anglais",
   nowRows: [
@@ -261,7 +261,7 @@ export const FR_SITE = {
     ["forfait", "quand le périmètre est assez clair pour être honnête"],
   ] as [string, string][],
   resume: [
-    "KÉVIN RIOU — DÉVELOPPEUR WEB & MOBILE FULLSTACK (FREELANCE)",
+    "KÉVIN RIOU — DÉVELOPPEUR WEB & MOBILE FULLSTACK",
     "Paris, France · kevin@nare.li · github.com/rioukkevin · in/kevinatooof",
     "",
     "EXPÉRIENCE",
@@ -395,12 +395,12 @@ export const FR_VOICED: Record<string, { warm: string; brief: string; terse: str
   intro: {
     warm: "Salut — moi c'est Kévin. C'est mon portfolio, mais il fonctionne comme un shell : c'est vous qui le pilotez.\n\nTapez une commande, ou posez simplement une question. /roles est le premier arrêt habituel ; /now vous dit si je suis disponible.",
     brief: "Salut — moi c'est Kévin. Un portfolio qui fonctionne comme un shell, c'est vous qui le pilotez.\n\nTapez une commande ou posez une question. /roles est le premier arrêt habituel ; /now dit si je suis libre.",
-    terse: "Kévin Riou. Développeur web et mobile fullstack, freelance.\nUne commande ou une question. /help liste tout.",
+    terse: "Kévin Riou. Développeur web et mobile fullstack, à la recherche d'un CDI.\nUne commande ou une question. /help liste tout.",
   },
   about: {
-    warm: "Je m'appelle Kévin — développeur web et mobile fullstack, freelance, à Paris. Je dirige Nareli.\n\nNeuf ans plus tard — une coopérative, un industriel agroalimentaire, un SaaS, une société suisse de capteurs, et aujourd'hui les équipes qui font appel à Nareli — le métier n'a pas changé : être la personne qui porte l'architecture, l'interface, le déploiement et l'appel quand ça casse. Dernièrement : la refonte de la boutique Shopify de Muscintime pour sa nouvelle marque, et des outils à moi — Gantt MCP, qui planifie un projet à partir d'une conversation, et Localhost Aliases, qui donne un nom à chaque serveur de dev.\n\nJe travaille avec l'IA comme avec un bon junior : elle écrit beaucoup, je relis tout, et je reste responsable de ce qui part en production.",
-    brief: "Kévin — fullstack web et mobile, freelance, Paris. Je dirige Nareli. Neuf ans à être la personne qui porte l'ensemble, de l'architecture à l'appel de support ; dernièrement la refonte Shopify de Muscintime, Gantt MCP et Localhost Aliases. Assisté par l'IA, relu par moi.",
-    terse: "Kévin Riou. Fullstack web & mobile, freelance, Paris. Nareli. Neuf ans, toute la stack. Livre avec l'IA, relit tout.",
+    warm: "Je m'appelle Kévin — développeur web et mobile fullstack à Paris, à la recherche d'un CDI. Je dirige Nareli.\n\nNeuf ans plus tard — une coopérative, un industriel agroalimentaire, un SaaS, une société suisse de capteurs, et aujourd'hui les équipes qui font appel à Nareli — le métier n'a pas changé : être la personne qui porte l'architecture, l'interface, le déploiement et l'appel quand ça casse. Dernièrement : la refonte de la boutique Shopify de Muscintime pour sa nouvelle marque, et des outils à moi — Gantt MCP, qui planifie un projet à partir d'une conversation, et Localhost Aliases, qui donne un nom à chaque serveur de dev.\n\nJe travaille avec l'IA comme avec un bon junior : elle écrit beaucoup, je relis tout, et je reste responsable de ce qui part en production.",
+    brief: "Kévin — fullstack web et mobile, Paris, à la recherche d'un CDI. Je dirige Nareli. Neuf ans à être la personne qui porte l'ensemble, de l'architecture à l'appel de support ; dernièrement la refonte Shopify de Muscintime, Gantt MCP et Localhost Aliases. Assisté par l'IA, relu par moi.",
+    terse: "Kévin Riou. Fullstack web & mobile, Paris. En recherche de CDI. Nareli. Neuf ans, toute la stack. Livre avec l'IA, relit tout.",
   },
   help: {
     warm: "Tout ce que je peux afficher est ci-dessous. Les questions en langage courant fonctionnent aussi — essayez « êtes-vous libre en septembre ? » ou « quels sont vos tarifs ? ».",

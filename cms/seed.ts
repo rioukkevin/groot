@@ -231,10 +231,10 @@ const seed = async () => {
     locale,
     data: {
       name: "Kévin Riou",
-      tagline: "fullstack web & mobile, freelance",
+      tagline: "fullstack web & mobile, open to a permanent role",
       location: "Paris, France",
       about:
-        "Fullstack web and mobile developer, freelance, based in Paris. Runs Nareli.",
+        "Fullstack web and mobile developer, based in Paris, looking for a permanent role (CDI). Runs Nareli.",
       headline: data.nowHeadline,
       nowRows: data.now.map((r) => ({
         num: r.num,

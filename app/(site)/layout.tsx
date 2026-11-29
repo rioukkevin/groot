@@ -29,7 +29,7 @@ const jetbrainsMono = localFont({
 export const metadata: Metadata = {
   title: "kr — portfolio shell",
   description:
-    "Kévin Riou · fullstack web and mobile developer, freelance, Paris. A portfolio you drive like a terminal.",
+    "Kévin Riou · fullstack web and mobile developer, Paris, open to a permanent role. A portfolio you drive like a terminal.",
 };
 
 export const viewport: Viewport = {

@@ -445,7 +445,7 @@ export const NOW_HEADLINE: string =
   NOW_ROWS.find((r) => r.sign === "+" && r.text.trim())?.text ?? "";
 
 export const RESUME_TXT: string = [
-  "KÉVIN RIOU — FULLSTACK WEB & MOBILE DEVELOPER (FREELANCE)",
+  "KÉVIN RIOU — FULLSTACK WEB & MOBILE DEVELOPER",
   "Paris, France · kevin@nare.li · github.com/rioukkevin · in/kevinatooof",
   "",
   "EXPERIENCE",
