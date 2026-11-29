@@ -1,6 +1,6 @@
 import { llmsTxt } from "@/lib/llms";
-import { getShellContent } from "@/lib/terminal/cms";
-import { isLocale } from "@/lib/terminal/locale";
+import { getShellContent } from "@/shared/content/cms";
+import { isLocale } from "@/shared/content/locale";
 
 /**
  * /llms.txt — the convention for handing a language model a clean read of a

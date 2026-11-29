@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 
-import { LOCALE_COOKIE, isLocale, pickLocale } from "@/lib/terminal/locale";
+import { LOCALE_COOKIE, isLocale, pickLocale } from "@/shared/content/locale";
 
 import type { NextRequest } from "next/server";
 

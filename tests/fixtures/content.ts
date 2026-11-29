@@ -1,10 +1,10 @@
 import { readFileSync } from "node:fs";
 
-import { hydrate } from "@/lib/terminal/shell-content";
+import { hydrate } from "@/shared/content/shell-content";
 
-import type { CommandContext } from "@/lib/terminal/commands";
-import type { Locale } from "@/lib/terminal/locale";
-import type { ShellContent, ShellContentData } from "@/lib/terminal/shell-content";
+import type { CommandContext } from "@/experiences/terminal/lib/commands";
+import type { Locale } from "@/shared/content/locale";
+import type { ShellContent, ShellContentData } from "@/shared/content/shell-content";
 
 /**
  * The shell's content as the tests see it: the exported snapshot in
@@ -75,9 +75,9 @@ export function contextFor(locale: Locale): CommandContext {
   return {
     content: contentFor(locale),
     cols: 100,
+  touch: false,
   theme: "green",
     voice: "warm",
-    photoGap: 3,
     setTheme: () => {},
     setVoice: () => {},
   };

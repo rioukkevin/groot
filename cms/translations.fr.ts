@@ -300,7 +300,6 @@ export const FR_COMMANDS: Record<string, string> = {
   "/stack": "compétences techniques, IA comprise · alias /techs",
   "/email": "juste l'adresse, rien d'autre",
   "/now": "ce qui a changé ce mois-ci (diff)",
-  "/photos": "travaux, écrans, logos",
   "/rates": "tarifs journaliers et comment je chiffre",
   "/contact": "email, github, linkedin",
   "/resume": "télécharger le CV (PDF)",
@@ -436,11 +435,6 @@ export const FR_VOICED: Record<string, { warm: string; brief: string; terse: str
     warm: "Version courte : je suis libre à partir de mi-septembre, et le travail du moment c'est Nareli — des développements fullstack et mobile pour de petites équipes.",
     brief: "Libre à partir de mi-septembre. Le travail du moment, c'est Nareli — fullstack et mobile pour de petites équipes.",
     terse: "Libre à partir de mi-septembre. En cours : missions Nareli.",
-  },
-  photos: {
-    warm: "Chaque bloc est un curseur de terminal, de la même taille que celui qui clignote sous l'invite. Les couleurs viennent directement de l'image. Survolez, et les blocs se dissolvent dans la photographie.",
-    brief: "Un bloc de la taille d'un curseur par cellule, couleurs prises sur l'image. Au survol, les blocs se dissolvent dans la photo.",
-    terse: "Un bloc-curseur par cellule, couleurs d'origine. Survol pour la photo.",
   },
   noMatch: {
     warm: "Pas de réponse toute prête pour celle-là — écrivez-moi et vous en aurez une vraie. En attendant, voici ce que j'ai :",

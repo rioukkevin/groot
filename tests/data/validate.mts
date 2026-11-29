@@ -27,7 +27,7 @@ const THEMES = new Set(["green", "ember", "ice", "plum", "mono", "paper", "white
 const VOICES = new Set(["warm", "brief", "terse"]);
 const RATES = new Set(["development", "management", "consulting", "fixed"]);
 const CHANNELS = new Set(["email", "linkedin", "github"]);
-const LASTS = new Set(["/about", "/now", "/rates", "/contact", "/email", "/stack", "/skills", "/education", "/projects", "/roles", "/project britch", "/help", "/photos", "/resume", "/theme", "/voice"]);
+const LASTS = new Set(["/about", "/now", "/rates", "/contact", "/email", "/stack", "/skills", "/education", "/projects", "/roles", "/project britch", "/help", "/resume", "/theme", "/voice"]);
 
 const norm = (s: string) =>
   s.toLowerCase().normalize("NFD").replace(/\p{Mn}/gu, "").replace(/[^\p{L}\p{N}]+/gu, " ").trim();

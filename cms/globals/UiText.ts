@@ -6,7 +6,7 @@ const voiced = (name: string, label: string) => ({
   type: "group" as const,
   label,
   fields: [
-    // Not required: the voiced copy still lives in lib/terminal/commands.ts and
+    // Not required: the voiced copy still lives in experiences/terminal/lib/commands.ts and
     // moves here field by field as the shell is wired to read from the CMS. An
     // empty group means "keep using the code".
     { name: "warm", type: "textarea" as const, localized: true },
@@ -88,7 +88,6 @@ export const UiText: GlobalConfig = {
             voiced("rates", "/rates preamble"),
             voiced("contact", "/contact preamble"),
             voiced("now", "/now summary"),
-            voiced("photos", "/photos preamble"),
             voiced("noMatch", "Freeform: nothing matched"),
           ],
         },

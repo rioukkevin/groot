@@ -102,6 +102,6 @@ plus a zip of it all — `content-export/pack/` and
 
 ## Where content lives today
 
-The shell still reads `lib/terminal/content.ts`. The CMS is seeded and serving,
+The shell still reads `shared/content/content.ts`. The CMS is seeded and serving,
 but nothing reads from it yet — that wiring is the next step, and until it
 lands `content:export` → `cms:seed` is how the two are kept in step.

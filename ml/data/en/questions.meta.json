@@ -177,7 +177,7 @@
   {
     "q": "got more of those?",
     "intent": "more",
-    "last": "/photos"
+    "last": "/projects"
   },
   {
     "q": "more details pls",

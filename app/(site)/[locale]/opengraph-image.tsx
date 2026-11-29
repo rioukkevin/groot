@@ -1,8 +1,8 @@
-import { loadCardAssets } from "@/lib/og/assets";
-import { CARD_SIZE, renderCard } from "@/lib/og/card";
-import { SITE_URL } from "@/lib/seo";
-import { getShellContent } from "@/lib/terminal/cms";
-import { isLocale } from "@/lib/terminal/locale";
+import { loadCardAssets } from "@/shared/seo/og/assets";
+import { CARD_SIZE, renderCard } from "@/shared/seo/og/card";
+import { SITE_URL } from "@/shared/seo/seo";
+import { getShellContent } from "@/shared/content/cms";
+import { isLocale } from "@/shared/content/locale";
 
 /**
  * The card a link to the site unfurls into, drawn per locale from the CMS.

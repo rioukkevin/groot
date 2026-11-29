@@ -34,6 +34,10 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: "#0c0c0c",
+  // Edge to edge on notched phones; the on-screen keyboard shrinks the page
+  // rather than sliding over it, so the prompt stays in view.
+  viewportFit: "cover",
+  interactiveWidget: "resizes-content",
 };
 
 /**

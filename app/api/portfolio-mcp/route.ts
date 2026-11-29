@@ -1,8 +1,8 @@
 import { TOOLS, toolByName, toolManifest } from "@/lib/mcp-tools";
-import { getShellContent } from "@/lib/terminal/cms";
-import { isLocale } from "@/lib/terminal/locale";
+import { getShellContent } from "@/shared/content/cms";
+import { isLocale } from "@/shared/content/locale";
 
-import type { Locale } from "@/lib/terminal/locale";
+import type { Locale } from "@/shared/content/locale";
 
 /**
  * A read-only MCP server over the site's own content.

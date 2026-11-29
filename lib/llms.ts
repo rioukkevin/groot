@@ -1,8 +1,8 @@
-import { SITE_URL } from "./seo";
-import { LANG_LABEL, resumesFor } from "./terminal/resume";
+import { SITE_URL } from "@/shared/seo/seo";
+import { LANG_LABEL, resumesFor } from "@/shared/content/resume";
 
-import type { ShellContentData } from "./terminal/shell-content";
-import type { Locale } from "./terminal/locale";
+import type { ShellContentData } from "@/shared/content/shell-content";
+import type { Locale } from "@/shared/content/locale";
 
 /**
  * The site as markdown, for language models.

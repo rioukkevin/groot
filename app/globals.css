@@ -220,9 +220,10 @@ button {
   .tap {
     min-width: 44px;
     min-height: 44px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
+  }
+  /* Arrow-key and esc hints mean nothing without a keyboard. */
+  .kbd-hint {
+    display: none;
   }
 }
 

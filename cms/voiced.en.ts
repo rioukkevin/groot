@@ -42,18 +42,13 @@ export const EN_VOICED: Record<string, Voiced> = {
     brief: "Three rates because they are three different jobs. Fixed price where the scope is clear enough to be honest.",
     terse: "Three rates, three jobs. Fixed price where scope allows.",
   },
-  photos: {
-    warm: "Each block is one terminal cursor, same size as the one blinking below the prompt. Colours come straight off the image. Hover and the blocks dissolve into the photograph.",
-    brief: "One cursor-sized block per cell, colours straight off the image. Hover and the blocks dissolve into the photograph.",
-    terse: "One cursor-sized block per cell, original colours. Hover shows the photo.",
-  },
   components: {
     warm: "Seven components, all built on the character grid. Each one below is live — the scroll view and the carousel take the arrow keys the same way the lists do, and esc hands them back.",
     brief: "Seven components, all on the character grid and all live. Arrows drive them, esc hands them back.",
     terse: "Seven components. Arrow keys drive them; esc releases.",
   },
   componentsSpotlight: {
-    warm: "The images above and in /photos open full screen on click — the spotlight morphs the photo out of its slot, drops the shader so you see the original, and lets you zoom and pan.",
+    warm: "The images above open full screen on click — the spotlight morphs the photo out of its slot, drops the shader so you see the original, and lets you zoom and pan.",
     brief: "Images open full screen on click — the shader drops away, so you get the original, with zoom and pan.",
     terse: "Click any image: spotlight, original resolution, zoom and pan.",
   },

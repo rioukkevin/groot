@@ -1,6 +1,6 @@
 import { llmsTxt } from "@/lib/llms";
-import { getShellContent } from "@/lib/terminal/cms";
-import { isLocale } from "@/lib/terminal/locale";
+import { getShellContent } from "@/shared/content/cms";
+import { isLocale } from "@/shared/content/locale";
 
 /**
  * /llms-full.txt — every word, for a model that wants the whole thing for handing a language model a clean read of a

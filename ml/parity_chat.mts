@@ -7,7 +7,7 @@
  */
 import { execFileSync } from "node:child_process";
 
-import { chatFeatures } from "../lib/terminal/chat-model";
+import { chatFeatures } from "@/shared/llm/chat-model";
 
 const BUCKETS = 418051;
 const CASES = [

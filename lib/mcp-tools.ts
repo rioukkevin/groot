@@ -1,4 +1,4 @@
-import type { ShellContentData } from "./terminal/shell-content";
+import type { ShellContentData } from "@/shared/content/shell-content";
 
 /**
  * The tools this site exposes to an agent, defined once.

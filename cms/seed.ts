@@ -363,7 +363,7 @@ const seed = async () => {
         { key: "ans.skillNo", text: "⟦{tech}⟧ isn't in my stack. Here is what I do reach for:" },
         { key: "ans.softSkills", text: "The part that isn't typing — ⟦{count} soft skills⟧ in {groups} groups:" },
         { key: "ans.education", text: "⟦{what}⟧ — {where}, {when}. The full path:" },
-        { key: "ans.photos", text: "Every block is one terminal cursor — hover to resolve the photo:" },
+        { key: "ans.screens", text: "The screenshots live in each project's case study — open one:" },
         { key: "ans.resume", text: "The CV, as a PDF:" },
         { key: "ans.theme", text: "Pick a palette — ←→ ↑↓ then ↵:" },
         { key: "ans.themeSet", text: "Theme: ⟦{theme}⟧." },
@@ -405,7 +405,7 @@ const seed = async () => {
       introHints: [
         { key: "try", label: "try", text: "/roles" },
         { key: "try", text: '"are you free in September?"' },
-        { key: "try", text: "/photos" },
+        { key: "try", text: "/projects" },
         { key: "note", text: "lists are selectable — ↑↓ to move, ↵ to open" },
       ],
       wizardSteps: data.contactWizard.steps.map((s) => ({
@@ -652,7 +652,7 @@ const seed = async () => {
         { key: "ans.skillNo", text: "⟦{tech}⟧ n'est pas dans ma stack. Voici ce que j'utilise vraiment :" },
         { key: "ans.softSkills", text: "La partie du métier qui n'est pas du clavier — ⟦{count} soft skills⟧ en {groups} groupes :" },
         { key: "ans.education", text: "⟦{what}⟧ — {where}, {when}. Le parcours complet :" },
-        { key: "ans.photos", text: "Chaque bloc est un curseur de terminal — survolez pour révéler la photo :" },
+        { key: "ans.screens", text: "Les captures d'écran sont dans l'étude de cas de chaque projet — ouvrez-en une :" },
         { key: "ans.resume", text: "Le CV, en PDF :" },
         { key: "ans.theme", text: "Choisissez une palette — ←→ ↑↓ puis ↵ :" },
         { key: "ans.themeSet", text: "Thème : ⟦{theme}⟧." },
@@ -694,7 +694,7 @@ const seed = async () => {
       introHints: [
         { key: "try", label: "essayez", text: "/roles" },
         { key: "try", text: '"êtes-vous libre en septembre ?"' },
-        { key: "try", text: "/photos" },
+        { key: "try", text: "/projects" },
         {
           key: "note",
           text: "les listes sont sélectionnables — ↑↓ pour se déplacer, ↵ pour ouvrir",

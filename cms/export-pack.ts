@@ -162,7 +162,7 @@ for (const locale of LOCALES) {
     commands: arr(ui.commands).map((c) => ({ command: c.command, description: c.description, hidden: !!c.hidden })),
     introHints: arr(ui.introHints).map((h) => ({ key: h.key, label: h.label ?? "", text: h.text })),
     voiced: Object.fromEntries(
-      ["intro", "help", "projects", "about", "skills", "stack", "rates", "contact", "now", "photos", "noMatch"].map((k) => [
+      ["intro", "help", "projects", "about", "skills", "stack", "rates", "contact", "now", "noMatch"].map((k) => [
         k,
         (ui as unknown as Record<string, unknown>)[k],
       ]),

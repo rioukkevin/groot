@@ -5,8 +5,8 @@
  */
 import { writeFile } from "node:fs/promises";
 
-import { loadCardAssets } from "@/lib/og/assets";
-import { renderCard } from "@/lib/og/card";
+import { loadCardAssets } from "@/shared/seo/og/assets";
+import { renderCard } from "@/shared/seo/og/card";
 
 const out = process.argv[2] ?? "og-preview.png";
 const res = renderCard(

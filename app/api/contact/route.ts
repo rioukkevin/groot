@@ -1,8 +1,8 @@
 import { Resend } from "resend";
 
-import { CONTACT_STEPS, missingRequired } from "@/lib/terminal/contact";
+import { CONTACT_STEPS, missingRequired } from "@/experiences/terminal/lib/contact";
 
-import type { ContactAnswers, ContactKey } from "@/lib/terminal/contact";
+import type { ContactAnswers, ContactKey } from "@/experiences/terminal/lib/contact";
 
 export const runtime = "nodejs";
 

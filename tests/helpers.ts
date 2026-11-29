@@ -1,12 +1,12 @@
 import { readFileSync } from "node:fs";
 
-import { parseChatModel, predictChat } from "@/lib/terminal/chat-model";
+import { parseChatModel, predictChat } from "@/shared/llm/chat-model";
 
 import manifest from "@/public/models/chat-manifest.json";
 
-import type { Answer, Classifier } from "@/lib/terminal/answer";
-import type { Locale } from "@/lib/terminal/locale";
-import type { BlockSpec } from "@/lib/terminal/types";
+import type { Answer, Classifier } from "@/experiences/terminal/lib/answer";
+import type { Locale } from "@/shared/content/locale";
+import type { BlockSpec } from "@/experiences/terminal/lib/types";
 
 /** Shared plumbing for the answer-layer tests: the shipped models and the
  *  readers that turn an `Answer` into something assertable. */

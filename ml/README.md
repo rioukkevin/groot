@@ -89,15 +89,15 @@ the current file; the hash in the name lets `next.config.ts` mark it immutable.
 
 ## The hand-over
 
-`lib/terminal/model-tiers.ts` fetches the full model after `load`, on an idle
+`shared/llm/model-tiers.ts` fetches the full model after `load`, on an idle
 callback, streaming so the corner of the header can narrate what is arriving
 with the file's own numbers. It skips the download under data saver. When the
-file has parsed, `classify()` in `lib/terminal/intent.ts` starts using it; the
+file has parsed, `classify()` in `shared/llm/intent.ts` starts using it; the
 visitor is not told, except by the better answers.
 
 ## The parity tests
 
-`lib/terminal/intent.ts` and `lib/terminal/chat-model.ts` re-implement the two
+`shared/llm/intent.ts` and `shared/llm/chat-model.ts` re-implement the two
 feature extractors in TypeScript. Each must agree bucket-for-bucket with its
 Python original or every prediction degrades silently, without ever throwing.
 `parity.mjs` and `parity_chat.mts` run the same inputs through both sides;

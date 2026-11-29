@@ -1,9 +1,10 @@
 import { describe, expect, test } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
 
-import { Markdown } from "@/components/terminal/markdown/Markdown";
-import { InlineMarkdown } from "@/components/terminal/markdown/InlineMarkdown";
-import { parseBlocks, parseInline, plain, toLines, wrapInline } from "@/lib/terminal/markdown";
+import { Markdown } from "@/shared/markdown/Markdown";
+import { InlineMarkdown } from "@/shared/markdown/InlineMarkdown";
+import { parseBlocks, parseInline, plain, wrapInline } from "@/shared/markdown/parse";
+import { toLines } from "@/experiences/terminal/lib/markdown";
 
 const inline = (s: string) => parseInline(s);
 

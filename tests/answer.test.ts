@@ -1,15 +1,15 @@
 import { describe, expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
 
-import { answerQuestion } from "@/lib/terminal/answer";
-import { predictChat } from "@/lib/terminal/chat-model";
-import { unmark } from "@/lib/terminal/highlight";
+import { answerQuestion } from "@/experiences/terminal/lib/answer";
+import { predictChat } from "@/shared/llm/chat-model";
+import { unmark } from "@/experiences/terminal/lib/highlight";
 
 import { contextFor } from "./fixtures/content";
 import { full, light, litRows, marked, models, said, toolNames } from "./helpers";
 
-import type { Answer, Classifier } from "@/lib/terminal/answer";
-import type { Locale } from "@/lib/terminal/locale";
+import type { Answer, Classifier } from "@/experiences/terminal/lib/answer";
+import type { Locale } from "@/shared/content/locale";
 
 /**
  * Prompts in, actions out.

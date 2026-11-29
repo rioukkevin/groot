@@ -1,16 +1,16 @@
 import { describe, expect, test } from "bun:test";
 import { mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 
-import { answerQuestion } from "@/lib/terminal/answer";
-import { unmark } from "@/lib/terminal/highlight";
-import { projectByOrdinal, roleByOrdinal } from "@/lib/terminal/slots";
+import { answerQuestion } from "@/experiences/terminal/lib/answer";
+import { unmark } from "@/experiences/terminal/lib/highlight";
+import { projectByOrdinal, roleByOrdinal } from "@/shared/llm/slots";
 
 import { contextFor } from "./fixtures/content";
 import { displayKinds, full, litRows, marked, said, toolCalls, toolNames } from "./helpers";
 
-import type { Answer } from "@/lib/terminal/answer";
-import type { Locale } from "@/lib/terminal/locale";
-import type { ShellContent } from "@/lib/terminal/shell-content";
+import type { Answer } from "@/experiences/terminal/lib/answer";
+import type { Locale } from "@/shared/content/locale";
+import type { ShellContent } from "@/shared/content/shell-content";
 
 /**
  * The golden set: a thousand questions per language, the way visitors type
@@ -68,7 +68,6 @@ const DISPLAY: Record<string, string[]> = {
   "/stack": ["chips"],
   "/skills": ["chips", "lines"],
   "/education": ["tool", "lines"],
-  "/photos": ["tool", "shots"],
   "/resume": ["tool", "action", "action"],
   "/theme": ["picker"],
   "/voice": ["voice"],
@@ -84,7 +83,7 @@ const DISPLAY_DEEPER: Record<string, string[]> = {
 };
 const DEEPER: Record<string, string | null> = {
   "/about": "/roles", "/now": "/rates", "/rates": "/contact", "/contact": "/email", "/email": "/contact",
-  "/stack": "/skills", "/skills": "/stack", "/education": "/roles", "/resume": "/roles", "/photos": "/projects",
+  "/stack": "/skills", "/skills": "/stack", "/education": "/roles", "/resume": "/roles",
   "/theme": "/voice", "/voice": "/theme", "/projects": null, "/roles": null, "/project": null, "/help": null,
 };
 
@@ -132,7 +131,8 @@ function expected(row: Row, c: ShellContent): Expected {
     case "get_education":
       return { tools: ["get_skills"], command: "/education", display: DISPLAY["/education"], mark: c.education[0].what, lit: c.education[0].what };
     case "get_photos":
-      return { tools: [], command: "/photos", display: DISPLAY["/photos"] };
+      // The answer sentence stands in for the list's preamble, so no say remains.
+      return { tools: [], command: "/projects", display: ["tool", "select"] };
     case "get_resume":
       return { tools: [], command: "/resume", display: DISPLAY["/resume"] };
     case "set_theme":

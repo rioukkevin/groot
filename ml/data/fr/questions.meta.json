@@ -48,7 +48,7 @@
   {"q": "ok, ensuite ?", "intent": "more", "last": "/help"},
   {"q": "je veux en savoir davantage", "intent": "more", "last": "/about"},
   {"q": "des détails sur ce point ?", "intent": "more", "last": "/rates"},
-  {"q": "encore un peu", "intent": "more", "last": "/photos"},
+  {"q": "encore un peu", "intent": "more", "last": "/projects"},
   {"q": "et donc ?", "intent": "more", "last": "/now"},
   {"q": "donne-moi le détail", "intent": "more", "last": "/email"},
   {"q": "il y a d'autres options ?", "intent": "more", "last": "/theme"},

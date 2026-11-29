@@ -8,7 +8,7 @@
  */
 import { readFileSync } from "node:fs";
 
-import { parseChatModel, predictChat } from "../lib/terminal/chat-model";
+import { parseChatModel, predictChat } from "@/shared/llm/chat-model";
 
 import manifest from "../public/models/chat-manifest.json";
 
