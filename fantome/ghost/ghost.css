@@ -12,6 +12,21 @@
 #ghost .pill { position: absolute; left: 20px; top: 24px; background: color-mix(in srgb, var(--ai) 82%, transparent); -webkit-backdrop-filter: blur(12px) saturate(1.4); backdrop-filter: blur(12px) saturate(1.4); box-shadow: 0 0 0 1px var(--on-accent, var(--ai-ink)); color: var(--on-accent, var(--ai-ink)); font: 500 13px/1 var(--mono, ui-monospace, monospace); padding: 5px 8px; border-radius: var(--r-ctl); white-space: nowrap; }
 #ghost .pill:empty { display: none; }
 
+/* Hello: parked while the AI stage of the method is read, a hand waves instead of the arrow (api.ts `wave`).
+   Never over the chat's answer. Reduced motion: the hand, still. */
+#ghost .hand { display: none; position: absolute; left: -2px; top: -2px; overflow: visible; fill: var(--ai); transform-origin: 17px 27px; }
+#ghost .hand .ol { stroke: var(--on-accent, var(--ai-ink)); stroke-width: 3.2; stroke-linejoin: round; }
+#ghost.wave.idle:not(:has(~ #bubble.on[data-kind="answer"])) { opacity: 0.95; }
+#ghost.wave:not(:has(~ #bubble.on[data-kind="answer"])) :is(.arrow, .finger) { display: none; }
+#ghost.wave:not(:has(~ #bubble.on[data-kind="answer"])) .hand { display: block; animation: ghost-wave 1.8s ease-in-out 2; }
+@keyframes ghost-wave {
+  0%, 62%, 100% { transform: rotate(0); }
+  10%, 30% { transform: rotate(18deg); }
+  20%, 40% { transform: rotate(-8deg); }
+  50% { transform: rotate(10deg); }
+}
+@media (prefers-reduced-motion: reduce) { #ghost .hand { animation: none !important; } }
+
 /* Touch: a circle instead of an arrow. */
 #ghost.coarse .arrow { display: none; }
 #ghost.coarse .finger { display: block; }

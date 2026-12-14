@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 import { preloadIntent } from "@/shared/llm/intent";
 import { upgradeWhenIdle } from "@/shared/llm/model-tiers";
@@ -8,7 +8,6 @@ import { understand, type Understanding } from "@/shared/llm/understand";
 
 import { Loop } from "./Loop";
 import { respond, type Reply } from "./respond";
-import { SPEEDS, getServerSpeed, getSpeed, setSpeed, subscribeSpeed } from "./speed";
 import { suggestions } from "./suggestions";
 
 import { getGhost, register } from "../ghost/api";
@@ -32,9 +31,6 @@ const WELCOMED = "fantome.welcomed";
 /** After the entrance, the page settles this long before the welcome. */
 const WELCOME_MS = 1200;
 
-const metaOf = (u: Understanding, notSure: string) =>
-  [u.intent, u.project ?? u.role, u.confidence.toFixed(2), u.tier, u.unsure ? notSure : null].filter(Boolean).join(" · ");
-
 /**
  * The chat bar: a question goes to the model (shared/llm), the reply is a line
  * in the cursor's speech bubble, with suggestions, or a tour the AI cursor
@@ -43,13 +39,10 @@ const metaOf = (u: Understanding, notSure: string) =>
  */
 export function Chat({ locale, content }: { locale: Locale; content: SiteContent }) {
   const t = strings(locale);
-  const [meta, setMeta] = useState("");
-  const [crumbs, setCrumbs] = useState<string[]>([]);
   const [phase, setPhase] = useState(0);
   const [chips, setChips] = useState(() => suggestions({ content, locale, t, last: null }));
   const [piloting, setPiloting] = useState(false);
   const [question, setQuestion] = useState("");
-  const speed = useSyncExternalStore(subscribeSpeed, getSpeed, getServerSpeed);
 
   const engine = useRef<Engine | null>(null);
   const bubble = useRef<Bubble | null>(null);
@@ -86,7 +79,6 @@ export function Chat({ locale, content }: { locale: Locale; content: SiteContent
       },
     });
     const b = new Bubble(said, live, e);
-    e.speed = getSpeed();
     engine.current = e;
     bubble.current = b;
     register(e, b);
@@ -164,10 +156,6 @@ export function Chat({ locale, content }: { locale: Locale; content: SiteContent
     };
   }, [locale]);
 
-  useEffect(() => {
-    if (engine.current) engine.current.speed = speed;
-  }, [speed]);
-
   // The page keeps room for the bar, whatever its height.
   useEffect(() => {
     const el = dock.current;
@@ -213,10 +201,7 @@ export function Chat({ locale, content }: { locale: Locale; content: SiteContent
       setPhase(2);
       const stage: Stage = {
         say,
-        // The same crumb twice in a row (a menu item, then the tour's own) is said once.
-        trace: (c) => setCrumbs((cs) => (cs[cs.length - 1] === c ? cs : [...cs, c])),
         phase: setPhase,
-        routes: t.chat.route,
         projects: content.projects.map((p) => p.key),
       };
       const done = await e.start((g) => play(g, reply.script, stage));
@@ -236,18 +221,14 @@ export function Chat({ locale, content }: { locale: Locale; content: SiteContent
       // Something else asked: the last answer goes at once.
       bubble.current?.request();
       setPhase(0);
-      setCrumbs([]);
-      setMeta(`« ${q} »`);
       let u: Understanding;
       try {
         u = await understand(q, locale, content);
       } catch (err) {
         console.error(err);
-        setMeta("");
         bubble.current?.say(t.chat.say.error, { kind: "answer" });
         return;
       }
-      setMeta(metaOf(u, t.chat.notSure));
       setPhase(1);
       await perform(respond(u, { content, locale, t, question: q, last: last.current }));
     },
@@ -255,8 +236,6 @@ export function Chat({ locale, content }: { locale: Locale; content: SiteContent
   );
 
   const tour = useCallback(() => {
-    setCrumbs([]);
-    setMeta(t.chat.tour);
     void perform({ kind: "tour", script: guided({ content, locale, t }), last: null });
   }, [content, locale, t, perform]);
 
@@ -273,26 +252,9 @@ export function Chat({ locale, content }: { locale: Locale; content: SiteContent
       <div id="dock" ref={dock} className={piloting ? "piloting" : undefined}>
         <div className="drow">
           <Loop words={t.loop} phase={phase} />
-          <div className="speed" role="group" aria-label={t.chat.speed}>
-            {SPEEDS.map((v) => (
-              <button key={v} type="button" aria-pressed={speed === v} onClick={() => setSpeed(v)}>
-                {v === 0 ? t.chat.instant : `×${v}`}
-              </button>
-            ))}
-          </div>
         </div>
-        <p className="caption" aria-hidden="true">
-          {meta}
-          {meta && crumbs.length > 0 && "  ·  "}
-          {crumbs.map((c, i) => (
-            <span key={i}>
-              {i > 0 && " › "}
-              {i === crumbs.length - 1 ? <b>{c}</b> : c}
-            </span>
-          ))}
-        </p>
         <div className="chips" role="group" aria-label={t.chat.suggestions} data-sx="">
-          <button type="button" className="tour" onClick={tour}>
+          <button type="button" onClick={tour}>
             {t.chat.tour}
           </button>
           {chips.map((c) => (

@@ -32,8 +32,6 @@ export type Action =
   | { do: "lit"; ref: Ref }
   /** Light the chat's loop up to step n (0 human, 1 need, 2 AI, 3 dev). */
   | { do: "phase"; n: number }
-  /** Append a crumb to the caption. */
-  | { do: "trace"; text: string }
   | { do: "say"; text: string }
   | { do: "wait"; ms: number };
 
@@ -89,7 +87,6 @@ export function approach({ content, t }: TourCtx): Script {
     script.push(
       page(`method-stage-${i}`, "method", ".word"),
       { do: "phase", n: i },
-      { do: "trace", text: st.word },
       { do: "lit", ref: ref(`method-stage-${i}`) },
       { do: "hover", ref: ref(`method-stage-${i}`, ".word"), ms: 420 },
     );
@@ -125,7 +122,6 @@ export function resume({ locale, t }: TourCtx): Script {
   return [
     { do: "say", text: t.chat.say.resume },
     page(cv, "contact"),
-    { do: "trace", text: t.h.cv },
     { do: "phase", n: 3 },
     { do: "hover", ref: ref(cv), ms: 400 },
     { do: "mark", ref: ref(cv, ".t") },
@@ -149,7 +145,6 @@ export function project({ content, t }: TourCtx, key: string): Script {
   return [
     { do: "say", text: t.chat.say.project(p.name) },
     { do: "reach", goal: { kind: "panel", project: p.key, ref: PANEL_WHAT } },
-    { do: "trace", text: p.name },
     { do: "phase", n: 3 },
     { do: "mark", ref: PANEL_WHAT },
     { do: "mark", ref: ref("panel-section-0") },
@@ -165,7 +160,6 @@ export function aiChain(ctx: TourCtx): Script {
   for (const p of list) {
     script.push(
       { do: "reach", goal: { kind: "panel", project: p.key, ref: PANEL_WHAT } },
-      { do: "trace", text: p.name },
       { do: "phase", n: 3 },
       { do: "mark", ref: PANEL_WHAT },
       { do: "wait", ms: 700 },
@@ -181,9 +175,7 @@ export function photos({ content, t }: TourCtx, key: string): Script {
   const n = p.images.length;
   return [
     { do: "say", text: t.chat.say.photos(p.name, n) },
-    { do: "trace", text: p.name },
     { do: "reach", goal: { kind: "image", project: p.key, index: Math.min(3, Math.max(0, n - 1)) } },
-    { do: "trace", text: t.chat.route.gallery },
     { do: "phase", n: 3 },
   ];
 }
@@ -207,12 +199,11 @@ export function role({ content, t }: TourCtx, key: string): Script {
   return [
     { do: "say", text: t.chat.say.role(roleName(r), r.sections[i].label ?? "") },
     { do: "reach", goal: { kind: "role", key: r.key, section: i } },
-    { do: "trace", text: roleName(r) },
-    { do: "trace", text: r.sections[i].label ?? "" },
     { do: "phase", n: 3 },
     { do: "hover", ref: sec, ms: 260 },
     { do: "mark", ref: sec },
-    // The projects built there, chip by chip.
+    // The technologies used there, then the projects built there, chip by chip.
+    ...(r.technologies.length ? [{ do: "hover", ref: ref(`role-${r.key}-tech`), ms: 300 } as Action] : []),
     ...(r.projects ?? []).map((k): Action => ({ do: "hover", ref: ref(`role-${r.key}-project-${k}`), ms: 200 })),
   ];
 }
@@ -221,7 +212,6 @@ export function education({ t }: TourCtx): Script {
   return [
     { do: "say", text: t.chat.say.education },
     page("education", "roles", "h3"),
-    { do: "trace", text: t.h.education },
     { do: "phase", n: 3 },
     { do: "markAll", ref: ref("education") },
   ];
@@ -243,7 +233,6 @@ export function aiSkills({ t }: TourCtx): Script {
   return [
     { do: "say", text: t.chat.say.aiSkills },
     page("ai-skills", "stack", "h3"),
-    { do: "trace", text: t.h.ai },
     { do: "phase", n: 3 },
     { do: "markAll", ref: ref("ai-skills") },
   ];
@@ -253,7 +242,6 @@ export function softSkills({ t }: TourCtx): Script {
   return [
     { do: "say", text: t.chat.say.soft },
     page("soft-skills", "stack", "h3"),
-    { do: "trace", text: t.h.soft },
     { do: "phase", n: 3 },
     { do: "markAll", ref: ref("soft-skills") },
   ];
@@ -264,7 +252,6 @@ export function rates({ t }: TourCtx): Script {
   return [
     { do: "say", text: t.chat.say.rates },
     { do: "reach", goal: { kind: "rates" } },
-    { do: "trace", text: t.h.rates },
     { do: "phase", n: 3 },
     { do: "markAll", ref: ref("rates", "ul") },
   ];
@@ -274,10 +261,9 @@ export function rates({ t }: TourCtx): Script {
  * The games section, for the guided tour: shown, never played (the board
  * ignores clicks that are not the AI's own move).
  */
-export function games({ t }: TourCtx): Script {
+export function games(): Script {
   return [
     page("games-tab-tictactoe", "games"),
-    { do: "trace", text: t.nav.games },
     { do: "phase", n: 3 },
     { do: "hover", ref: ref("games-tab-tictactoe"), ms: 300 },
     { do: "hover", ref: ref("game-board"), ms: 600 },
@@ -287,14 +273,12 @@ export function games({ t }: TourCtx): Script {
 /** "Can we play?": the games, and the one named, if any, opened by its tab. The first move is the visitor's. */
 export function play(ctx: TourCtx, game?: Game): Script {
   const { t, locale } = ctx;
-  if (!game) return [{ do: "say", text: t.chat.say.games }, ...games(ctx)];
+  if (!game) return [{ do: "say", text: t.chat.say.games }, ...games()];
   const tab = `games-tab-${game}`;
   const name = gameStrings(locale).games[game];
   return [
     { do: "say", text: t.chat.say.game(name) },
     page(tab, "games"),
-    { do: "trace", text: t.nav.games },
-    { do: "trace", text: name },
     { do: "phase", n: 3 },
     { do: "click", ref: ref(tab) },
     { do: "hover", ref: ref("game-board"), ms: 500 },
@@ -319,7 +303,7 @@ export function guided(ctx: TourCtx): Script {
     { do: "wait", ms: 500 },
     ...photos(ctx, withPhotos.key).filter((a) => a.do !== "say"),
     { do: "wait", ms: 400 },
-    ...games(ctx),
+    ...games(),
     // Shown, not clicked: the tour does not write to the visitor's clipboard unasked.
     ...email(ctx).map((a): Action => (a.do === "click" ? { do: "hover", ref: a.ref, ms: 500 } : a)).filter((a) => a.do !== "say"),
     { do: "say", text: t.chat.say.tourEnd },

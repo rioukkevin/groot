@@ -10,7 +10,7 @@
  * - Humans always win: Esc, wheel, touch, a key or a click outside the chat
  *   cancels the run, which then parks above the chat bar.
  * - A tapering trail follows the motion (trail.ts).
- * - Reduced motion or instant speed: no travel, no trail, no ripple.
+ * - Reduced motion: no travel, no trail, no ripple.
  * - Other modules drive it through api.ts, never through this class.
  *
  * Client only; create it in an effect and `dispose()` it in the cleanup.
@@ -62,8 +62,6 @@ const bez = (t: number, a: number, b: number, c: number, e: number) =>
 const NAV_KEYS = new Set(["PageDown", "PageUp", "ArrowDown", "ArrowUp", " ", "Home", "End", "Tab"]);
 
 export class Engine {
-  /** 1, 2, or 0 for instant. */
-  speed = 1;
   private run: Run | null = null;
   private pos = { x: -100, y: -100 };
   private trail: Trail;
@@ -146,11 +144,11 @@ export class Engine {
   }
 
   get instant(): boolean {
-    return this.reduce.matches || this.speed === 0;
+    return this.reduce.matches;
   }
 
   private dur(ms: number) {
-    return this.instant ? 0 : ms / this.speed;
+    return this.instant ? 0 : ms;
   }
 
   /** Moves the cursor; the trail follows unless it is a jump. */
@@ -368,7 +366,7 @@ export class Gestures {
     await this.e.sleep(ms, this.ok);
   }
 
-  /** Wait for the page's own animation: the cursor's speed does not shorten it. */
+  /** Wait for the page's own animation: reduced motion does not shorten it. */
   async pause(ms: number) {
     await this.e.sleep(ms, this.ok, true);
   }
@@ -385,7 +383,7 @@ export class Gestures {
       this.e.jumpTo({ x, y });
       return;
     }
-    const T = (360 + 150 * Math.log2(1 + d / 50)) / this.e.speed;
+    const T = 360 + 150 * Math.log2(1 + d / 50);
     const nx = -dy / d;
     const ny = dx / d;
     const side = Math.random() < 0.5 ? -1 : 1;
@@ -407,7 +405,7 @@ export class Gestures {
       this.ok,
     );
     await this.e.tween(
-      150 / this.e.speed,
+      150,
       (p) => {
         const k = 1 - (1 - p) ** 2;
         this.e.setAt({ x: tx + (x - tx) * k, y: ty + (y - ty) * k });
@@ -439,7 +437,7 @@ export class Gestures {
     const from = track.scrollLeft;
     const to = Math.max(0, Math.min(track.scrollWidth - track.clientWidth, from + r.left - b.left - 24));
     this.e.label(this.e.looks.scroll);
-    await this.e.tween(this.e.instant ? 0 : Math.min(900, 300 + Math.abs(to - from) * 0.4) / this.e.speed, (p) => (track.scrollLeft = from + (to - from) * inOut(p)), this.ok);
+    await this.e.tween(this.e.instant ? 0 : Math.min(900, 300 + Math.abs(to - from) * 0.4), (p) => (track.scrollLeft = from + (to - from) * inOut(p)), this.ok);
   }
 
   /** Eased vertical scroll of the element's scroller, the arrow turned into a rolling mouse wheel. */
@@ -451,7 +449,7 @@ export class Gestures {
     const d = Math.abs(to - from);
     if (d < 2) return;
     const set = (v: number) => (box ? (box.scrollTop = v) : window.scrollTo(0, v));
-    const ms = this.e.instant ? 0 : Math.min(1500, 450 + d * 0.32) / this.e.speed;
+    const ms = this.e.instant ? 0 : Math.min(1500, 450 + d * 0.32);
     this.e.wheel(to > from ? "down" : "up");
     try {
       await this.e.tween(ms, (p) => set(from + (to - from) * inOut(p)), this.ok);
@@ -574,7 +572,7 @@ export class Gestures {
     const a = rects[0];
     const z = rects[rects.length - 1];
     if (!a) return;
-    const t = this.e.instant ? 0 : Math.min(1100, 420 + a.width * 0.9) / this.e.speed;
+    const t = this.e.instant ? 0 : Math.min(1100, 420 + a.width * 0.9);
     document.documentElement.style.setProperty("--mk", `${t}ms`);
     await this.moveTo(a.left + 2, a.bottom - 4);
     el.classList.add("hl");

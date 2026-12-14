@@ -46,6 +46,8 @@ export interface Role {
   where: string;
   /** Keys of the projects built in this role; the project → role link is derived (`roleOfProject`). */
   projects?: string[];
+  /** Technologies used in this role, as grey pills like a project's `stack`; edited by hand, the same in every locale. */
+  technologies: string[];
   sections: RoleSection[];
 }
 

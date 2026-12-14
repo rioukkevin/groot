@@ -60,11 +60,12 @@ const roleFull = (r: Role) => ({
   role: r.title,
   company: r.company,
   where: r.where,
+  technologies: r.technologies,
   sections: r.sections,
 });
 
 /** Every sentence a role says, for search. */
-const roleText = (r: Role) => r.sections.flatMap((s) => [s.label ?? "", s.text, ...(s.items ?? [])]);
+const roleText = (r: Role) => [...r.technologies, ...r.sections.flatMap((s) => [s.label ?? "", s.text, ...(s.items ?? [])])];
 
 export const TOOLS: ToolDef[] = [
   {
@@ -123,13 +124,13 @@ export const TOOLS: ToolDef[] = [
   {
     name: "list_roles",
     description:
-      "Employment and freelance history: each role, when, where, and what it involved.",
+      "Employment and freelance history: each role, when, where, the technologies used, and what it involved.",
     inputSchema: { type: "object", properties: {} },
     run: (_a, c) => c.roles.map(roleFull),
   },
   {
     name: "get_role",
-    description: "One role in full, by company key or name: when, where, and what it involved.",
+    description: "One role in full, by company key or name: when, where, the technologies used, and what it involved.",
     inputSchema: {
       type: "object",
       properties: {

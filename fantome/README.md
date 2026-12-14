@@ -37,6 +37,7 @@ is a path a visitor can take by hand. The page must therefore expose:
 | `profile`, `availability`, `now` | the hero (`#profile`, fantome/ui/hero), its availability pill, its "now" block. Inside `profile`, tours also use `.about .t` (the about paragraphs, under the first screen) and `.portrait img` (the photo) | — |
 | `method`, `method-stage-0..3` | method section, each stage (Humain, Besoin, IA, Dév) | — |
 | `roles`, `role-<key>`, `role-<key>-toggle`, `role-<key>-section-<i>` | roles section, one role, its expand control, one of its sections | toggle expands/collapses (`aria-expanded`); roles start expanded, so check it before clicking or the click hides the section you meant to show |
+| `role-<key>-tech` | the technologies used in an expanded role (grey tags, from `Role.technologies` in content); absent when the list is empty | — |
 | `role-<key>-project-<projectKey>` | a project chip inside an expanded role (from `Role.projects` in content) | opens that project's panel, like a project row |
 | `education` | education block | — |
 | `projects`, `project-<key>` | projects index, one row | row opens the project panel |
@@ -76,7 +77,7 @@ hidden by default.
 
 `fantome/ui/hero/` is the top section (`#profile`). Its first screen arrives
 as a wireframe, a dot grid with a dashed slot per piece, and the real AI
-cursor builds it in front of the visitor, one piece by hand (about 9 s at ×1):
+cursor builds it in front of the visitor, one piece by hand (about 9 s):
 it fetches the availability pill from beyond the top-left corner and drags
 it into its slot, types the name (the clip follows the cursor), drags the
 photo into its frame, pulls the tagline out of the chat bar, pastes the
@@ -92,7 +93,7 @@ the scroll cue shows and the run ends with the cursor parked, idle.
   scoped under `.hero-build`.
 - The section's `data-build` is `draft` (server), `play` (building) or
   `done`. Any click, wheel, touch or key, or a question in the chat, settles
-  `done` at once. Reduced motion, the instant speed, a load scrolled past the
+  `done` at once. Reduced motion, a load scrolled past the
   hero or with another section's hash, and a language switch go straight to
   `done`. Without a running script, CSS shows the finished hero after 3 s.
 - The run is a quiet `drive()` through `ghost/api.ts`; it replaces the
@@ -140,6 +141,7 @@ if (ghost) {
 | `drive(fn, o?)` | any choreography as one run; `fn(g)` gets the `Gestures` (`move`, `moveTo(x, y)`, `hover`, `click`, `scroll`, `wait`, `label`); let their `Cancelled` errors propagate |
 | `park()`, `cancel()` | fly back above the chat bar / stop the current run |
 | `say(text, { kind?, near? })`, `hush()` | one line in the speech bubble next to the cursor (and the screen readers' live region) / take it away |
+| `wave(on)` | the parked cursor turns into a waving hand (`#ghost.wave`; still under reduced motion); refused while a run is on or the chat's answer is shown, taken away when a run starts. The method shows it while its AI stage is in front |
 
 Rules:
 
@@ -151,14 +153,14 @@ Rules:
   `{ quiet: false }` and `{ park: true }` restore the chat's behaviour.
 - The click is a real `el.click()`, so the event is untrusted
   (`isTrusted === false`): disabled buttons ignore it, use `aria-disabled`.
-- Under reduced motion or the instant speed, the cursor jumps instead of
+- Under reduced motion, the cursor jumps instead of
   travelling, and draws no trail.
 
 ## The speech bubble
 
 The AI talks only through a bubble that follows its cursor (`ghost/bubble.ts`,
-styled in `bubble.css`); the chat bar keeps the question, the suggestions, the
-speed and the caption. Pure parts, tested in `tests/speech.test.ts`:
+styled in `bubble.css`); the chat bar keeps the loop (Humain, Besoin, IA,
+Dév), the suggestions and the question. Pure parts, tested in `tests/speech.test.ts`:
 `ghost/speech.ts` (who may speak), `ghost/perch.ts` (where the bubble sits),
 `games/commentary.ts` (what a game remarks on, and how often).
 
@@ -176,4 +178,4 @@ A line stays its reading time (by length) once typed, and at least until the
 run that said it ends. A click on it, Esc, a take-back or a new question makes
 it go. The bubble keeps clear of the cursor, its label, the element pointed at
 (or `near`), the header, the pilot banner and the chat bar, and flips near
-the edges. Reduced motion or instant speed: no typing, no travel, a fade.
+the edges. Reduced motion: no typing, no travel, a fade.

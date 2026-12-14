@@ -69,7 +69,7 @@
   --hd: 56px;
   --mk: 700ms;
   /* Height of the chat bar; the chat (phase 2) measures and overrides it. */
-  --dock: 132px;
+  --dock: 156px;
 
   /* type */
   --fs-display: clamp(48px, 7.6vw, 112px);
@@ -188,7 +188,7 @@ img { max-width: 100%; display: block; }
    hover. The label is the scroll-fill title inverted: filled at rest, it empties
    to its outline from left to right on hover or keyboard focus, and refills on
    leave. The current section's number is a lime block. */
-#menu a { --ml: var(--ink); display: grid; grid-template-columns: 2.2em minmax(0, 1fr); align-items: baseline; column-gap: 10px; padding: 10px 0; text-decoration: none; outline: none; }
+#menu a { --ml: var(--ink); cursor: pointer; display: grid; grid-template-columns: 2.2em minmax(0, 1fr); align-items: baseline; column-gap: 10px; padding: 10px 0; text-decoration: none; outline: none; }
 #menu a .meta { justify-self: start; padding: 2px 8px; border-radius: var(--r-ctl); font-size: 12px; letter-spacing: 0; transition: background var(--t-fast) var(--ease), color var(--t-fast) var(--ease); }
 #menu a .ml {
   justify-self: start; font-size: clamp(26px, 3.4vw, 34px); letter-spacing: -0.025em; font-weight: 500; line-height: 1.15;

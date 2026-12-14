@@ -24,11 +24,13 @@ export function Role({
   role,
   projects = [],
   projectsLabel = "",
+  techLabel = "",
 }: {
   role: RoleData;
   /** The projects built here (chips); none when omitted. */
   projects?: RoleProject[];
   projectsLabel?: string;
+  techLabel?: string;
 }) {
   const [open, setOpen] = useState(true);
   const bodyId = `role-${role.key}-body`;
@@ -70,9 +72,20 @@ export function Role({
               </div>
             ))}
           </dl>
+          {role.technologies.length > 0 && (
+            // Tags, not pressable: the same grey pills as a project's stack (.chips2).
+            <div className="rpl rtech" data-target={`role-${role.key}-tech`} style={{ "--i": role.sections.length } as React.CSSProperties}>
+              <span className="meta">{techLabel}</span>
+              <div className="chips2">
+                {role.technologies.map((x) => (
+                  <span key={x}>{x}</span>
+                ))}
+              </div>
+            </div>
+          )}
           {projects.length > 0 && (
             // Each chip opens the project panel through PanelHost's delegated `[data-project]` click.
-            <div className="rpl" style={{ "--i": role.sections.length } as React.CSSProperties}>
+            <div className="rpl" style={{ "--i": role.sections.length + 1 } as React.CSSProperties}>
               <span className="meta">{projectsLabel}</span>
               <ul>
                 {projects.map((p) => (

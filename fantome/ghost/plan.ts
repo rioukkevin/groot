@@ -21,7 +21,7 @@
  *    - rates → reveal them (event), reach the summary, open it if closed;
  *    - gallery image n → open the panel, then step with the arrows from the
  *      image currently shown.
- * 4. Reduced motion (or instant speed): no travel and no menu — jump.
+ * 4. Reduced motion: no travel and no menu — jump.
  *
  * Steps name elements (data-target refs), not coordinates: the engine resolves
  * positions when it runs a step, because a click can move everything after it.
@@ -76,7 +76,7 @@ export interface Snapshot {
   menu: { open: boolean };
   /** The image the open panel's gallery shows (0-based). */
   galleryIndex: number;
-  /** Reduced motion or instant speed: jump instead of travelling. */
+  /** Reduced motion: jump instead of travelling. */
   instant: boolean;
 }
 
@@ -97,7 +97,7 @@ export type Step =
   | { op: "reveal-rates" }
   /** Close the menu drawer if it is still open (decided when the step runs). */
   | { op: "close-menu" }
-  /** `real`: the page's own animation, not shortened by the cursor's speed. */
+  /** `real`: the page's own animation, not shortened under reduced motion. */
   | { op: "wait"; ms: number; real?: true };
 
 /** Farther than this many viewports, a person uses the menu. */

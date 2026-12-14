@@ -19,7 +19,7 @@ export function Roles({ content, t }: { content: SiteContent; t: Strings }) {
         <ScrollFill as="h2">{t.h.roles}</ScrollFill>
         <div className="roles">
           {content.roles.map((r) => (
-            <Role key={r.key} role={r} projects={linked(r.projects)} projectsLabel={t.roleProjects} />
+            <Role key={r.key} role={r} projects={linked(r.projects)} projectsLabel={t.roleProjects} techLabel={t.roleTech} />
           ))}
         </div>
         <div id="education" data-target="education">

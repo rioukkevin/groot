@@ -45,6 +45,7 @@ export function llmsTxt(c: SiteContent, locale: Locale, full: boolean) {
       out.push(`- ${s.label ? `${s.label}: ` : ""}${short(s.text)}`);
       if (full) for (const i of s.items ?? []) out.push(`  - ${L(i)}`);
     }
+    if (r.technologies.length) out.push(`- Technologies: ${r.technologies.join(", ")}`);
     out.push("");
   }
 

@@ -1,5 +1,5 @@
 import { MethodLoop } from "./MethodLoop";
-import { RING_R, ringAt } from "./methodRing";
+import { RING_R, STRIP, ringAt, stripShade } from "./methodRing";
 import { ScrollFill } from "./ScrollFill";
 
 import type { Strings } from "../i18n";
@@ -7,14 +7,15 @@ import type { SiteContent } from "@/content";
 
 import "./method.css";
 
-/** The stage about AI: its station and word wear the accent. */
+/** The stage about AI: its station on the ring wears the accent. */
 const AI_STAGE = 2;
 const nn = (i: number) => String(i + 1).padStart(2, "0");
 
 /**
  * Human → need → AI → development, and back: "Orbite". A ring pinned beside
- * the stages; scrolling through them draws the arc from person to code, and
- * the back line closes the circle, dotted, onto the person again.
+ * the stages; scrolling through them draws a stroke from person to code and
+ * back onto the person, thick at its head and fading behind it like the AI
+ * cursor's trail; closing the circle sends it once around the whole ring.
  * MethodLoop (client) drives the ring and the stage in front; this stays static.
  */
 export function Method({ content, t }: { content: SiteContent; t: Strings }) {
@@ -25,7 +26,6 @@ export function Method({ content, t }: { content: SiteContent; t: Strings }) {
     return r?.company || r?.title || key;
   };
   const ai = (i: number) => (i === AI_STAGE ? " ai" : "");
-  const circle = { cx: 100, cy: 100, r: RING_R, pathLength: 100, transform: "rotate(-90 100 100)" };
 
   return (
     <section id="method" data-target="method" className="orbit">
@@ -36,14 +36,12 @@ export function Method({ content, t }: { content: SiteContent; t: Strings }) {
           <div className="orb-dial" aria-hidden="true">
             <div className="orb-ring">
               <svg viewBox="0 0 200 200">
-                <defs>
-                  <mask id="orb-back-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="200" height="200">
-                    <circle className="orb-maskarc" {...circle} />
-                  </mask>
-                </defs>
                 <circle className="orb-track" cx="100" cy="100" r={RING_R} />
-                <circle className="orb-arc" {...circle} />
-                <circle className="orb-back" {...circle} mask="url(#orb-back-mask)" />
+                <g className="orb-strip">
+                  {Array.from({ length: STRIP }, (_, i) => (
+                    <path key={i} style={{ fill: `color-mix(in srgb, var(--ink) ${Math.round(stripShade(i) * 100)}%, var(--line))` }} />
+                  ))}
+                </g>
                 {M.stages.map((st, i) => {
                   const p = ringAt(i);
                   return <circle key={st.word} data-node="" className={`orb-node${ai(i)}`} cx={p.x} cy={p.y} r="5.5" />;

@@ -389,6 +389,29 @@
     "aliases",
     "portfolio"
    ],
+   "technologies": [
+    "Next.js 16",
+    "React 19",
+    "Postgres/Drizzle",
+    "Better Auth",
+    "Polar",
+    "Vite",
+    "Twitch API",
+    "Python",
+    "llama.cpp",
+    "whisper.cpp",
+    "Kokoro",
+    "MCP",
+    "WebRTC",
+    "Electron",
+    "Expo",
+    "E-commerce",
+    "Web",
+    "Gantt MCP",
+    "Freemium",
+    "Mac native app and web",
+    "Everything"
+   ],
    "sections": [
     {
      "label": "Périmètre",
@@ -412,6 +435,10 @@
    "where": "Paris",
    "projects": [
     "vscode-commit"
+   ],
+   "technologies": [
+    "TypeScript",
+    "VSCode API"
    ],
    "sections": [
     {
@@ -445,6 +472,10 @@
    "projects": [
     "diagevol"
    ],
+   "technologies": [
+    "Web",
+    "design & build"
+   ],
    "sections": [
     {
      "label": "Entreprise",
@@ -477,6 +508,10 @@
    "projects": [
     "outrans-counter"
    ],
+   "technologies": [
+    "Web",
+    "multi-device sync"
+   ],
    "sections": [
     {
      "label": "Entreprise",
@@ -505,6 +540,10 @@
    "projects": [
     "britch"
    ],
+   "technologies": [
+    "Chrome extension",
+    "JavaScript"
+   ],
    "sections": [
     {
      "label": "Entreprise",
@@ -530,6 +569,7 @@
    "company": "CDG29",
    "when": "2017 - 2018",
    "where": "Quimper",
+   "technologies": [],
    "sections": [
     {
      "label": "Structure",

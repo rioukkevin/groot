@@ -6,7 +6,6 @@ import { build, partsOf, settle } from "./build";
 import { Field } from "./field";
 import { heroStrings } from "./strings";
 
-import { getSpeed } from "../../chat/speed";
 import { getGhost, subscribeGhost, type Gestures } from "../../ghost/api";
 import { prefersReducedMotion } from "../motion";
 
@@ -78,7 +77,7 @@ export function Director({ locale }: { locale: Locale }) {
     const run = async () => {
       const ghost = getGhost();
       if (!ghost || live) return;
-      if (getSpeed() === 0 || prefersReducedMotion()) return finish();
+      if (prefersReducedMotion()) return finish();
       live = true;
       listen(true);
       // The name is measured: wait for its font (briefly).
@@ -97,7 +96,6 @@ export function Director({ locale }: { locale: Locale }) {
 
     const skipIntro =
       still ||
-      getSpeed() === 0 ||
       scrollY > 40 ||
       (location.hash !== "" && location.hash !== "#profile") ||
       arrived() ||

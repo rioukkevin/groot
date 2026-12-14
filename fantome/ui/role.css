@@ -8,3 +8,8 @@
   background: var(--dot);
   box-shadow: 0 0 0 1px color-mix(in srgb, currentColor 24%, transparent);
 }
+
+/* A role's technologies: the project panel's grey tags (.chips2), laid out like
+   the project chips under them (.rpl), and folding with the role. */
+.rpl .chips2 { margin: 0; }
+.rpl.rtech + .rpl { margin-top: -14px; }

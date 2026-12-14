@@ -9,7 +9,7 @@
  *   before the run that said it is over (a tour says its line first, then moves).
  * - A click on it, Esc, a take-back or a new question makes it go.
  * - Screen readers get every line, whole, through a polite live region.
- * - Reduced motion or instant speed: no typing, no travel, a fade.
+ * - Reduced motion: no typing, no travel, a fade.
  *
  * Client only; created by the chat next to the engine, `dispose()` with it.
  */

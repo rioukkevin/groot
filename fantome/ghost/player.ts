@@ -1,7 +1,7 @@
 /**
  * Performs a tour: each goal goes through the planner (snapshot → plan →
  * steps), each gesture through the engine. The chat only hears what to show
- * (say, trace, phase). Client only.
+ * (say, phase). Client only.
  */
 import { find, textOf } from "./dom";
 import { plan, ref, type Goal, type Ref, type Step } from "./plan";
@@ -15,19 +15,13 @@ import type { Script } from "./tours";
 
 export interface Stage {
   say(text: string): void;
-  trace(text: string): void;
   phase(n: number): void;
-  /** Captions for the routes ("on screen", "short scroll"). */
-  routes: { here: string; near: string };
   /** Project keys in page order (to tell which one the panel shows). */
   projects: string[];
 }
 
-async function step(g: Gestures, s: Step, stage: Stage, quiet: boolean) {
-  if (s.op === "route") {
-    if (!quiet && (s.via === "here" || s.via === "near")) stage.trace(stage.routes[s.via]);
-    return;
-  }
+async function step(g: Gestures, s: Step) {
+  if (s.op === "route") return; // the planner's note on how it got there
   if (s.op === "wait") return s.real ? g.pause(s.ms) : g.wait(s.ms);
   if (s.op === "close-menu") return closeMenu(g);
   if (s.op === "settle") return g.settle();
@@ -40,8 +34,6 @@ async function step(g: Gestures, s: Step, stage: Stage, quiet: boolean) {
   if (s.op === "move") return g.move(el);
   if (s.op === "scroll") return g.scroll(el);
   if (s.op === "jump") return g.jump(el);
-  // The drawer numbers its items ("07Contact"): the crumb keeps the name.
-  if (s.ref.target.startsWith("nav-")) stage.trace((el.querySelector(".ml") ?? el).textContent?.replace(/^\d+\s*/, "") ?? "");
   return g.click(el);
 }
 
@@ -54,8 +46,8 @@ async function closeMenu(g: Gestures) {
   await g.pause(MENU_CLOSE_MS);
 }
 
-/** Plan the route to a goal from the page as it is now, and walk it. `quiet`: no route caption. */
-export async function reach(g: Gestures, goal: Goal, stage: Stage, quiet = false) {
+/** Plan the route to a goal from the page as it is now, and walk it. */
+export async function reach(g: Gestures, goal: Goal, stage: Stage) {
   // A section this page does not have (yet): skip it rather than open the menu for nothing.
   if (goal.kind === "page" && !find(ref(goal.ref.target))) return;
   const steps = plan(goal, snapshot(goal, { instant: g.instant, projects: stage.projects }));
@@ -63,7 +55,7 @@ export async function reach(g: Gestures, goal: Goal, stage: Stage, quiet = false
   try {
     for (const s of steps) {
       g.check();
-      await step(g, s, stage, quiet);
+      await step(g, s);
       if (s.op === "click" && s.ref.target === "menu-toggle") opened = true;
     }
   } catch (e) {
@@ -86,13 +78,11 @@ async function onto(g: Gestures, r: Ref): Promise<HTMLElement | null> {
 }
 
 export async function play(g: Gestures, script: Script, stage: Stage) {
-  let reached = 0;
   for (const a of script) {
     g.check();
     switch (a.do) {
       case "reach":
-        // "on screen" / "short scroll" tells how the answer was found: said once per tour.
-        await reach(g, a.goal, stage, reached++ > 0);
+        await reach(g, a.goal, stage);
         break;
       case "mark": {
         const el = find(a.ref);
@@ -118,9 +108,6 @@ export async function play(g: Gestures, script: Script, stage: Stage) {
         break;
       case "phase":
         stage.phase(a.n);
-        break;
-      case "trace":
-        stage.trace(a.text);
         break;
       case "say":
         stage.say(a.text);

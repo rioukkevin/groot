@@ -89,7 +89,7 @@ describe("page targets", () => {
     ]);
   });
 
-  test("the drawer waits for the page's animation, not the cursor's speed", () => {
+  test("the drawer waits for the page's animation, not the cursor's timing", () => {
     const steps = plan(goal, snap({ rects: { availability: at(5000) } }));
     expect(steps.find((s) => s.op === "wait")).toEqual({ op: "wait", ms: MENU_OPEN, real: true });
   });

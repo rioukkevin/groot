@@ -51,6 +51,12 @@ export interface GhostApi {
   say(text: string, opts?: SayOptions): boolean;
   /** Take the bubble away now. */
   hush(): void;
+  /**
+   * A waving hand instead of the arrow (`#ghost.wave`, see ghost.css): only
+   * while no run is on and no answer is being read; a run starting takes it
+   * away, and it does not come back by itself. `wave(false)` takes it away.
+   */
+  wave(on: boolean): void;
 }
 
 let engine: Engine | null = null;
@@ -59,6 +65,12 @@ let api: GhostApi | null = null;
 const listeners = new Set<() => void>();
 let unsub: (() => void) | undefined;
 const emit = () => listeners.forEach((f) => f());
+
+/** The cursor's element (GhostLayer.tsx), found by id like the engine does. */
+const ghostEl = () => document.getElementById("ghost");
+const setWave = (on: boolean) => ghostEl()?.classList.toggle("wave", on);
+/** The chat's answer is in the speech bubble (bubble.ts sets these). */
+const answering = () => !!document.querySelector('#bubble.on[data-kind="answer"]');
 
 /** Other modules default to quiet runs that rest where they end. */
 const runOpts = ({ quiet = true, park = false }: RunOptions = {}): RunOptions => ({ quiet, park });
@@ -100,13 +112,18 @@ function wrap(e: Engine, b: Bubble | null): GhostApi {
     cancel: () => e.cancel(false),
     say: (text, o) => b?.say(text, o) ?? false,
     hush: () => b?.hush(),
+    wave: (on) => setWave(on && !e.busy && !answering()),
   };
 }
 
 /** @internal The chat registers its engine and speech bubble (null on unmount). */
 export function register(e: Engine | null, b: Bubble | null = null) {
   unsub?.();
-  unsub = e?.subscribe(emit);
+  unsub = e?.subscribe(() => {
+    if (e.busy) setWave(false); // a run starts: back to the arrow
+    emit();
+  });
+  if (!e) setWave(false);
   engine = e;
   bubble = e ? b : null;
   api = e ? wrap(e, bubble) : null;
