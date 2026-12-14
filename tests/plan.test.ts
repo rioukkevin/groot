@@ -122,7 +122,7 @@ describe("page targets", () => {
   });
 
   test("an open panel is closed first", () => {
-    const steps = plan(goal, snap({ rects: { availability: at(200) }, panel: { ...snap().panel, open: "lili", next: "muscintime" } }));
+    const steps = plan(goal, snap({ rects: { availability: at(200) }, panel: { ...snap().panel, open: "pandora", next: "muscintime" } }));
     expect(ops(steps)).toEqual(["move panel-close", "click panel-close", "settle", "move availability"]);
   });
 });
@@ -168,7 +168,7 @@ describe("project panel", () => {
   });
 
   test("open on the previous project: 'next project' is the cheapest", () => {
-    const steps = plan(goal, snap({ panel: { open: "lili", next: "muscintime", band: { top: 140, bottom: 620 } } }));
+    const steps = plan(goal, snap({ panel: { open: "pandora", next: "muscintime", band: { top: 140, bottom: 620 } } }));
     expect(via(steps)[0]).toBe("panel");
     expect(ops(steps)).toEqual([
       "scroll panel-next",
@@ -183,7 +183,7 @@ describe("project panel", () => {
   test("open on another project: close, then the row (visible → direct)", () => {
     const steps = plan(
       goal,
-      snap({ panel: { open: "overlitch", next: "lili", band: { top: 140, bottom: 620 } }, rects: { "project-muscintime": at(400) } }),
+      snap({ panel: { open: "overlitch", next: "pandora", band: { top: 140, bottom: 620 } }, rects: { "project-muscintime": at(400) } }),
     );
     expect(ops(steps)).toEqual([
       "move panel-close",
@@ -286,10 +286,10 @@ describe("reduced motion", () => {
 
   test("things still open by clicking, without travelling", () => {
     const steps = plan(
-      { kind: "panel", project: "lili", ref: ref("panel", ".what .t") },
-      snap({ instant: true, rects: { "project-lili": at(6000) } }),
+      { kind: "panel", project: "pandora", ref: ref("panel", ".what .t") },
+      snap({ instant: true, rects: { "project-pandora": at(6000) } }),
     );
-    expect(ops(steps)).toEqual(["jump project-lili", "click project-lili", "settle", "jump panel .what .t"]);
+    expect(ops(steps)).toEqual(["jump project-pandora", "click project-pandora", "settle", "jump panel .what .t"]);
     expect(ops(steps).some((s) => s.includes("nav-"))).toBe(false);
   });
 });

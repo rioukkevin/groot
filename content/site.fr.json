@@ -6,7 +6,7 @@
   "availability": "À la recherche d'un CDI, dès maintenant.",
   "sections_md": {
    "about": "Je m'appelle Kévin, développeur web et mobile fullstack à Paris, à la recherche d'un CDI. Je dirige Nareli.\n\nNeuf ans plus tard (une coopérative, un industriel agroalimentaire, un SaaS, une société suisse de capteurs, et aujourd'hui les équipes qui font appel à Nareli), le métier n'a pas changé : être la personne qui porte l'architecture, l'interface, le déploiement et l'appel quand ça casse. Dernièrement : la refonte de la boutique Shopify de Muscintime pour sa nouvelle marque, et des outils à moi : Gantt MCP, qui planifie un projet à partir d'une conversation, et Localhost Aliases, qui donne un nom à chaque serveur de dev.\n\nJe travaille avec l'IA comme avec un bon junior : elle écrit beaucoup, je relis tout, et je reste responsable de ce qui part en production.",
-   "now": "```diff\n  ## Disponibilité\n  \n- Fermé aux missions jusqu'en 2027.\n+ À la recherche d'un CDI, dès maintenant.\n+ Fullstack web & mobile · un mot via le formulaire ci-dessous.\n  \n  ## En ce moment\n+ Je construis Lili · un assistant personnel, entièrement auto-hébergé.\n+ Publication d'Overlitch · une boutique d'overlays pour les streamers Twitch.\n```",
+   "now": "```diff\n  ## Disponibilité\n  \n- Fermé aux missions jusqu'en 2027.\n+ À la recherche d'un CDI, dès maintenant.\n+ Fullstack web & mobile · un mot via le formulaire ci-dessous.\n  \n  ## En ce moment\n+ Je construis Pandora · un assistant personnel, entièrement auto-hébergé.\n+ Publication d'Overlitch · une boutique d'overlays pour les streamers Twitch.\n```",
    "rates": "- **développement** · 600 € / jour · fullstack, web et mobile\n- **management** · 500 € / jour · encadrement d'équipe ou de projet\n- **conseil** · 1 000 € / jour · architecture et direction technique\n- **forfait** · quand le périmètre est assez clair pour être honnête",
    "contact": "- **email** · riou.kkevin@gmail.com\n- **github** · github.com/rioukkevin\n- **linkedin** · in/rioukevin\n\nParis, France · CET · français, anglais"
   }
@@ -54,8 +54,8 @@
    ]
   },
   {
-   "key": "lili",
-   "name": "Lili",
+   "key": "pandora",
+   "name": "Pandora",
    "stack": [
     "Python",
     "llama.cpp",
@@ -71,7 +71,7 @@
    "links": [],
    "what": "Un assistant vocal personnel qui tourne entièrement sur mon propre matériel. Aucune inférence dans le cloud.",
    "paragraphs": [
-    "Lili est mon assistante comme le serait une secrétaire : je lui donne tout et n'importe quoi, elle mémorise, classe et analyse. Quand sa mémoire ne suffit pas, elle cherche sur le web d'elle-même.",
+    "Pandora est mon assistante comme le serait une secrétaire : je lui donne tout et n'importe quoi, elle mémorise, classe et analyse. Quand sa mémoire ne suffit pas, elle cherche sur le web d'elle-même.",
     "Tout tourne à la maison. Un Mac toujours allumé sert d'hôte, joint depuis un second Mac, un iPhone, un iPad et une Apple Watch via Tailscale. La reconnaissance vocale, les modèles de langage et sa voix sont tous locaux : rien ne part vers un cloud.",
     "Nous parlons comme deux personnes : chacun peut interrompre l'autre, et elle peut prendre la parole sur un sujet en cours. Elle propose, elle n'agit jamais seule.",
     "Encore en cours : l'architecture et le design sont arrêtés, le cœur et les apps tournent sur mon Mac de développement, et le passage sur l'hôte vient ensuite."
@@ -85,10 +85,10 @@
     "Interfaces : Electron sur Mac, Expo avec des cibles Swift sur iPhone, iPad et Watch"
    ],
    "images": [
-    "/projects/lili/Thumbnail.jpg",
-    "/projects/lili/Screen1.jpg",
-    "/projects/lili/Screen2.jpg",
-    "/projects/lili/Screen3.jpg"
+    "/projects/pandora/Thumbnail.jpg",
+    "/projects/pandora/Screen1.jpg",
+    "/projects/pandora/Screen2.jpg",
+    "/projects/pandora/Screen3.jpg"
    ]
   },
   {
@@ -373,7 +373,7 @@
    "where": "Paris / à distance",
    "projects": [
     "overlitch",
-    "lili",
+    "pandora",
     "muscintime",
     "gantt-mcp",
     "aliases",
@@ -698,7 +698,7 @@
     "p": "L'IA écrit beaucoup ; je relis tout et je reste responsable de ce qui part en production. Je m'en sers pour coder et pour relire, et j'en fais aussi des produits.",
     "ex": [
      {
-      "project": "lili"
+      "project": "pandora"
      },
      {
       "project": "portfolio"

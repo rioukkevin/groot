@@ -3,7 +3,7 @@
  * golden questions in ml/data/<lang>/questions.fantome.json: every intent the
  * page answers, the known past misses (a bare "CV", team experience, weather
  * in Paris, "how does this portfolio work"), questions about Kévin in the
- * third person ("comment travaille-t-il ?", "les photos de Lili"), requests
+ * third person ("comment travaille-t-il ?", "les photos de Pandora"), requests
  * for the guided tour, the mini-games with the game they name, and a few
  * rows in the other language. Asserts the intent, that the model is sure, and the project or
  * role it names.

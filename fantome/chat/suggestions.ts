@@ -1,6 +1,6 @@
 /**
  * The suggestions under the chat: the guided tour first, then what follows
- * from the last answer ("And at Alpha8?", "Photos of Lili", "More"), then the
+ * from the last answer ("And at Alpha8?", "Photos of Pandora", "More"), then the
  * standing questions. Pure.
  */
 import { roleName, type Last, type TourCtx } from "../ghost/tours";

@@ -6,7 +6,7 @@
   "availability": "Looking for a permanent role (CDI), starting now.",
   "sections_md": {
    "about": "I'm Kévin, fullstack web and mobile developer in Paris, looking for a permanent role. I run Nareli.\n\nNine years in (a cooperative, a food manufacturer, a SaaS, a Swiss sensor company, and now the teams that hire Nareli), the job has stayed the same: be the one person who owns the architecture, the interface, the deploy, and the call when it breaks. Lately that meant rebuilding Muscintime's Shopify store for its new brand, and shipping tools of my own: Gantt MCP, which plans a project from a conversation, and Localhost Aliases, which gives every dev server a name.\n\nI work with AI the way I'd work with a strong junior: it writes a lot, I review everything, and I stay accountable for what ships.",
-   "now": "```diff\n  ## Availability\n  \n- Closed to new missions until 2027.\n+ Looking for a permanent role (CDI), starting now.\n+ Fullstack web & mobile · say hi through the form below.\n  \n  ## Now\n+ Building Lili · a personal assistant, fully self-hosted.\n+ Published Overlitch · a store of overlays for Twitch streamers.\n```",
+   "now": "```diff\n  ## Availability\n  \n- Closed to new missions until 2027.\n+ Looking for a permanent role (CDI), starting now.\n+ Fullstack web & mobile · say hi through the form below.\n  \n  ## Now\n+ Building Pandora · a personal assistant, fully self-hosted.\n+ Published Overlitch · a store of overlays for Twitch streamers.\n```",
    "rates": "- **development** · €600 / day · fullstack, web and mobile\n- **management** · €500 / day · leading a team or a project\n- **consulting** · €1 000 / day · architecture and technical direction\n- **fixed price** · when the scope is clear enough to be honest",
    "contact": "- **email** · riou.kkevin@gmail.com\n- **github** · github.com/rioukkevin\n- **linkedin** · in/rioukevin\n\nParis, France · CET · français, english"
   }
@@ -54,8 +54,8 @@
    ]
   },
   {
-   "key": "lili",
-   "name": "Lili",
+   "key": "pandora",
+   "name": "Pandora",
    "stack": [
     "Python",
     "llama.cpp",
@@ -71,7 +71,7 @@
    "links": [],
    "what": "A personal voice assistant that runs entirely on my own hardware. No cloud inference.",
    "paragraphs": [
-    "Lili is my assistant the way a human secretary would be: I hand her anything, she remembers it, files it and analyses it. When her memory lacks something, she searches the web on her own.",
+    "Pandora is my assistant the way a human secretary would be: I hand her anything, she remembers it, files it and analyses it. When her memory lacks something, she searches the web on her own.",
     "Everything runs at home. An always-on Mac is the host, reached from a second Mac, an iPhone, an iPad and an Apple Watch over Tailscale. Speech recognition, the language models and her voice are all local: nothing leaves for a cloud.",
     "We talk like two people: either one can interrupt, and she may speak first on a subject in progress. She suggests, she never acts on her own.",
     "Still in progress: the architecture and the design are settled, the core and the apps run on my development Mac, and the move to the host comes next."
@@ -85,10 +85,10 @@
     "Interfaces: Electron on the Mac, Expo with Swift targets on iPhone, iPad and Watch"
    ],
    "images": [
-    "/projects/lili/Thumbnail.jpg",
-    "/projects/lili/Screen1.jpg",
-    "/projects/lili/Screen2.jpg",
-    "/projects/lili/Screen3.jpg"
+    "/projects/pandora/Thumbnail.jpg",
+    "/projects/pandora/Screen1.jpg",
+    "/projects/pandora/Screen2.jpg",
+    "/projects/pandora/Screen3.jpg"
    ]
   },
   {
@@ -373,7 +373,7 @@
    "where": "Paris / remote",
    "projects": [
     "overlitch",
-    "lili",
+    "pandora",
     "muscintime",
     "gantt-mcp",
     "aliases",
@@ -698,7 +698,7 @@
     "p": "AI writes a lot; I review everything and stay accountable for what ships. I use it to code and to review, and I also build products with it.",
     "ex": [
      {
-      "project": "lili"
+      "project": "pandora"
      },
      {
       "project": "portfolio"

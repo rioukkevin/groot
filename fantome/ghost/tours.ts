@@ -59,7 +59,7 @@ export function pickSection(role: Role): number {
   return i >= 0 ? i : Math.min(1, role.sections.length - 1);
 }
 
-/** Projects that touch AI, read from their stacks (Lili, Gantt MCP). */
+/** Projects that touch AI, read from their stacks (Pandora, Gantt MCP). */
 export const aiProjects = (c: SiteContent) => c.projects.filter((p) => p.stack.some((s) => /MCP|llama|whisper/i.test(s)));
 
 export const roleName = (r: Role) => r.company || r.title;

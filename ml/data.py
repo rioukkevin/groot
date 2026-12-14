@@ -187,7 +187,7 @@ SLOTS_EN = {
     "company": ["technis", "alpha8", "nareli", "pasquier", "triskalia", "cdg29", "brioche pasquier"],
     "tech": ["react", "next.js", "typescript", "node", "vue", "postgres", "docker",
              "kubernetes", "react native", "graphql", "ai", "llm", "mcp", "tailwind", "python"],
-    "project": ["britch", "diagevol", "overlitch", "lili", "muscintime", "gantt mcp",
+    "project": ["britch", "diagevol", "overlitch", "pandora", "muscintime", "gantt mcp",
                 "localhost aliases", "outrans counter", "the vscode extension", "your old portfolios"],
 }
 SLOTS_FR = {
@@ -196,7 +196,7 @@ SLOTS_FR = {
     "company": ["technis", "alpha8", "nareli", "pasquier", "triskalia", "cdg29", "brioche pasquier"],
     "tech": ["react", "next.js", "typescript", "node", "vue", "postgres", "docker",
              "kubernetes", "react native", "graphql", "l'ia", "les llm", "tailwind", "python"],
-    "project": ["britch", "diagevol", "overlitch", "lili", "muscintime", "gantt mcp",
+    "project": ["britch", "diagevol", "overlitch", "pandora", "muscintime", "gantt mcp",
                 "localhost aliases", "outrans counter", "l'extension vscode", "tes anciens portfolios"],
 }
 

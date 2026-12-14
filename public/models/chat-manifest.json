@@ -3,7 +3,7 @@
     "buckets": 418043,
     "bytes": 6699888,
     "dim": 16,
-    "file": "/models/chat-en.f08e5a7678.bin",
+    "file": "/models/chat-en.1a945dd68d.bin",
     "hidden": 48,
     "labels": 30,
     "trainedAt": "2026-12-14"
@@ -12,7 +12,7 @@
     "buckets": 418043,
     "bytes": 6699888,
     "dim": 16,
-    "file": "/models/chat-fr.e8d0fcd741.bin",
+    "file": "/models/chat-fr.7854d3d94a.bin",
     "hidden": 48,
     "labels": 30,
     "trainedAt": "2026-12-14"

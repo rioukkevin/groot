@@ -456,7 +456,7 @@
   {"text": "qui a fait ce site ?", "intent": "about_site"},
   {"text": "est-ce que le modèle tourne en local dans mon navigateur ?", "intent": "about_site"},
   {"text": "parle moi d'Overlitch", "intent": "get_project"},
-  {"text": "c'est quoi Lili ?", "intent": "get_project"},
+  {"text": "c'est quoi Pandora ?", "intent": "get_project"},
   {"text": "Gantt MCP ça sert à quoi", "intent": "get_project"},
   {"text": "raconte-moi ton projet portfolio, les anciennes versions", "intent": "get_project"},
   {"text": "Le projet Portfolio : tu en es à combien de versions depuis le début ?", "intent": "get_project"},
