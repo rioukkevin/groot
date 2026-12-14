@@ -13,46 +13,17 @@
  },
  "projects": [
   {
-   "key": "overlitch",
-   "name": "Overlitch",
-   "color": "#f8cf3a",
-   "stack": [
-    "Next.js 16",
-    "React 19",
-    "Postgres/Drizzle",
-    "Better Auth",
-    "Polar",
-    "Vite",
-    "Twitch API"
-   ],
+   "key": "athle-equipements",
+   "name": "Athlé Equipements",
+   "color": "#e85d8a",
+   "stack": [],
    "year": "2026",
-   "status": "live",
-   "links": [
-    {
-     "label": "overlitch.com",
-     "url": "https://overlitch.com"
-    }
-   ],
-   "what": "A store of Twitch stream overlays: pay once, keep a lifetime license, paste one URL into OBS.",
-   "paragraphs": [
-    "Overlitch sells overlays for Twitch streamers: alerts, scenes, live boards. One payment gives a lifetime license with updates included, and no monthly fee.",
-    "An overlay is a single browser source in OBS. The URL holds only the license key: the overlay fetches a short-lived Twitch session and the buyer's customization from the site, then talks to Twitch directly, with BTTV, FFZ and 7TV for emotes. Switch scenes and the overlay follows; an edit in the dashboard reaches OBS within a minute, with no new URL to paste.",
-    "Before paying, the store's playground fires test events at the real overlay - subs, gifted subs, bits, raids - and lets you change its colors.",
-    "The catalog opens with more than twenty packs, each with its own universe: steampunk, origami, voxel, comic, and the rest."
-   ],
-   "bullets": [
-    "Store, customer dashboard and admin in one Next.js 16 app, in English and French",
-    "Postgres with Drizzle, Better Auth with magic links",
-    "Polar for payments, Etsy as a second sales channel",
-    "Each overlay is its own Vite bundle, built on a shared kit",
-    "Signed license keys, encrypted Twitch tokens"
-   ],
-   "images": [
-    "/projects/overlitch/Thumbnail.jpg",
-    "/projects/overlitch/Screen1.jpg",
-    "/projects/overlitch/Screen2.jpg",
-    "/projects/overlitch/Screen3.jpg"
-   ]
+   "status": "in progress",
+   "links": [],
+   "what": "Cataloguing the French Athletics Federation's sports facilities, for AI-assisted decision making.",
+   "paragraphs": [],
+   "bullets": [],
+   "images": []
   },
   {
    "key": "pandora",
@@ -142,71 +113,58 @@
    ]
   },
   {
-   "key": "gantt-mcp",
-   "name": "Gantt MCP",
-   "color": "#3a7be8",
+   "key": "montagemagic",
+   "name": "MontageMagic",
+   "color": "#2ec4d6",
+   "stack": [],
+   "year": "",
+   "status": "in progress",
+   "links": [],
+   "what": "Description coming soon.",
+   "paragraphs": [],
+   "bullets": [],
+   "images": []
+  },
+  {
+   "key": "overlitch",
+   "name": "Overlitch",
+   "color": "#f8cf3a",
    "stack": [
-    "Gantt MCP",
-    "Freemium"
+    "Next.js 16",
+    "React 19",
+    "Postgres/Drizzle",
+    "Better Auth",
+    "Polar",
+    "Vite",
+    "Twitch API"
    ],
    "year": "2026",
    "status": "live",
    "links": [
     {
-     "label": "gantt.nare.li",
-     "url": "https://gantt.nare.li/"
+     "label": "overlitch.com",
+     "url": "https://overlitch.com"
     }
    ],
-   "what": "An MCP service that spares you the pain of building Gantt charts by hand, and wins back the time.",
+   "what": "A store of Twitch stream overlays: pay once, keep a lifetime license, paste one URL into OBS.",
    "paragraphs": [
-    "My analysis is that building Gantt charts today is a pain, while most companies already have an AI subscription in hand. Gantt MCP makes that subscription and project planning work together.",
-    "Connect it to Claude, ChatGPT, Codex, Cursor or any MCP client, describe the project in plain language, and it schedules every task across your team - dependencies, working calendars, resource capacity, critical path - then hands back a shareable chart URL and a PNG you can drop straight into a deck.",
-    "All of these capabilities, combined with the AI's reasoning and the extra information gathered from your task management apps and internal tools, help you build the most reliable Gantt for your projects.",
-    "Free for small and medium projects; collaborating on Gantts needs one small subscription, which will represent less than **0.01%** of your project cost."
+    "Overlitch sells overlays for Twitch streamers: alerts, scenes, live boards. One payment gives a lifetime license with updates included, and no monthly fee.",
+    "An overlay is a single browser source in OBS. The URL holds only the license key: the overlay fetches a short-lived Twitch session and the buyer's customization from the site, then talks to Twitch directly, with BTTV, FFZ and 7TV for emotes. Switch scenes and the overlay follows; an edit in the dashboard reaches OBS within a minute, with no new URL to paste.",
+    "Before paying, the store's playground fires test events at the real overlay - subs, gifted subs, bits, raids - and lets you change its colors.",
+    "The catalog opens with more than twenty packs, each with its own universe: steampunk, origami, voxel, comic, and the rest."
    ],
    "bullets": [
-    "Dependency Scheduling",
-    "Working Calendars",
-    "Resources and specialties",
-    "Levelling and warnings",
-    "Group and WBS rollup",
-    "Critical Path and milestones",
-    "Progress and baselines",
-    "Any unit",
-    "SVG, PNG and CSV exports"
+    "Store, customer dashboard and admin in one Next.js 16 app, in English and French",
+    "Postgres with Drizzle, Better Auth with magic links",
+    "Polar for payments, Etsy as a second sales channel",
+    "Each overlay is its own Vite bundle, built on a shared kit",
+    "Signed license keys, encrypted Twitch tokens"
    ],
    "images": [
-    "/projects/gantt-mcp/Thumbnail.jpg",
-    "/projects/gantt-mcp/Screen1.jpg",
-    "/projects/gantt-mcp/Screen2.jpg"
-   ]
-  },
-  {
-   "key": "aliases",
-   "name": "Localhost Aliases",
-   "color": "#6dab3c",
-   "stack": [
-    "Mac native app and web"
-   ],
-   "year": "2026",
-   "status": "shipped",
-   "links": [
-    {
-     "label": "Website",
-     "url": "https://aliases.nare.li"
-    }
-   ],
-   "what": "A Mac app that gives every local dev server a memorable address, like http://groot.test, instead of a port number.",
-   "paragraphs": [
-    "Localhost Aliases keeps a small root agent on the machine and maps hostnames to 127.0.0.1 ports, so a project answers at a name you can remember and share across its tooling rather than at :3001 today and :3002 tomorrow.",
-    "Aliases are created from a native app, a CLI, or an MCP server, which means an AI coding agent working in a repo can name the dev server it just started. A project can carry its own alias in a small JSON file, so the mapping travels with the code.",
-    "While the app is running, adding or removing an alias needs no admin prompt; the one-time setup is the only moment macOS asks. Project aliases are plain http on purpose: a local development address has nothing to protect and nothing to certify.",
-    "Shipped in 2026 as part of the Nareli tooling, and used daily on every project here, this one included."
-   ],
-   "bullets": [],
-   "images": [
-    "/projects/aliases/Thumbnail.jpg",
-    "/projects/aliases/Screen1.jpg"
+    "/projects/overlitch/Thumbnail.jpg",
+    "/projects/overlitch/Screen1.jpg",
+    "/projects/overlitch/Screen2.jpg",
+    "/projects/overlitch/Screen3.jpg"
    ]
   },
   {
@@ -248,30 +206,32 @@
    ]
   },
   {
-   "key": "athle-equipements",
-   "name": "Athlé Equipements",
-   "color": "#e85d8a",
-   "stack": [],
+   "key": "aliases",
+   "name": "Localhost Aliases",
+   "color": "#6dab3c",
+   "stack": [
+    "Mac native app and web"
+   ],
    "year": "2026",
-   "status": "in progress",
-   "links": [],
-   "what": "Cataloguing the French Athletics Federation's sports facilities, for AI-assisted decision making.",
-   "paragraphs": [],
+   "status": "shipped",
+   "links": [
+    {
+     "label": "Website",
+     "url": "https://aliases.nare.li"
+    }
+   ],
+   "what": "A Mac app that gives every local dev server a memorable address, like http://groot.test, instead of a port number.",
+   "paragraphs": [
+    "Localhost Aliases keeps a small root agent on the machine and maps hostnames to 127.0.0.1 ports, so a project answers at a name you can remember and share across its tooling rather than at :3001 today and :3002 tomorrow.",
+    "Aliases are created from a native app, a CLI, or an MCP server, which means an AI coding agent working in a repo can name the dev server it just started. A project can carry its own alias in a small JSON file, so the mapping travels with the code.",
+    "While the app is running, adding or removing an alias needs no admin prompt; the one-time setup is the only moment macOS asks. Project aliases are plain http on purpose: a local development address has nothing to protect and nothing to certify.",
+    "Shipped in 2026 as part of the Nareli tooling, and used daily on every project here, this one included."
+   ],
    "bullets": [],
-   "images": []
-  },
-  {
-   "key": "montagemagic",
-   "name": "MontageMagic",
-   "color": "#2ec4d6",
-   "stack": [],
-   "year": "",
-   "status": "in progress",
-   "links": [],
-   "what": "Description coming soon.",
-   "paragraphs": [],
-   "bullets": [],
-   "images": []
+   "images": [
+    "/projects/aliases/Thumbnail.jpg",
+    "/projects/aliases/Screen1.jpg"
+   ]
   },
   {
    "key": "smart-flooring",
@@ -292,43 +252,43 @@
    "images": []
   },
   {
-   "key": "vscode-commit",
-   "name": "VSCode Git Commit",
-   "color": "#ce4638",
+   "key": "gantt-mcp",
+   "name": "Gantt MCP",
+   "color": "#3a7be8",
    "stack": [
-    "TypeScript",
-    "VSCode API"
+    "Gantt MCP",
+    "Freemium"
    ],
-   "year": "2022",
-   "status": "on hold",
+   "year": "2026",
+   "status": "live",
    "links": [
     {
-     "label": "Marketplace",
-     "url": null
-    },
-    {
-     "label": "Documentation",
-     "url": null
-    },
-    {
-     "label": "UI settings generator",
-     "url": null
+     "label": "gantt.nare.li",
+     "url": "https://gantt.nare.li/"
     }
    ],
-   "what": "A VSCode extension that templates commit messages in the editor.",
+   "what": "An MCP service that spares you the pain of building Gantt charts by hand, and wins back the time.",
    "paragraphs": [
-    "An extension that standardises Git commit messages from inside VSCode: an interface that generates structured, consistent messages, so a project's history stays readable.",
-    "The idea came out of company work, where every developer wrote commit messages their own way and the history became hard to follow. A uniform frame makes the convention the path of least resistance rather than a document nobody opens.",
-    "Over 40 stars on GitHub and more than 20 000 downloads. The numbers say it found the developers who had the same problem.",
-    "After the first release I added a dedicated site: a configuration generator with a real interface, and a web version of the documentation.",
-    "Development is on hold, deliberately. The successor extends the same idea across multiple editors from a single, more flexible configuration file."
+    "My analysis is that building Gantt charts today is a pain, while most companies already have an AI subscription in hand. Gantt MCP makes that subscription and project planning work together.",
+    "Connect it to Claude, ChatGPT, Codex, Cursor or any MCP client, describe the project in plain language, and it schedules every task across your team - dependencies, working calendars, resource capacity, critical path - then hands back a shareable chart URL and a PNG you can drop straight into a deck.",
+    "All of these capabilities, combined with the AI's reasoning and the extra information gathered from your task management apps and internal tools, help you build the most reliable Gantt for your projects.",
+    "Free for small and medium projects; collaborating on Gantts needs one small subscription, which will represent less than **0.01%** of your project cost."
    ],
-   "bullets": [],
+   "bullets": [
+    "Dependency Scheduling",
+    "Working Calendars",
+    "Resources and specialties",
+    "Levelling and warnings",
+    "Group and WBS rollup",
+    "Critical Path and milestones",
+    "Progress and baselines",
+    "Any unit",
+    "SVG, PNG and CSV exports"
+   ],
    "images": [
-    "/projects/vscode-commit/Thumbnail.jpg",
-    "/projects/vscode-commit/Screen1.jpg",
-    "/projects/vscode-commit/Screen2.jpg",
-    "/projects/vscode-commit/Demo.gif"
+    "/projects/gantt-mcp/Thumbnail.jpg",
+    "/projects/gantt-mcp/Screen1.jpg",
+    "/projects/gantt-mcp/Screen2.jpg"
    ]
   },
   {
@@ -390,6 +350,46 @@
     "/projects/britch/Thumbnail.jpg",
     "/projects/britch/Screen1.jpg",
     "/projects/britch/Screen2.jpg"
+   ]
+  },
+  {
+   "key": "vscode-commit",
+   "name": "VSCode Git Commit",
+   "color": "#ce4638",
+   "stack": [
+    "TypeScript",
+    "VSCode API"
+   ],
+   "year": "2022",
+   "status": "on hold",
+   "links": [
+    {
+     "label": "Marketplace",
+     "url": null
+    },
+    {
+     "label": "Documentation",
+     "url": null
+    },
+    {
+     "label": "UI settings generator",
+     "url": null
+    }
+   ],
+   "what": "A VSCode extension that templates commit messages in the editor.",
+   "paragraphs": [
+    "An extension that standardises Git commit messages from inside VSCode: an interface that generates structured, consistent messages, so a project's history stays readable.",
+    "The idea came out of company work, where every developer wrote commit messages their own way and the history became hard to follow. A uniform frame makes the convention the path of least resistance rather than a document nobody opens.",
+    "Over 40 stars on GitHub and more than 20 000 downloads. The numbers say it found the developers who had the same problem.",
+    "After the first release I added a dedicated site: a configuration generator with a real interface, and a web version of the documentation.",
+    "Development is on hold, deliberately. The successor extends the same idea across multiple editors from a single, more flexible configuration file."
+   ],
+   "bullets": [],
+   "images": [
+    "/projects/vscode-commit/Thumbnail.jpg",
+    "/projects/vscode-commit/Screen1.jpg",
+    "/projects/vscode-commit/Screen2.jpg",
+    "/projects/vscode-commit/Demo.gif"
    ]
   },
   {
@@ -636,6 +636,11 @@
    ],
    "projects": []
   }
+ ],
+ "extras": [
+  "I taught Vue.js courses at MyDigitalSchool.",
+  "I volunteered at the Outrans association's 15th anniversary.",
+  "I was part of an influencer's team for 2 years."
  ],
  "education": [
   {

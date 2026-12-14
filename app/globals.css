@@ -346,6 +346,7 @@ main > section:not(#profile)::before {
 @keyframes role-flash { 0% { opacity: 0; } 20% { opacity: 1; } 100% { opacity: 0; } }
 .edu { display: grid; border-top: 1px solid var(--line); }
 .edu div { display: grid; grid-template-columns: 9.5em minmax(0, 1fr) minmax(0, auto); gap: 16px; padding: 16px 20px; border-bottom: 1px solid var(--line); }
+.edu.extras div { grid-template-columns: minmax(0, 1fr); }
 
 /* ── projects ─────────────────────────────────────────────────────────── */
 .plist { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); }

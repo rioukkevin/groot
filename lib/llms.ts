@@ -62,6 +62,10 @@ export function llmsTxt(c: SiteContent, locale: Locale, full: boolean) {
     out.push("");
   }
 
+  out.push("## Alongside", "");
+  for (const x of c.extras) out.push(`- ${x}`);
+  out.push("");
+
   out.push("## Education", "");
   for (const e of c.education) out.push(`- ${e.what}, ${e.where} (${e.when})`);
   out.push("");

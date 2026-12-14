@@ -41,7 +41,7 @@
   {"q": "c'est quoi Diagevol ?", "intent": "get_project", "project": "diagevol"},
   {"q": "c'est quoi Britch ?", "intent": "get_project", "project": "britch"},
   {"q": "le compteur Outrans, c'est quoi ?", "intent": "get_project", "project": "outrans-counter"},
-  {"q": "c'est quoi ton dernier projet ?", "intent": "get_project", "project": "overlitch"},
+  {"q": "c'est quoi ton dernier projet ?", "intent": "get_project", "project": "athle-equipements"},
   {"q": "montre des captures de Muscintime", "intent": "get_photos", "project": "muscintime"},
   {"q": "des images d'Overlitch ?", "intent": "get_photos", "project": "overlitch"},
   {"q": "c'est quoi ta stack ?", "intent": "get_skills"},

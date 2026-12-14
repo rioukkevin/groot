@@ -93,6 +93,8 @@ export interface SiteContent {
   method: Method;
   projects: Project[];
   roles: Role[];
+  /** What Kévin did alongside his roles (teaching, volunteering…), one sentence each, shown under the experience. */
+  extras: string[];
   education: Study[];
   stack: Group[];
   softSkills: Group[];

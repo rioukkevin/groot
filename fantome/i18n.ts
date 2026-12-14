@@ -19,6 +19,7 @@ const fr = {
   lang: { label: "Langue / Language", current: "FR", other: "EN" },
   h: {
     roles: "Expériences",
+    extras: "En parallèle",
     education: "Formation",
     projects: "Projets",
     stack: "Stack",
@@ -140,6 +141,7 @@ const en: Strings = {
   lang: { label: "Language / Langue", current: "EN", other: "FR" },
   h: {
     roles: "Experience",
+    extras: "Alongside",
     education: "Education",
     projects: "Projects",
     stack: "Stack",

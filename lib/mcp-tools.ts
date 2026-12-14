@@ -159,6 +159,7 @@ export const TOOLS: ToolDef[] = [
       ai: Object.fromEntries(c.aiSkills.map((g) => [g.group, g.items])),
       soft: Object.fromEntries(c.softSkills.map((g) => [g.group, g.items])),
       education: c.education,
+      alongside: c.extras,
     }),
   },
   {
