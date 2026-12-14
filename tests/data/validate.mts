@@ -15,16 +15,18 @@ interface Row {
   /** Golden files (questions.fantome.json) name the target here instead of in `slot`. */
   project?: string;
   role?: string;
+  game?: string;
 }
 
 const INTENTS = new Set([
   "get_profile", "get_availability", "get_rates", "get_contact", "get_email",
   "list_roles", "get_role", "list_projects", "get_project", "get_skills",
   "get_soft_skills", "get_education", "get_photos", "get_resume", "get_approach", "get_tour",
-  "set_theme", "help",
+  "play_game", "set_theme", "help",
   "greeting", "thanks", "goodbye", "how_are_you", "about_site",
   "compliment", "affirm", "deny", "more", "language", "unknown",
 ]);
+const GAMES = new Set(["tictactoe", "connect4", "nim"]);
 const RATES = new Set(["development", "management", "consulting", "fixed"]);
 const CHANNELS = new Set(["email", "linkedin", "github"]);
 
@@ -62,6 +64,7 @@ rows.forEach((r, i) => {
   const ordinal = (v: string) => v === "latest" || v === "first";
   if (r.project !== undefined && !projects.has(r.project) && !ordinal(r.project)) problems.push(`${where}: project must be a project key or latest|first`);
   if (r.role !== undefined && !roles.has(r.role) && !ordinal(r.role)) problems.push(`${where}: role must be a role key or latest|first`);
+  if (r.game !== undefined && (r.intent !== "play_game" || !GAMES.has(r.game))) problems.push(`${where}: game must be tictactoe|connect4|nim, on play_game only`);
 
   const s = r.slot;
   switch (r.intent) {

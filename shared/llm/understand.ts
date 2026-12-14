@@ -1,7 +1,8 @@
 import { classify } from "./intent";
-import { findOrdinal, findProject, findRole, projectByOrdinal, roleByOrdinal } from "./slots";
+import { findGame, findOrdinal, findProject, findRole, projectByOrdinal, roleByOrdinal } from "./slots";
 
 import type { Tier } from "./intent";
+import type { Game } from "./slots";
 import type { SiteContent } from "@/content";
 import type { Locale } from "@/shared/content/locale";
 
@@ -28,6 +29,8 @@ export interface Understanding {
   unsure: boolean;
   project?: string;
   role?: string;
+  /** For `play_game`: the game named, if one is. */
+  game?: Game;
 }
 
 /** The intents a project or a role is looked for in. Elsewhere a name is
@@ -58,6 +61,8 @@ export async function understand(
   if (intent === "list_projects" && project) intent = "get_project";
   if (intent === "list_roles" && role) intent = "get_role";
 
+  const game = intent === "play_game" ? findGame(question) : undefined;
+
   const ordinal = findOrdinal(question);
   if (ordinal && intent === "get_project" && !project) project = projectByOrdinal(ordinal, content);
   if (ordinal && intent === "get_role" && !role) role = roleByOrdinal(ordinal, content);
@@ -70,5 +75,6 @@ export async function understand(
     unsure,
     ...(project ? { project } : {}),
     ...(role ? { role } : {}),
+    ...(game ? { game } : {}),
   };
 }

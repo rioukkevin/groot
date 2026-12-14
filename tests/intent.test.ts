@@ -4,7 +4,8 @@
  * page answers, the known past misses (a bare "CV", team experience, weather
  * in Paris, "how does this portfolio work"), questions about Kévin in the
  * third person ("comment travaille-t-il ?", "les photos de Lili"), requests
- * for the guided tour, and a few rows in the other language. Asserts the intent, that the model is sure, and the project or
+ * for the guided tour, the mini-games with the game they name, and a few
+ * rows in the other language. Asserts the intent, that the model is sure, and the project or
  * role it names.
  *
  *   bun test tests/intent.test.ts
@@ -29,6 +30,7 @@ interface Golden {
   intent: string;
   project?: string;
   role?: string;
+  game?: string;
 }
 
 const LOCALES: Locale[] = ["en", "fr"];
@@ -92,7 +94,7 @@ describe("full tier", () => {
       });
 
       for (const r of rows) {
-        test(`${r.intent}${r.project ? ` · ${r.project}` : ""}${r.role ? ` · ${r.role}` : ""} — ${r.q}`, async () => {
+        test(`${r.intent}${r.project ? ` · ${r.project}` : ""}${r.role ? ` · ${r.role}` : ""}${r.game ? ` · ${r.game}` : ""} — ${r.q}`, async () => {
           const u = await understand(r.q, l, getContent(l));
           expect(u.tier).toBe("full");
           if (r.intent === "unknown") {
@@ -104,6 +106,7 @@ describe("full tier", () => {
           expect(u.unsure).toBe(false);
           expect(u.project).toBe(r.project);
           expect(u.role).toBe(r.role);
+          expect(u.game as string | undefined).toBe(r.game);
         });
       }
     });

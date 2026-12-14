@@ -28,7 +28,7 @@ from pathlib import Path
 
 import data
 
-BUCKETS = 7680  # fourteen intents in 7 680 buckets land near 250 KB, under the 256 KB budget
+BUCKETS = 7168  # fifteen intents in 7 168 buckets land near 255 KB, under the 256 KB budget
 NGRAM_MIN, NGRAM_MAX = 3, 5
 EPOCHS = 2200
 LR = 3.0

@@ -144,6 +144,26 @@ export function findRole(question: string, c: SiteContent, weak = false): string
   return inside.length === 1 ? inside[0].key : undefined;
 }
 
+// ── games ─────────────────────────────────────────────────────────────────
+
+export type Game = "tictactoe" | "connect4" | "nim";
+
+/** Every name a game goes by, matched on whole words of the normalised
+ *  question ("tic-tac-toe" arrives as "tic tac toe", "puissance 4" as two
+ *  words). Typos of the longer names are caught by a prefix. */
+const GAMES: [RegExp, Game][] = [
+  [/ (tic ?tac ?toe?|tictactoe|morpi?o?n|morpoin|oxo|noughts and crosses|xs and os|x and o|croix et ronds?) /, "tictactoe"],
+  [/ (puiss?ance (4|quatre)|p ?4|conn?ect ?(4|four)|connect four|aligne 4|4 in a row|four in a row) /, "connect4"],
+  [/ (nim+|all?ume?ttes?|allumette|matches|matchsticks?|matchstick|batons|sticks) /, "nim"],
+];
+
+/** The one game a question names, or undefined — also when it names two. */
+export function findGame(question: string): Game | undefined {
+  const q = ` ${norm(question)} `.replace(/(\d)/g, " $1 ").replace(/\s+/g, " ");
+  const hits = new Set(GAMES.filter(([re]) => re.test(q)).map(([, g]) => g));
+  return hits.size === 1 ? [...hits][0] : undefined;
+}
+
 // ── ordinals ──────────────────────────────────────────────────────────────
 
 /** "the latest / the first" — a superlative standing in for a name. */

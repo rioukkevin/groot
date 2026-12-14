@@ -6,11 +6,13 @@ answer is the page's own content, so a model never states a fact and cannot
 invent one. `shared/llm/understand.ts` is the one entry the page calls:
 
 ```ts
-understand(question, locale, content) // → { intent, confidence, runnerUp, tier, unsure, project?, role? }
+understand(question, locale, content) // → { intent, confidence, runnerUp, tier, unsure, project?, role?, game? }
 ```
 
 `unsure` is the gate the eval numbers below go through: confidence under 0.5,
-or less than 0.15 ahead of the runner-up. `project` and `role` are content
+or less than 0.15 ahead of the runner-up. `game` (`tictactoe`, `connect4`, `nim`) is
+the mini-game a `play_game` question names, found by keyword ("morpion",
+"puissance 4", "allumettes"…). `project` and `role` are content
 keys found by name or alias in the question (`shared/llm/slots.ts`), looked
 for only when the intent is about projects (`get_project`, `get_photos`,
 `list_projects`) or roles (`get_role`, `list_roles`); a named one narrows the
@@ -18,8 +20,8 @@ list intent to the single one.
 
 | tier  | file                          | size    | intents | when it answers                         |
 | ----- | ----------------------------- | ------- | ------- | --------------------------------------- |
-| light | `public/models/intent-{lang}.json`   | 255 KB  | 14      | from the first keystroke                |
-| full  | `public/models/chat-{lang}.<hash>.bin` | 6.70 MB | 29      | once the page has loaded and gone quiet |
+| light | `public/models/intent-{lang}.json`   | 257 KB  | 15      | from the first keystroke                |
+| full  | `public/models/chat-{lang}.<hash>.bin` | 6.70 MB | 30      | once the page has loaded and gone quiet |
 
 ```bash
 bun run ml:train          # light tier · ~75s · python3, no dependencies
@@ -39,21 +41,21 @@ text-message spellings and the other language mixed in, fits in 6.7 MB.
 
 ## The light tier
 
-Hashed character n-grams (3–5, plus whole words) into 7 680 buckets, feeding
+Hashed character n-grams (3–5, plus whole words) into 7 168 buckets, feeding
 multinomial logistic regression, quantised to int8. Trained by `train.py` on
 `data.py`: templates crossed with slot fills. Fourteen intents: profile,
 availability, rates, contact, roles, one role, projects, one project, skills,
-education, CV, approach, tour, unknown. Held-out accuracy is 92% (en) and
-91% (fr); on the independent eval through the same gate as the full
+education, CV, approach, tour, games, unknown. Held-out accuracy is 88%
+(en) and 88% (fr); on the independent eval through the same gate as the full
 tier, about 70% — a stopgap for the first seconds, not the model that matters.
 
 ## The full tier
 
 fastText-shaped: hashed character n-grams (3–6), whole words, word bigrams
 and a token-count marker → an int8 embedding table → mean pool → a 48-unit
-ReLU layer → softmax over 29 intents. The table is 418 051 buckets × 16
+ReLU layer → softmax over 30 intents. The table is 418 043 buckets × 16
 dims; that number is derived from the byte budget downwards (the largest
-prime that fits), so each file is exactly 6 699 820 bytes. More buckets means
+prime that fits), so each file is exactly 6 699 888 bytes. More buckets means
 fewer hash collisions, which is the one thing that gets better with size here.
 
 Trained by `train_chat.py` on `data/<lang>/`:
@@ -77,12 +79,11 @@ lead-ins and tails, a lost word, casing, punctuation. Each model also learns
 about half of the other language's rows, because visitors on /fr type English
 and vice versa. Held-out is by template, not by row, so the number is honest.
 
-Unseen-only eval through the 0.5/0.15 gate: 93.0% (en, 287 rows) and 92.6%
-(fr, 309 rows); top-1 95.8% and 94.8%. The same rows through the first
-(terminal) models: 75.3% and 78.3%. Being unsure about nonsense counts as
+Unseen-only eval through the 0.5/0.15 gate: 94.8% (en, 362 rows) and 92.8%
+(fr, 387 rows); top-1 95.3% and 93.5%. Being unsure about nonsense counts as
 right.
 
-Two blind sets were written by someone who never saw the training data, and
+Blind sets were written by someone who never saw the training data, and
 were measured before being merged into `eval.json`:
 
 - the method (`get_approach`, 25 rows): 72% (en), 80% (fr);
@@ -91,6 +92,15 @@ were measured before being merged into `eval.json`:
   the guided tour (`get_tour`, 15 rows): 87% (en), 67% (fr); `help` (8 rows):
   75%, 88%. The tour and help numbers were taken after a second pass of
   templates written on seeing only these aggregates, not the rows.
+- the mini-games (`play_game`): a first set of 30 rows per language was
+  not kept blind (its writer's report quoted rows, typos and names, and the
+  templates and the game keywords were written after reading it). On a
+  second set written afterwards and scored once, untouched: 87% (en) and
+  77% (fr) with the full tier, every miss unsure rather than wrong; the game
+  is found in 15 and 16 of 18 rows that name one, with no false hits; the 25
+  contrast rows (contact, help, tour, skills, other games) hold at 92% and
+  88%. The light tier gets 43% and 27% of these: it is the full tier that
+  carries this intent.
 
 `bun test tests/intent.test.ts` runs `questions.fantome.json` through the
 shipped files and `understand()`: every row must land on its intent, sure,
@@ -101,7 +111,7 @@ with its project or role, on the full tier; the light tier must get at least
 
 ```
 "KRNN" · uint32 LE header length (2048) · JSON header, space-padded ·
-int8 table (buckets × dim) · float32 head: w1 (48×16), b1, w2 (29×48), b2
+int8 table (buckets × dim) · float32 head: w1 (48×16), b1, w2 (30×48), b2
 ```
 
 The header carries the labels, the per-dimension dequantisation scales and

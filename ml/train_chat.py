@@ -5,8 +5,8 @@ Trains the full-tier intent model: one per language, sized to fill 6.70 MB.
     uv run --python 3.12 --with numpy python ml/train_chat.py fr       # one
 
 Why a second, larger model when a 200 KB one already routes questions: the
-light one knows fourteen intents and is trained on a few hundred templates. This
-one knows twenty-nine — the conversational turns (hello, thanks, tell me more,
+light one knows fifteen intents and is trained on a few hundred templates. This
+one knows thirty — the conversational turns (hello, thanks, tell me more,
 do you speak French) and every section of the page — and is trained on tens of thousands of
 noised variants, so a typo, a lead-in, a text-message spelling or a question in
 the other language still lands. It is the model the page swaps to once it
@@ -64,7 +64,7 @@ LABELS = sorted(
     [
         "get_profile", "get_availability", "get_rates", "get_contact", "get_email",
         "list_roles", "get_role", "list_projects", "get_project", "get_skills",
-        "get_soft_skills", "get_education", "get_photos", "get_resume", "get_approach", "get_tour",
+        "get_soft_skills", "get_education", "get_photos", "get_resume", "get_approach", "get_tour", "play_game",
         "set_theme", "help",
         "greeting", "thanks", "goodbye", "how_are_you", "about_site",
         "compliment", "affirm", "deny", "more", "language", "unknown",

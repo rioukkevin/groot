@@ -1,20 +1,20 @@
 {
   "en": {
-    "buckets": 418051,
-    "bytes": 6699820,
+    "buckets": 418043,
+    "bytes": 6699888,
     "dim": 16,
-    "file": "/models/chat-en.af633f4134.bin",
+    "file": "/models/chat-en.f08e5a7678.bin",
     "hidden": 48,
-    "labels": 29,
+    "labels": 30,
     "trainedAt": "2026-12-14"
   },
   "fr": {
-    "buckets": 418051,
-    "bytes": 6699820,
+    "buckets": 418043,
+    "bytes": 6699888,
     "dim": 16,
-    "file": "/models/chat-fr.a040ed17e3.bin",
+    "file": "/models/chat-fr.e8d0fcd741.bin",
     "hidden": 48,
-    "labels": 29,
+    "labels": 30,
     "trainedAt": "2026-12-14"
   }
 }

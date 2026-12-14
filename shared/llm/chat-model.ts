@@ -3,7 +3,7 @@
  * `ml/train_chat.py`, one per language, 6.7 MB each.
  *
  * It arrives after the page has loaded and quietly replaces the light model
- * for every question that follows. Twenty-nine intents rather than fourteen:
+ * for every question that follows. Thirty intents rather than fifteen:
  * the conversational turns (hello, thanks, tell me more, do you speak French)
  * and every section of the page, trained on tens of thousands of noised variants so a typo, a
  * lead-in or a question in the other language still lands.

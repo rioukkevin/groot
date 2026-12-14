@@ -6,8 +6,8 @@ import type { Locale } from "@/shared/content/locale";
 /**
  * Runs the intent classifier — whichever tier is on duty.
  *
- * The light model here is the one trained by `ml/train.py`: about 255 KB per
- * language, fetched with the page, fourteen intents. Once `model-tiers.ts` has the
+ * The light model here is the one trained by `ml/train.py`: about 257 KB per
+ * language, fetched with the page, fifteen intents. Once `model-tiers.ts` has the
  * full model in memory, `classify()` uses that instead; the caller sees the
  * same shape either way, plus which tier answered so the transcript can say.
  *

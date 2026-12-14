@@ -220,6 +220,7 @@ OUT_OF_SCOPE_EN = [
     "how do I lose weight", "what is your opinion on politics",
     "buy me something", "call my mother", "what happened yesterday",
     "where did macron study", "is the president available", "what does elon musk do",
+    "who won the game last night", "best video game", "recommend a board game",
     "weather in paris", "best pizza in naples", "capital of france",
     "best restaurant in paris", "how far is lyon from paris",
     "help", "hello", "hi", "thanks", "ok", "yes", "no", "why", "sure",
@@ -239,6 +240,7 @@ OUT_OF_SCOPE_FR = [
     "comment maigrir", "ton avis sur la politique", "achete moi quelque chose",
     "appelle ma mere", "il s est passe quoi hier",
     "ou a etudie macron", "le president est dispo", "que fait elon musk",
+    "qui a gagne le match hier", "meilleur jeu video", "conseille un jeu de societe",
     "quel temps fait-il a paris", "meilleure pizza de naples", "capitale de la france",
     "meilleur restaurant de paris", "lyon c est loin de paris",
     "aide", "bonjour", "salut", "merci", "ok", "oui", "non", "pourquoi",
@@ -361,6 +363,22 @@ _extend(FR, {
     "get_approach": ["comment travaille-t-il", "sa méthode", "sa démarche", "comment il utilise l'ia", "son approche"],
     "get_tour": ["fais-moi visiter", "fais-moi faire le tour", "par où commencer", "visite guidée", "montre-moi tout",
                  "fais-moi la visite", "montre-moi le site", "je commence par où", "tu peux me guider", "visite stp"],
+})
+
+
+# ── round four: the mini-games (tic-tac-toe, connect four, Nim) ───────────
+
+_extend(EN, {
+    "play_game": ["can we play", "let's play a game", "I want to play", "challenge me", "can I beat your ai",
+                  "play against the ai", "where are the games", "a quick game", "rematch", "let's play tic tac toe",
+                  "connect four", "play nim", "the matches game", "noughts and crosses", "can I play against his ai"],
+    "get_contact": ["can we talk", "can we have a call"],
+})
+_extend(FR, {
+    "play_game": ["on peut jouer", "on joue", "je veux jouer", "défie-moi", "je peux battre ton ia",
+                  "jouer contre l'ia", "où sont les jeux", "une petite partie", "revanche", "on joue au morpion",
+                  "puissance 4", "jouer aux allumettes", "le jeu de nim", "une partie de puissance quatre", "je peux jouer contre son ia"],
+    "get_contact": ["on peut se parler", "on peut s'appeler"],
 })
 
 EN["unknown"] = OUT_OF_SCOPE_EN + gibberish(11, 90)
