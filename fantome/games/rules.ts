@@ -18,7 +18,8 @@ export const opponent = (s: Side): Side => (s === "you" ? "ai" : "you");
 export const sideOf = (m: Mark): Side => (m === 1 ? "you" : "ai");
 
 export interface Rules<S, M> {
-  start(): S;
+  /** The opening position; `starter` plays first. */
+  start(starter: Side): S;
   legal(s: S, m: M): boolean;
   apply(s: S, m: M, by: Side): S;
   /** Who won once `by` has just played, or null while the game goes on. */
@@ -52,12 +53,19 @@ export const connect4: Rules<c4.Board, number> = {
   key: String,
 };
 
-export const nimRules: Rules<nim.Rows, nim.Move> = {
-  start: () => nim.START,
-  legal: (r, m) => m.take >= 1 && m.take <= (r[m.row] ?? 0),
-  apply: (r, m) => nim.apply(r, m),
+/**
+ * Nim: 17 matches when the visitor starts, 18 when the AI does. With perfect
+ * play the opener loses from 17 and wins from 18, so "Imbattable" never loses:
+ * the visitor's chances come from the lower levels' slips.
+ */
+export const nimStart = (starter: Side): number => (starter === "ai" ? nim.WINNING_START : nim.LOSING_START);
+
+export const nimRules: Rules<number, number> = {
+  start: nimStart,
+  legal: (n, k) => nim.moves(n).includes(k),
+  apply: (n, k) => nim.apply(n, k),
   // Misère: whoever takes the last match loses.
-  outcome: (r, by) => (nim.isOver(r) ? opponent(by) : null),
-  ai: (r, level, rng) => nim.aiMove(r, level, rng),
-  key: (m) => `${m.row}-${m.take}`,
+  outcome: (n, by) => (nim.isOver(n) ? opponent(by) : null),
+  ai: (n, level, rng) => nim.aiMove(n, level, rng),
+  key: String,
 };

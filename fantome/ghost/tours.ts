@@ -18,7 +18,7 @@ import type { Role, SiteContent } from "@/content";
 import type { Locale } from "@/shared/content/locale";
 import type { Game } from "@/shared/llm/slots";
 
-import { email as emailOf } from "@/shared/content/derive";
+import { email as emailOf, roleOfProject } from "@/shared/content/derive";
 
 export type Action =
   | { do: "reach"; goal: Goal }
@@ -153,6 +153,8 @@ export function project({ content, t }: TourCtx, key: string): Script {
     { do: "phase", n: 3 },
     { do: "mark", ref: PANEL_WHAT },
     { do: "mark", ref: ref("panel-section-0") },
+    // Where it was built: the pill linking back to the role (pointed at, not clicked).
+    ...(roleOfProject(content, p.key) ? [{ do: "hover", ref: ref("panel-role"), ms: 500 } as Action] : []),
   ];
 }
 
@@ -210,6 +212,8 @@ export function role({ content, t }: TourCtx, key: string): Script {
     { do: "phase", n: 3 },
     { do: "hover", ref: sec, ms: 260 },
     { do: "mark", ref: sec },
+    // The projects built there, chip by chip.
+    ...(r.projects ?? []).map((k): Action => ({ do: "hover", ref: ref(`role-${r.key}-project-${k}`), ms: 200 })),
   ];
 }
 

@@ -43,6 +43,7 @@ export function TicTacToe({ round, press, t, boardRef, active }: BoardProps<Boar
             type="button"
             className={`cell${who ? ` ${who}` : ""}${w?.line.includes(i) ? " win" : ""}`}
             data-move={i}
+            style={{ "--i": (i % 3) + Math.floor(i / 3) } as React.CSSProperties}
             aria-label={t.cell(Math.floor(i / 3) + 1, (i % 3) + 1, who)}
             aria-disabled={locked || c !== 0}
             onClick={() => press(i)}

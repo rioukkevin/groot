@@ -7,7 +7,11 @@ import type { Project } from "@/content";
 import type { Locale } from "@/shared/content/locale";
 
 /** A project with its gallery's optimised URLs. */
-export type PanelProject = Project & { shots: Optimized[] };
+export type PanelProject = Project & {
+  shots: Optimized[];
+  /** The role it was built in (derived from `Role.projects`), for the "built at" link. */
+  role?: { key: string; company: string };
+};
 
 /** "Line\n- item\n- item" → paragraphs and lists, every text run highlightable. */
 function Paragraph({ text }: { text: string }) {
@@ -66,6 +70,14 @@ export function ProjectPanel({
       </div>
       <h2 id="dw-name">{p.name}</h2>
       <p className="meta">{meta}</p>
+      {p.role && (
+        // PanelHost's delegated `[data-goto-role]` click closes the panel, then scrolls to and opens the role.
+        <button className="dwrole" type="button" data-goto-role={p.role.key} data-target="panel-role">
+          <span className="meta">{t.builtAt}</span>
+          <span className="co">{p.role.company}</span>
+          <span aria-hidden="true">↙</span>
+        </button>
+      )}
       <p className="what">
         <span className="t">{p.what}</span>
       </p>

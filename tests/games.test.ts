@@ -9,6 +9,7 @@ import { describe, expect, test } from "bun:test";
 import * as c4 from "@/fantome/games/ai/connect4";
 import * as nim from "@/fantome/games/ai/nim";
 import * as ttt from "@/fantome/games/ai/tictactoe";
+import { nimStart } from "@/fantome/games/rules";
 import { other, seeded, type Cell, type Level, type Mark } from "@/fantome/games/ai/types";
 
 /** Board from a picture: "." empty, "x" player 1, "o" player 2. */
@@ -112,59 +113,57 @@ describe("connect four", () => {
   });
 });
 
-describe("nim (misère: whoever takes the last match loses)", () => {
+describe("nim on one row (take 1 to 3; whoever takes the last match loses)", () => {
   /** Brute force: does the player to move win with perfect play? */
-  const memo = new Map<string, boolean>();
-  function wins(r: nim.Rows): boolean {
-    if (nim.isOver(r)) return true; // the other player took the last match
-    const k = [...r].sort().join(",");
-    const hit = memo.get(k);
+  const memo = new Map<number, boolean>([[0, true]]); // the other player just took the last match
+  function wins(n: number): boolean {
+    const hit = memo.get(n);
     if (hit !== undefined) return hit;
-    const v = nim.moves(r).some((m) => !wins(nim.apply(r, m)));
-    memo.set(k, v);
+    const v = nim.moves(n).some((k) => !wins(n - k));
+    memo.set(n, v);
     return v;
   }
-
-  /** Every position reachable from 1-3-5-7. */
-  const all: nim.Rows[] = [];
-  for (let a = 0; a <= 1; a++)
-    for (let b = 0; b <= 3; b++) for (let c = 0; c <= 5; c++) for (let d = 0; d <= 7; d++) all.push([a, b, c, d]);
+  const COUNTS = Array.from({ length: 40 }, (_, i) => i + 1);
 
   test("applies moves and refuses illegal ones", () => {
-    expect(nim.apply(nim.START, { row: 3, take: 4 })).toEqual([1, 3, 5, 3]);
-    expect(() => nim.apply(nim.START, { row: 0, take: 2 })).toThrow();
-    expect(nim.moves([0, 2])).toEqual([{ row: 1, take: 1 }, { row: 1, take: 2 }]);
+    expect(nim.apply(17, 3)).toBe(14);
+    expect(nim.moves(2)).toEqual([1, 2]);
+    expect(() => nim.apply(17, 4)).toThrow();
+    expect(() => nim.apply(2, 3)).toThrow();
+    expect(() => nim.apply(5, 0)).toThrow();
   });
 
-  test("the strategy agrees with the oracle on every position", () => {
-    for (const r of all) {
-      if (nim.isOver(r)) continue;
-      const m = nim.winningMove(r);
-      expect({ r, winning: m !== null }).toEqual({ r, winning: wins(r) });
-      if (m) expect({ r, after: wins(nim.apply(r, m)) }).toEqual({ r, after: false });
+  test("the strategy agrees with the oracle on every count", () => {
+    for (const n of COUNTS) {
+      const k = nim.winningMove(n);
+      expect({ n, winning: k !== null }).toEqual({ n, winning: wins(n) });
+      if (k !== null) expect({ n, after: wins(n - k) }).toEqual({ n, after: false });
     }
   });
 
-  test("the top level wins every game from every winning position", () => {
-    const opponent = seeded(11);
-    for (const r of all) {
-      if (nim.isOver(r) || !wins(r)) continue;
-      for (let game = 0; game < 3; game++) {
-        let rows = r;
-        let aiTurn = true;
-        while (!nim.isOver(rows)) {
-          const m = aiTurn ? nim.aiMove(rows, "hard") : nim.aiMove(rows, "easy", opponent);
-          rows = nim.apply(rows, m);
-          aiTurn = !aiTurn;
-        }
-        // The last match was taken by whoever just played; aiTurn now names the other one, who wins.
-        expect({ r, aiWon: aiTurn }).toEqual({ r, aiWon: true });
-      }
-    }
+  /** Every line the opponent can play against the top level: true when the AI wins them all. */
+  function aiWinsAll(n: number, aiTurn: boolean): boolean {
+    if (n === 0) return aiTurn; // the previous player took the last match and lost
+    if (aiTurn) return aiWinsAll(n - nim.aiMove(n, "hard", seeded(n)), false);
+    return nim.moves(n).every((k) => aiWinsAll(n - k, true));
+  }
+
+  test("the top level never loses from a winning position, against every line", () => {
+    for (const n of COUNTS) if (wins(n)) expect({ n, ok: aiWinsAll(n, true) }).toEqual({ n, ok: true });
   });
 
-  test("1-3-5-7 is a losing start: whoever opens is lost against perfect play", () => {
-    expect(wins(nim.START)).toBe(false);
-    expect(nim.winningMove(nim.START)).toBeNull();
+  test("the two starts: the visitor opens a lost 17, the AI opens a won 18", () => {
+    expect(nimStart("you")).toBe(17);
+    expect(nimStart("ai")).toBe(18);
+    expect(wins(17)).toBe(false);
+    expect(aiWinsAll(17, false)).toBe(true); // visitor starts
+    expect(aiWinsAll(18, true)).toBe(true); // AI starts
+  });
+
+  test("lower levels slip sometimes, always legally", () => {
+    const rng = seeded(5);
+    const seen = new Set(Array.from({ length: 200 }, () => nim.aiMove(6, "easy", rng)));
+    expect(seen.size).toBeGreaterThan(1);
+    for (const k of seen) expect(k >= 1 && k <= 3).toBe(true);
   });
 });

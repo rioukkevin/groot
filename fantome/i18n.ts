@@ -36,6 +36,9 @@ const fr = {
   seenIn: "vu dans",
   close: "Fermer",
   nextProject: "Projet suivant",
+  /** Experiences ↔ projects. */
+  roleProjects: "Projets réalisés",
+  builtAt: "Réalisé chez",
   prevShot: "Capture précédente",
   nextShot: "Capture suivante",
   shot: (name: string, i: number) => `${name}, capture ${i}`,
@@ -148,6 +151,8 @@ const en: Strings = {
   seenIn: "seen in",
   close: "Close",
   nextProject: "Next project",
+  roleProjects: "Projects built here",
+  builtAt: "Built at",
   prevShot: "Previous screenshot",
   nextShot: "Next screenshot",
   shot: (name, i) => `${name}, screenshot ${i}`,

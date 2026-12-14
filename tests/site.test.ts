@@ -8,7 +8,7 @@ import { POST } from "@/app/api/contact/route";
 import { check, composeEmail, validate } from "@/lib/contact";
 import { llmsTxt } from "@/lib/llms";
 import { TOOLS, toolByName } from "@/lib/mcp-tools";
-import { contactChannels, email, listPairs, nowLines, plainText, rates } from "@/shared/content/derive";
+import { contactChannels, email, listPairs, nowLines, plainText, rates, roleOfProject } from "@/shared/content/derive";
 import { LOCALES } from "@/shared/content/locale";
 import { personJsonLd } from "@/shared/seo/seo";
 
@@ -29,6 +29,15 @@ describe("static content", () => {
       const missing = paths.filter((p) => !existsSync(join(process.cwd(), "public", p)));
       expect(missing).toEqual([]);
     }
+  });
+  test("roles link existing projects, each project to at most one role, the same in both locales", () => {
+    expect(fr.roles.map((r) => r.projects ?? [])).toEqual(en.roles.map((r) => r.projects ?? []));
+    const keys = new Set(en.projects.map((p) => p.key));
+    const linked = en.roles.flatMap((r) => r.projects ?? []);
+    expect(linked.filter((k) => !keys.has(k))).toEqual([]);
+    expect(new Set(linked).size).toBe(linked.length);
+    expect(roleOfProject(en, "diagevol")?.key).toBe("alpha8");
+    expect(roleOfProject(en, "nope")).toBeUndefined();
   });
 });
 

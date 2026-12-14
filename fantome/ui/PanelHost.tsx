@@ -1,9 +1,10 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 
 import { Gallery } from "./Gallery";
-import { lockScroll, prefersReducedMotion } from "./motion";
+import { PANEL_OUT_MS, lockScroll, prefersReducedMotion } from "./motion";
 import { ProjectPanel } from "./ProjectPanel";
 
 import type { PanelProject } from "./ProjectPanel";
@@ -33,16 +34,36 @@ export function PanelHost({
   const opener = useRef<HTMLElement | null>(null);
   const sheet = useRef<HTMLElement>(null);
 
+  // "Next project": the current one leaves first (PANEL_OUT_MS), then the next is swapped in.
+  const [leaving, setLeaving] = useState(false);
+  const openNow = useRef<string | null>(null);
+  const swap = useRef<ReturnType<typeof setTimeout>>(undefined);
+  useEffect(() => () => clearTimeout(swap.current), []);
+
   const open = useCallback((key: string, from: HTMLElement | null) => {
     if (from?.closest("#drawer") == null) opener.current = from;
-    setOpenKey(key);
-    setShownKey(key);
-    setEntrance((n) => n + 1);
+    clearTimeout(swap.current);
+    const show = () => {
+      openNow.current = key;
+      setLeaving(false);
+      setOpenKey(key);
+      setShownKey(key);
+      setEntrance((n) => n + 1);
+    };
+    if (openNow.current && openNow.current !== key && !prefersReducedMotion()) {
+      setLeaving(true);
+      swap.current = setTimeout(show, PANEL_OUT_MS);
+    } else show();
   }, []);
 
-  const close = useCallback(() => setOpenKey(null), []);
+  const close = useCallback(() => {
+    clearTimeout(swap.current);
+    openNow.current = null;
+    setLeaving(false);
+    setOpenKey(null);
+  }, []);
 
-  // Delegated clicks: rows, method examples, "next project".
+  // Delegated clicks: rows, method examples, role chips, "next project", "built at".
   useEffect(() => {
     const onClick = (e: MouseEvent) => {
       const el = e.target instanceof Element ? e.target : null;
@@ -55,14 +76,23 @@ export function PanelHost({
       if (gr?.dataset.gotoRole) {
         const art = document.getElementById(`role-${gr.dataset.gotoRole}`);
         if (!art) return;
-        art.scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth", block: "start" });
         const toggle = art.querySelector<HTMLElement>(".rh");
+        // From the panel ("built at"): close it first, synchronously, so the page is
+        // live again before scrolling; focus then lands on the role, not the opener.
+        if (gr.closest("#drawer")) {
+          opener.current = toggle;
+          flushSync(close);
+        }
+        art.scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth", block: "start" });
         if (toggle?.getAttribute("aria-expanded") === "false") toggle.click();
+        // A brief lime wash on arrival (.role.flash in globals.css).
+        art.classList.remove("flash");
+        requestAnimationFrame(() => art.classList.add("flash"));
       }
     };
     document.addEventListener("click", onClick);
     return () => document.removeEventListener("click", onClick);
-  }, [open]);
+  }, [open, close]);
 
   // Closed: give focus back to whoever opened the panel, once the page is no longer inert.
   const isOpen = openKey !== null;
@@ -102,7 +132,8 @@ export function PanelHost({
         <div className="veil" onClick={close} />
         <article
           ref={sheet}
-          className="dw"
+          className={leaving ? "dw leaving" : "dw"}
+          aria-busy={leaving || undefined}
           role="dialog"
           aria-modal="true"
           aria-labelledby="dw-name"

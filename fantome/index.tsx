@@ -15,6 +15,8 @@ import { Reveal } from "./ui/Reveal";
 import { Roles } from "./ui/Roles";
 import { Stack } from "./ui/Stack";
 
+import { roleOfProject } from "@/shared/content/derive";
+
 import type { SiteContent } from "@/content";
 import type { Locale } from "@/shared/content/locale";
 
@@ -27,11 +29,18 @@ const mono = Geist_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: 
  * gallery, the method animation, copy, the form and the rates.
  * Elements the AI cursor drives carry `data-target` (see README.md).
  */
+/** Where a project was built, for the panel's "built at" link (derived from the roles). */
+function builtIn(content: SiteContent, projectKey: string) {
+  const r = roleOfProject(content, projectKey);
+  return r ? { key: r.key, company: r.company || r.title } : undefined;
+}
+
 export function Fantome({ locale, content }: { locale: Locale; content: SiteContent }) {
   const t = strings(locale);
   const projects = content.projects.map((p) => ({
     ...p,
     shots: p.images.map((src) => optimized(src, 1920, GALLERY_SIZES)),
+    role: builtIn(content, p.key),
   }));
 
   return (

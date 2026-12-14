@@ -28,7 +28,7 @@ export type Phase = "think" | "wait" | "play";
 const fresh = <S, M>(rules: Rules<S, M>, gen: number, starter: Side): Round<S, M> => ({
   gen,
   ply: 0,
-  s: rules.start(),
+  s: rules.start(starter),
   turn: starter,
   starter,
   last: null,

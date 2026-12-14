@@ -27,7 +27,7 @@
  * positions when it runs a step, because a click can move everything after it.
  */
 
-import { MENU_OPEN_MS } from "../ui/motion";
+import { MENU_OPEN_MS, ROLE_MS } from "../ui/motion";
 
 export type SectionId = "profile" | "method" | "roles" | "projects" | "stack" | "games" | "contact";
 
@@ -106,6 +106,8 @@ export const NEAR = 1.5;
 export const GALLERY_PAUSE = 620;
 /** The menu drawer's slide and stagger: its items are in place after this. */
 export const MENU_OPEN = MENU_OPEN_MS;
+/** A role opening or shutting (height and a staggered fade): its sections are in place after this. */
+export const ROLE_OPEN = ROLE_MS;
 
 export const ref = (target: string, sel?: string): Ref => (sel ? { target, sel } : { target });
 export const refKey = (r: Ref): string => (r.sel ? `${r.target} ${r.sel}` : r.target);
@@ -235,7 +237,7 @@ function route(goal: Goal, s: Snapshot): Step[] {
       const sec = roleSection(goal.key, goal.section);
       if (s.roles[goal.key] !== false) return [...closePanel(s), ...onPage(sec, "roles", s)];
       const toggle = roleToggle(goal.key);
-      return [...closePanel(s), ...onPage(toggle, "roles", s), { op: "click", ref: toggle }, { op: "settle" }, ...arrive(sec, s)];
+      return [...closePanel(s), ...onPage(toggle, "roles", s), { op: "click", ref: toggle }, { op: "wait", ms: ROLE_OPEN, real: true }, { op: "settle" }, ...arrive(sec, s)];
     }
 
     case "panel": {

@@ -6,6 +6,20 @@
 #dock .say { margin: 8px 4px 2px; font-size: 15px; line-height: 1.45; min-height: 1.45em; }
 #dock .caption { margin: 0 4px 6px; font-family: var(--mono); font-size: 13px; color: var(--mute); white-space: pre; overflow: hidden; text-overflow: ellipsis; min-height: 1.4em; }
 #dock .caption b { color: var(--accent-text, var(--ai)); font-weight: 500; }
+/* The question and its button: square, the button a small "next project" block
+   (lime fill, label top-left, arrow bottom-right). Overrides the frame in globals.css. */
+#dock .ask .q { border-radius: 2px; }
+#dock .ask .q:focus-visible { outline: 2px solid var(--accent-text); outline-offset: -1px; }
+#dock .ask .go {
+  display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; gap: 2px;
+  min-width: 118px; min-height: 48px; padding: 5px 10px 5px 12px; border-radius: 2px; text-align: left;
+  background: var(--accent); color: var(--on-accent); font-size: 15px; font-weight: 500; line-height: 1.1; letter-spacing: -0.01em;
+  cursor: pointer; transition: background 0.25s;
+}
+#dock .ask .go .arr { align-self: flex-end; font-size: 17px; line-height: 1; transition: transform 0.35s var(--ease, ease); }
+#dock .ask .go:is(:hover, .ai-hover) { background: color-mix(in srgb, var(--accent) 86%, var(--on-accent)); }
+#dock .ask .go:is(:hover, .ai-hover) .arr { transform: translateX(4px); }
+#dock .ask .go:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 2px; }
 .chips { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding: 2px 2px 10px; }
 .chips::-webkit-scrollbar { display: none; }
 .chips button { flex: none; border: 1px solid var(--line); background: var(--bg); border-radius: 999px; padding: 7px 13px; font-size: 14px; min-height: 36px; white-space: nowrap; transition: background 0.2s, border-color 0.2s; }
@@ -22,5 +36,6 @@
 @media (max-width: 560px) {
   .speed button { padding: 3px 8px; }
   #dock .say { font-size: 14px; }
+  #dock .ask .go { min-width: 96px; padding: 5px 8px 5px 10px; font-size: 14px; }
   #pilot { font-size: 13px; }
 }

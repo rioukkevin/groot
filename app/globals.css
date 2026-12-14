@@ -117,10 +117,21 @@ img { max-width: 100%; display: block; }
 #menu ol { list-style: none; margin: 0; padding: 0; display: grid; }
 #menu li { opacity: 0; transform: translateX(-14px); filter: blur(4px); transition: opacity 0.16s, transform 0.16s, filter 0.16s; }
 #menu-drawer.open #menu li { opacity: 1; transform: none; filter: none; transition: opacity 0.26s var(--ease), transform 0.26s var(--ease), filter 0.26s var(--ease); transition-delay: calc(40ms + var(--i, 0) * 25ms); }
-#menu a { display: flex; align-items: baseline; gap: 14px; padding: 10px 8px; border-radius: 8px; text-decoration: none; font-size: clamp(26px, 3.4vw, 34px); letter-spacing: -0.025em; font-weight: 500; line-height: 1.15; color: var(--mute); transition: color 0.2s, background 0.2s; }
-#menu a .meta { font-size: 12px; letter-spacing: 0; transform: translateY(-0.6em); }
-#menu a:is(:hover, .ai-hover) { color: var(--ink); background: var(--soft); }
-#menu a[aria-current="true"] { color: var(--ink); }
+/* A link is a fixed two-column row (number, label): nothing in it moves on
+   hover. The label is the scroll-fill title inverted: filled at rest, it empties
+   to its outline from left to right on hover or keyboard focus, and refills on
+   leave. The current section's label is in the accent. */
+#menu a { --ml: var(--ink); display: grid; grid-template-columns: 2.2em minmax(0, 1fr); align-items: baseline; column-gap: 10px; padding: 10px 0; text-decoration: none; outline: none; }
+#menu a .meta { font-size: 12px; letter-spacing: 0; }
+#menu a .ml {
+  justify-self: start; font-size: clamp(26px, 3.4vw, 34px); letter-spacing: -0.025em; font-weight: 500; line-height: 1.15;
+  color: transparent; -webkit-text-stroke: 1px color-mix(in srgb, var(--ml) 55%, transparent);
+  background: linear-gradient(var(--ml), var(--ml)) right / 100% 100% no-repeat;
+  -webkit-background-clip: text; background-clip: text;
+  transition: background-size 0.45s var(--ease);
+}
+#menu a:is(:hover, :focus-visible, .ai-hover) .ml { background-size: 0% 100%; }
+#menu a[aria-current="true"] { --ml: var(--accent-text); }
 #menu a[aria-current="true"] .meta { color: var(--accent-text); }
 #lang { flex: none; border: 1px solid var(--line); background: none; border-radius: 999px; padding: 7px 14px; min-height: 36px; font-size: 14px; text-decoration: none; display: inline-flex; align-items: center; gap: 4px; }
 #lang:is(:hover, .ai-hover) { background: var(--soft); }
@@ -186,36 +197,66 @@ h3 { font-size: 22px; letter-spacing: -0.01em; font-weight: 500; margin: 56px 0 
 
 /* ── roles ────────────────────────────────────────────────────────────── */
 .roles { display: grid; border-top: 1px solid var(--ink); }
-.role { border-bottom: 1px solid var(--line); transition: opacity 0.35s; }
+/* The whole role (header and body) shares one hover state. */
+.role { border-bottom: 1px solid var(--line); border-radius: 6px; transition: opacity 0.35s, background 0.2s; }
+.role:is(:hover, :has(.ai-hover)) { background: var(--soft); }
 .roles.has-focus .role:not(.focus) { opacity: 0.4; }
 .rh {
   all: unset; box-sizing: border-box; cursor: pointer; width: 100%;
   display: grid; grid-template-columns: 9.5em minmax(0, 1fr) minmax(0, 1fr) 10em; gap: 16px; align-items: baseline;
   padding: 22px 8px; border-radius: 6px; transition: background 0.2s;
 }
-.rh:is(:hover, .ai-hover) { background: var(--soft); }
 .rh:focus-visible { outline: 2px solid var(--ink); }
 .rh .co { font-size: clamp(22px, 2.6vw, 30px); letter-spacing: -0.02em; font-weight: 500; line-height: 1.15; }
 .rh .ti { color: var(--ink); }
 .rh .wh { text-align: right; }
-.rh .tg { display: inline-block; width: 1.2em; margin-left: 8px; text-align: center; color: var(--mute); }
-.rb { display: grid; grid-template-columns: 9.5em minmax(0, 1fr); gap: 16px; padding: 0 8px 28px; }
-.rb[hidden] { display: none; }
-.rb dl { grid-column: 2; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 20px 32px; }
+/* A plus whose vertical bar turns flat into a minus while the role is open. */
+.rh .tg { position: relative; display: inline-block; width: 11px; height: 11px; margin-left: 12px; color: var(--mute); }
+.rh .tg::before, .rh .tg::after { content: ""; position: absolute; left: 0; right: 0; top: 5px; height: 1.5px; border-radius: 2px; background: currentColor; transition: transform 0.36s var(--ease); }
+.rh .tg::after { transform: rotate(90deg); }
+.role:not(.shut) .rh .tg::after { transform: rotate(0deg); }
+/* Fold: the row goes 1fr to 0fr (height without measuring) and the sections
+   fade in turn; all settled within ROLE_MS (360ms, fantome/ui/motion.ts). */
+.rb { display: grid; grid-template-rows: 1fr; transition: grid-template-rows 0.36s var(--ease); }
+.role.shut .rb { grid-template-rows: 0fr; }
+.rb-in { min-height: 0; overflow: hidden; display: grid; grid-template-columns: 9.5em minmax(0, 1fr); gap: 16px; padding-inline: 8px; }
+.rb :is(dl > div, .rpl) { transition: opacity 0.2s var(--ease), transform 0.2s var(--ease), filter 0.2s var(--ease); transition-delay: calc(40ms + min(var(--i, 0), 4) * 30ms); }
+.role.shut .rb :is(dl > div, .rpl) { opacity: 0; transform: translate3d(0, -6px, 0); filter: blur(3px); transition-duration: 0.16s; transition-delay: 0s; }
+.rb dl { grid-column: 2; margin: 0 0 28px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 20px 32px; }
 .rb dt { font-size: 13px; font-family: var(--mono); color: var(--mute); margin-bottom: 4px; }
 .rb dd { margin: 0; max-width: 60ch; }
-.rb ul { margin: 6px 0 0; padding-left: 18px; }
+.rb dd ul { margin: 6px 0 0; padding-left: 18px; }
+
+/* The projects built in a role: chips with a thumbnail, each opening its panel.
+   They fold in and out with the role's sections (the last step of the stagger). */
+.rpl { grid-column: 2; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin: -6px 0 28px; }
+.rpl ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.rpj {
+  display: inline-flex; align-items: center; gap: 10px; min-height: 40px; padding: 4px 14px 4px 4px;
+  border: 1px solid color-mix(in srgb, var(--ink) 22%, transparent); border-radius: 999px; background: var(--bg);
+  font-size: 15px; transition: background 0.2s var(--ease), border-color 0.2s var(--ease), color 0.2s var(--ease), translate 0.25s var(--ease);
+}
+.rpj img { width: 44px; height: 30px; object-fit: contain; border-radius: 999px; background: var(--soft); }
+.rpj:is(:hover, :focus-visible, .ai-hover) { background: var(--accent); border-color: var(--accent-text); color: var(--on-accent); translate: 0 -2px; }
+
+/* Landing on a role from a project's "built at": a lime wash that fades. */
+.role { position: relative; }
+.role::before { content: ""; position: absolute; inset: 0; border-radius: 6px; background: var(--mark); opacity: 0; pointer-events: none; }
+.role.flash::before { animation: role-flash 1.6s var(--ease) 0.35s backwards; }
+@keyframes role-flash { 0% { opacity: 0; } 20% { opacity: 1; } 100% { opacity: 0; } }
 .edu { display: grid; border-top: 1px solid var(--line); }
 .edu div { display: grid; grid-template-columns: 9.5em minmax(0, 1fr) minmax(0, auto); gap: 16px; padding: 14px 8px; border-bottom: 1px solid var(--line); }
 
 /* ── projects ─────────────────────────────────────────────────────────── */
 .plist { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); }
 .pr {
-  all: unset; box-sizing: border-box; cursor: pointer; width: 100%;
+  all: unset; box-sizing: border-box; cursor: pointer; width: 100%; transition: background 0.25s var(--ease), color 0.25s var(--ease);
   display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.6fr) 4.5em 7em; gap: 16px; align-items: baseline;
-  padding: 20px 8px; border-bottom: 1px solid var(--line); border-radius: 6px; transition: background 0.2s;
+  padding: 20px 8px; border-bottom: 1px solid var(--line); border-radius: 6px;
 }
-.pr:is(:hover, .ai-hover) { background: var(--soft); }
+/* Hover: a lime band with dark ink, readable in both themes. */
+.pr:is(:hover, .ai-hover) { background: var(--accent); color: var(--on-accent); }
+.pr:is(:hover, .ai-hover) :is(.pw, .meta) { color: color-mix(in srgb, var(--on-accent) 72%, transparent); }
 .pr:focus-visible { outline: 2px solid var(--ink); }
 .pr .pn { font-size: clamp(24px, 3.2vw, 40px); letter-spacing: -0.03em; font-weight: 500; line-height: 1.05; transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1); }
 .pr:is(:hover, .ai-hover) .pn { transform: translateX(8px); }
@@ -289,6 +330,16 @@ footer { padding: 40px 0 calc(var(--dock) + 40px); color: var(--mute); font-size
 .dwbar .meta { margin-left: auto; }
 .dw h2 { margin: 36px 0 10px; }
 .dwc > .meta { margin: 0; }
+/* "Built at <company>": back to the role this project came from. */
+.dwrole {
+  all: unset; box-sizing: border-box; cursor: pointer; display: inline-flex; align-items: baseline; gap: 10px;
+  margin-top: 14px; padding: 8px 16px; border-radius: 999px; border: 1px solid var(--accent-text);
+  transition: background 0.2s var(--ease), color 0.2s var(--ease);
+}
+.dwrole .meta { color: var(--accent-text); transition: color 0.2s var(--ease); }
+.dwrole .co { font-weight: 500; }
+.dwrole:is(:hover, :focus-visible, .ai-hover) { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+.dwrole:is(:hover, :focus-visible, .ai-hover) .meta { color: var(--on-accent); }
 /* The sheet's content enters in a stagger, on open and on every project change
    (PanelHost keys it), after the sheet has started sliding: done by ~600ms. */
 .dwc > :not(.dwbar) { animation: rv-in 0.38s var(--ease) backwards; animation-delay: 60ms; }
@@ -297,6 +348,8 @@ footer { padding: 40px 0 calc(var(--dock) + 40px); color: var(--mute); font-size
 .dwc > :nth-child(5) { animation-delay: 150ms; }
 .dwc > :nth-child(6) { animation-delay: 180ms; }
 .dwc > :nth-child(n + 7) { animation-delay: 210ms; }
+/* "Next project": the current content leaves first (PANEL_OUT_MS, 240ms). */
+.dw.leaving .dwc > :not(.dwbar) { opacity: 0; transform: translate3d(0, -10px, 0); filter: blur(4px); transition: opacity 0.22s var(--ease), transform 0.22s var(--ease), filter 0.22s var(--ease); }
 .what { font-size: clamp(20px, 2.2vw, 26px); line-height: 1.3; letter-spacing: -0.015em; margin: 18px 0 28px; max-width: 34ch; }
 .gal { margin: 0 calc(-1 * clamp(16px, 4vw, 48px)) 28px; }
 .track { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 0 clamp(16px, 4vw, 48px); scrollbar-width: thin; overscroll-behavior-x: contain; }
@@ -311,7 +364,9 @@ footer { padding: 40px 0 calc(var(--dock) + 40px); color: var(--mute); font-size
   border-radius: 6px; background: var(--soft); border: 1px solid var(--line);
 }
 .gctl { display: flex; align-items: center; gap: 10px; padding: 12px clamp(16px, 4vw, 48px) 0; }
-.gctl .btn { min-width: 44px; justify-content: center; padding: 10px 14px; }
+.gctl .btn { min-width: 44px; justify-content: center; padding: 10px 14px; border-color: color-mix(in srgb, var(--ink) 30%, transparent); transition: background 0.2s, border-color 0.2s, color 0.2s, scale 0.12s; }
+.gctl .btn:is(:hover, :focus-visible, .ai-hover) { background: var(--accent); border-color: var(--accent-text); color: var(--on-accent); }
+.gctl .btn:active { scale: 0.94; }
 .body p { max-width: 64ch; margin: 0 0 14px; }
 .body ul { margin: -4px 0 14px; padding-left: 20px; }
 .bul { margin: 22px 0; padding-left: 20px; display: grid; gap: 6px; max-width: 64ch; }
@@ -370,8 +425,8 @@ footer { padding: 40px 0 calc(var(--dock) + 40px); color: var(--mute); font-size
   .rh .when { grid-column: 1 / -1; order: -1; }
   .rh .wh { text-align: right; }
   .rh .ti { grid-column: 1 / -1; }
-  .rb { grid-template-columns: minmax(0, 1fr); padding-inline: 4px; }
-  .rb dl { grid-column: 1; }
+  .rb-in { grid-template-columns: minmax(0, 1fr); padding-inline: 4px; }
+  .rb dl, .rpl { grid-column: 1; }
   .edu div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
   .pr { grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; padding: 18px 4px; }
   .pr .pw { grid-column: 1 / -1; order: 3; }

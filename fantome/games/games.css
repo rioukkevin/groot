@@ -94,21 +94,37 @@
 #games .c4 .piece.ai { background: var(--g-ai-fill); box-shadow: inset 0 0 0 1.5px var(--g-ai); }
 #games .c4 .piece.win::after { content: ""; position: absolute; inset: 32%; border-radius: 50%; background: var(--bg); animation: g-fade 0.3s 0.5s both; }
 
-/* ── nim ─────────────────────────────────────────────────────────────── */
-#games .nim { display: grid; gap: clamp(10px, 2vw, 18px); justify-items: center; width: 100%; }
-#games .nrow { display: flex; justify-content: center; gap: clamp(6px, 2.2vw, 16px); }
-#games .nim .m { all: unset; box-sizing: border-box; position: relative; display: block; width: 24px; height: 66px; cursor: pointer; border-radius: 6px; transition: transform 0.22s var(--g-ease); }
-#games .nim .m::before { content: ""; position: absolute; left: 50%; bottom: 4px; width: 4px; height: 48px; margin-left: -2px; border-radius: 2px; background: var(--mute); transition: background 0.2s; }
-#games .nim .m::after { content: ""; position: absolute; left: 50%; top: 6px; width: 10px; height: 13px; margin-left: -5px; border-radius: 50% 50% 45% 45%; background: var(--ink); transition: background 0.2s; }
-/* A match takes every match to its right: lift the whole group. */
-#games .nim .m:not([aria-disabled="true"]):is(:hover, :focus-visible),
-#games .nim .m:not([aria-disabled="true"]):is(:hover, :focus-visible) ~ .m:not(.gone) { transform: translateY(-8px); }
+/* ── nim: one row ────────────────────────────────────────────────────── */
+#games .nim { display: grid; justify-items: center; gap: 16px; width: 100%; padding-top: 8px; }
+#games .nrow { display: flex; justify-content: center; gap: clamp(4px, 1.1vw, 12px); }
+#games .nim .m { all: unset; box-sizing: border-box; position: relative; display: block; flex: none; width: clamp(13px, 2.6vw, 26px); height: clamp(68px, 9vw, 92px); border-radius: 6px; transition: transform 0.22s var(--g-ease); }
+#games .nim button.m { cursor: pointer; }
+#games .nim .m::before { content: ""; position: absolute; left: 50%; bottom: 4px; width: 3px; height: calc(100% - 22px); margin-left: -1.5px; border-radius: 2px; background: var(--mute); transition: background 0.2s; }
+#games .nim .m::after { content: ""; position: absolute; left: 50%; top: 4px; width: 9px; height: 12px; margin-left: -4.5px; border-radius: 50% 50% 45% 45%; background: var(--ink); transition: background 0.2s; }
+/* A match takes the ones after it: lift the whole group. */
+#games .nim button.m:not([aria-disabled="true"]):is(:hover, :focus-visible),
+#games .nim button.m:not([aria-disabled="true"]):is(:hover, :focus-visible) ~ button.m { transform: translateY(-10px); }
 #games .nim .m:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
-#games .nim .m.ai-hover, #games .nim .m.ai-hover ~ .m:not(.gone) { transform: translateY(-8px); }
-#games .nim .m.ai-hover::after, #games .nim .m.ai-hover ~ .m:not(.gone)::after { background: var(--g-ai); }
-#games .nim .m.ai-hover::before, #games .nim .m.ai-hover ~ .m:not(.gone)::before { background: var(--g-ai); }
-#games .nim .m.gone { pointer-events: none; animation: g-away 0.55s cubic-bezier(0.5, 0, 0.6, 1) forwards; }
+#games .nim .m.ai-hover, #games .nim .m.ai-hover ~ button.m { transform: translateY(-10px); }
+#games .nim .m.ai-hover::before, #games .nim .m.ai-hover ~ button.m::before,
+#games .nim .m.ai-hover::after, #games .nim .m.ai-hover ~ button.m::after { background: var(--g-ai); }
+/* Taken: gone for good; those of the last move fly off (the AI's in its colour). */
+#games .nim .m.gone { pointer-events: none; opacity: 0; }
+#games .nim .m.gone:is(.you, .ai) { animation: g-away 0.55s cubic-bezier(0.5, 0, 0.6, 1) both; }
 #games .nim .m.gone.ai::before, #games .nim .m.gone.ai::after { background: var(--g-ai); }
+#games .ncount { margin: 0; }
+
+/* ── switching games: the old one slides out, the new one builds in ───── */
+#games .gstage { position: relative; --dx: 1; }
+#games .gpanel.leaving { position: absolute; inset: 0 0 auto; pointer-events: none; animation: g-out 0.32s var(--g-ease) both; }
+#games .gstage.anim .gpanel:not(.leaving) { animation: g-in 0.45s var(--g-ease) both; }
+#games .gstage.anim .gpanel:not(.leaving) :is(.ttt .cell, .c4 .col, .nim .m:not(.gone)) { animation: g-build 0.42s var(--g-ease) both; animation-delay: calc(80ms + var(--i, 0) * 26ms); }
+#games .gstage.anim .gpanel:not(.leaving) .gside > * { animation: g-rise 0.45s var(--g-ease) both; animation-delay: calc(60ms + var(--k, 0) * 45ms); }
+#games .gside > :nth-child(2) { --k: 1; }
+#games .gside > :nth-child(3) { --k: 2; }
+#games .gside > :nth-child(4) { --k: 3; }
+#games .gside > :nth-child(5) { --k: 4; }
+#games .gside > :nth-child(6) { --k: 5; }
 
 /* ── motion ──────────────────────────────────────────────────────────── */
 @keyframes g-draw { to { stroke-dashoffset: 0; } }
@@ -116,6 +132,10 @@
 @keyframes g-bump { from { transform: translateY(6px); opacity: 0.2; } }
 @keyframes g-pulse { 50% { transform: scale(0.7); } }
 @keyframes g-away { 0% { opacity: 1; } 100% { opacity: 0; transform: translateY(-22px) rotate(14deg); } }
+@keyframes g-out { to { opacity: 0; transform: translateX(calc(var(--dx) * -28px)); filter: blur(6px); } }
+@keyframes g-in { from { opacity: 0; transform: translateX(calc(var(--dx) * 28px)); filter: blur(6px); } }
+@keyframes g-build { from { opacity: 0; transform: translateY(10px) scale(0.94); } }
+@keyframes g-rise { from { opacity: 0; transform: translateY(8px); } }
 /* From one slot above the board down to its row, with a small bounce. */
 @keyframes g-drop {
   0% { transform: translateY(calc(-1 * (var(--r) + 1) * (100% + var(--g)))); animation-timing-function: cubic-bezier(0.55, 0, 1, 0.45); }

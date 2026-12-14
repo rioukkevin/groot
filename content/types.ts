@@ -42,6 +42,8 @@ export interface Role {
   company: string;
   when: string;
   where: string;
+  /** Keys of the projects built in this role; the project → role link is derived (`roleOfProject`). */
+  projects?: string[];
   sections: RoleSection[];
 }
 

@@ -11,6 +11,18 @@ export const MENU_OPEN_MS = 500;
 export const MENU_CLOSE_MS = 280;
 
 /**
+ * An experience folding open or shut (app/globals.css, "roles"): its height and
+ * its sections have settled ROLE_MS after the toggle is clicked.
+ */
+export const ROLE_MS = 360;
+
+/**
+ * "Next project": the current project leaves for PANEL_OUT_MS (the sheet is
+ * `aria-busy` meanwhile) before the next one is swapped in and staggers in.
+ */
+export const PANEL_OUT_MS = 240;
+
+/**
  * Scroll lock on <html>, shared by the menu and the project panel so that one
  * closing never releases the other's lock. Returns the release function.
  */

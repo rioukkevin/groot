@@ -28,6 +28,7 @@ export function Connect4({ round, press, t, boardRef, active }: BoardProps<Board
             type="button"
             className="col"
             data-move={c}
+            style={{ "--i": c } as React.CSSProperties}
             aria-label={t.column(c + 1, free)}
             aria-disabled={locked || next < 0}
             onClick={() => press(c)}

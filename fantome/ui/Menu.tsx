@@ -85,7 +85,7 @@ export function Menu({
                   onClick={onNav(id)}
                 >
                   <span className="meta">{String(i + 1).padStart(2, "0")}</span>
-                  {t.nav[id]}
+                  <span className="ml">{t.nav[id]}</span>
                 </a>
               </li>
             ))}

@@ -16,11 +16,15 @@ interface Props<S, M> {
   Board: ComponentType<BoardProps<S, M>>;
   level: Level;
   t: GameStrings;
-  active: boolean;
+  /** The game whose tab is selected, and the one still sliding out (or null). */
+  shown: GameId;
+  leaving: GameId | null;
 }
 
 /** One game's tab panel: the board, its end-of-game veil, the score, whose turn, the rule, restart. */
-export function Match<S, M>({ game, rules, Board, level, t, active }: Props<S, M>) {
+export function Match<S, M>({ game, rules, Board, level, t, shown, leaving }: Props<S, M>) {
+  const active = shown === game;
+  const out = leaving === game && !active;
   const boardRef = useRef<HTMLDivElement>(null);
   const { round, phase, press, restart } = useMatch(rules, game, level, boardRef, t.cursor, active);
   const score = useSyncExternalStore(subscribeScores, getScores, getServerScores)[game];
@@ -34,8 +38,9 @@ export function Match<S, M>({ game, rules, Board, level, t, active }: Props<S, M
       role="tabpanel"
       id={`games-panel-${game}`}
       aria-labelledby={`games-tab-${game}`}
-      hidden={!active}
-      className="gpanel"
+      hidden={!active && !out}
+      inert={out}
+      className={out ? "gpanel leaving" : "gpanel"}
     >
       <div className={`gplay${aiTurn ? " ai-turn" : ""}`}>
         <Board round={round} press={press} t={t} boardRef={boardRef} active={active} />

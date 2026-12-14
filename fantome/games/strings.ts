@@ -25,20 +25,19 @@ const fr = {
   rules: {
     tictactoe: "Alignez trois symboles, en ligne, en colonne ou en diagonale. Vous jouez les ronds, l'IA les croix.",
     connect4: "Choisissez une colonne : le pion tombe tout en bas. Alignez quatre pions, dans n'importe quel sens.",
-    nim: "Quatre rangées de 1, 3, 5 et 7 allumettes. À chaque tour, retirez-en autant que vous voulez, mais dans une seule rangée. Celui qui prend la dernière allumette perd.",
+    nim: "Une rangée de 17 allumettes (18 quand l'IA commence). À tour de rôle, prenez 1, 2 ou 3 allumettes. Celui qui prend la dernière a perdu.",
   },
   hint: {
     tictactoe: "",
     connect4: "",
-    nim: "Touchez une allumette : elle part avec toutes celles à sa droite.",
+    nim: "Touchez l'une des trois dernières allumettes : elle part avec celles qui la suivent.",
   },
   cell: (row: number, col: number, who: "you" | "ai" | null) =>
     `Ligne ${row}, colonne ${col}, ${who === "you" ? "votre rond" : who === "ai" ? "croix de l'IA" : "vide"}`,
   column: (col: number, free: number) =>
     free ? `Colonne ${col}, ${free} place${free > 1 ? "s" : ""} libre${free > 1 ? "s" : ""}` : `Colonne ${col}, pleine`,
-  match: (row: number, take: number) =>
-    `Rangée ${row} : prendre ${take} allumette${take > 1 ? "s" : ""}`,
-  rowLeft: (row: number, n: number) => `Rangée ${row}, ${n} allumette${n > 1 ? "s" : ""}`,
+  match: (take: number) => `Prendre ${take} allumette${take > 1 ? "s" : ""}`,
+  left: (n: number) => (n ? `${n} allumette${n > 1 ? "s" : ""} en jeu` : "Plus d'allumette"),
 };
 
 export type GameStrings = typeof fr;
@@ -67,17 +66,17 @@ const en: GameStrings = {
   rules: {
     tictactoe: "Line up three marks in a row, a column or a diagonal. You play the circles, the AI the crosses.",
     connect4: "Pick a column: the piece falls to the bottom. Line up four pieces, in any direction.",
-    nim: "Four rows of 1, 3, 5 and 7 matches. On your turn, take as many as you like, but from a single row. Whoever takes the last match loses.",
+    nim: "A row of 17 matches (18 when the AI starts). Take turns removing 1, 2 or 3 matches. Whoever takes the last one loses.",
   },
   hint: {
     tictactoe: "",
     connect4: "",
-    nim: "Tap a match: it goes with every match to its right.",
+    nim: "Tap one of the last three matches: it goes with the ones after it.",
   },
   cell: (row, col, who) => `Row ${row}, column ${col}, ${who === "you" ? "your circle" : who === "ai" ? "AI's cross" : "empty"}`,
   column: (col, free) => (free ? `Column ${col}, ${free} free slot${free > 1 ? "s" : ""}` : `Column ${col}, full`),
-  match: (row, take) => `Row ${row}: take ${take} match${take > 1 ? "es" : ""}`,
-  rowLeft: (row, n) => `Row ${row}, ${n} match${n > 1 ? "es" : ""}`,
+  match: (take) => `Take ${take} match${take > 1 ? "es" : ""}`,
+  left: (n) => (n ? `${n} match${n > 1 ? "es" : ""} left` : "No match left"),
 };
 
 export const gameStrings = (locale: Locale): GameStrings => (locale === "en" ? en : fr);

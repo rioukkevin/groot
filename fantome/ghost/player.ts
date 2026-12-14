@@ -41,7 +41,7 @@ async function step(g: Gestures, s: Step, stage: Stage, quiet: boolean) {
   if (s.op === "scroll") return g.scroll(el);
   if (s.op === "jump") return g.jump(el);
   // The drawer numbers its items ("07Contact"): the crumb keeps the name.
-  if (s.ref.target.startsWith("nav-")) stage.trace((el.textContent ?? "").replace(/^\d+\s*/, ""));
+  if (s.ref.target.startsWith("nav-")) stage.trace((el.querySelector(".ml") ?? el).textContent?.replace(/^\d+\s*/, "") ?? "");
   return g.click(el);
 }
 

@@ -6,7 +6,7 @@
  */
 import { describe, expect, test } from "bun:test";
 
-import { MENU_OPEN, NEAR, distance, plan, ref, type Snapshot, type Span, type Step } from "@/fantome/ghost/plan";
+import { MENU_OPEN, NEAR, ROLE_OPEN, distance, plan, ref, type Snapshot, type Span, type Step } from "@/fantome/ghost/plan";
 
 const VH = 800;
 const band: Span = { top: 72, bottom: 620 };
@@ -207,6 +207,7 @@ describe("closed things", () => {
     expect(ops(steps)).toEqual([
       "move role-technis-toggle",
       "click role-technis-toggle",
+      `wait ${ROLE_OPEN}`,
       "settle",
       "scroll role-technis-section-3",
       "move role-technis-section-3",

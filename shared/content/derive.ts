@@ -1,6 +1,6 @@
 import { plain } from "@/shared/markdown/parse";
 
-import type { SiteContent } from "@/content";
+import type { Role, SiteContent } from "@/content";
 
 /**
  * Plain facts read out of the profile's markdown blocks, for the consumers
@@ -71,3 +71,7 @@ export function nowLines(c: SiteContent): string[] {
 /** A link as markdown, or its label alone when it has no public address. */
 export const linkMd = (l: { label: string; url: string | null }): string =>
   l.url ? `[${l.label}](${l.url})` : l.label;
+
+/** The role a project was built in: the reverse of `Role.projects`, never stored twice. */
+export const roleOfProject = (c: SiteContent, projectKey: string): Role | undefined =>
+  c.roles.find((r) => r.projects?.includes(projectKey));

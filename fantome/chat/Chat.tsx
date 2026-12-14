@@ -253,8 +253,12 @@ export function Chat({ locale, content }: { locale: Locale; content: SiteContent
             placeholder={piloting ? t.chat.piloting : t.ask.placeholder}
             aria-label={t.ask.label}
           />
+          {/* Styled like the panel's "next project": label top-left, arrow sliding on hover. */}
           <button className="go" type="submit">
-            {t.ask.go}
+            <span>{t.ask.go}</span>
+            <span className="arr" aria-hidden="true">
+              →
+            </span>
           </button>
         </form>
       </div>

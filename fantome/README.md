@@ -36,13 +36,16 @@ is a path a visitor can take by hand. The page must therefore expose:
 | `profile`, `availability`, `now` | profile section, availability line, "now" block | — |
 | `method`, `method-stage-0..3` | method section, each stage (Humain, Besoin, IA, Dév) | — |
 | `roles`, `role-<key>`, `role-<key>-toggle`, `role-<key>-section-<i>` | roles section, one role, its expand control, one of its sections | toggle expands/collapses (`aria-expanded`); roles start expanded, so check it before clicking or the click hides the section you meant to show |
+| `role-<key>-project-<projectKey>` | a project chip inside an expanded role (from `Role.projects` in content) | opens that project's panel, like a project row |
 | `education` | education block | — |
 | `projects`, `project-<key>` | projects index, one row | row opens the project panel |
 | `panel`, `panel-close`, `panel-gallery`, `panel-gallery-prev`, `panel-gallery-next`, `panel-section-<i>` (i = paragraph index), `panel-next` | the project panel and its parts; all but `panel` exist only once a project has been opened | close / previous, next image / next project |
+| `panel-role` | "Réalisé chez / Built at <company>" in the open panel, when the project belongs to a role (derived from `Role.projects` by `roleOfProject`) | closes the panel, scrolls to that role, expands it if collapsed, flashes it lime |
 | `stack`, `stack-<group index>`, `soft-skills` | stack groups, soft skills | — |
 | `games` | the mini-games section (`#games`) | — |
-| `games-tab-<tictactoe\|connect4\|nim>` | one game's tab (`role="tab"`, `aria-selected`) | shows that game; the others keep their state |
+| `games-tab-<tictactoe\|connect4\|nim>` | one game's tab (`role="tab"`, `aria-selected`) | shows that game at once (the previous one slides out over ~320 ms, `inert`); the others keep their state |
 | `game-board` | the board of the game shown (only one at a time) | its cells, columns or matches are `<button data-move>`; the AI's own turns click them through `fantome/ghost/api.ts`, so leave them to the game |
+| `nim-take-<1\|2\|3>` | in Nim (one row, take 1 to 3, last match loses), the match that takes that many: the last three of the row, only while Nim is shown | takes the matches; like the other moves, a visitor's or the AI's own, so tours leave it alone |
 | `game-restart` | the shown game's "Nouvelle partie" button | starts a new game; whoever did not start the last one starts |
 | `contact`, `email`, `email-copy`, `link-github`, `link-linkedin`, `cv`, `cv-fr`, `cv-en`, `contact-form` | contact block and its parts | copy / open link / open PDF |
 | `contact-kind`, `contact-kind-<cdi\|freelance\|question\|other>` | the form's subject group, one subject chip | the chip checks its radio; CDI and freelance reveal the groups below |

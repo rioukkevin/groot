@@ -371,6 +371,14 @@
    "company": "Nareli",
    "when": "2024 - auj.",
    "where": "Paris / à distance",
+   "projects": [
+    "overlitch",
+    "lili",
+    "muscintime",
+    "gantt-mcp",
+    "aliases",
+    "portfolio"
+   ],
    "sections": [
     {
      "label": "Périmètre",
@@ -392,6 +400,9 @@
    "company": "Technis",
    "when": "2022 - 2024",
    "where": "Paris",
+   "projects": [
+    "vscode-commit"
+   ],
    "sections": [
     {
      "label": "Entreprise",
@@ -421,6 +432,9 @@
    "company": "Alpha8",
    "when": "2020 - 2022",
    "where": "Denée",
+   "projects": [
+    "diagevol"
+   ],
    "sections": [
     {
      "label": "Entreprise",
@@ -450,6 +464,9 @@
    "company": "Brioche Pasquier",
    "when": "2019 - 2020",
    "where": "Les Cerqueux",
+   "projects": [
+    "outrans-counter"
+   ],
    "sections": [
     {
      "label": "Entreprise",
@@ -475,6 +492,9 @@
    "company": "Triskalia",
    "when": "2018 - 2019",
    "where": "Landerneau",
+   "projects": [
+    "britch"
+   ],
    "sections": [
     {
      "label": "Entreprise",

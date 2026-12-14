@@ -529,7 +529,9 @@ export class Gestures {
       const tick = (now: number) => {
         if (!this.ok()) return rej(new Cancelled());
         const cur = probe();
-        if (cur.some((v, i) => Math.abs(v - last[i]) > 0.5)) {
+        // The panel swapping projects ("next project") says so with aria-busy: not at rest yet.
+        const busy = document.querySelector('[data-target="panel"][aria-busy="true"]');
+        if (busy || cur.some((v, i) => Math.abs(v - last[i]) > 0.5)) {
           if (cur[0] !== last[0]) this.e.wheel(cur[0] > last[0] ? "down" : "up");
           still = now;
           last = cur;
