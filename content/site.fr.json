@@ -59,13 +59,13 @@
     "Pandora est mon assistante comme le serait une secrétaire : je lui donne tout et n'importe quoi, elle mémorise, classe et analyse. Quand sa mémoire ne suffit pas, elle cherche sur le web d'elle-même.",
     "Tout tourne à la maison. Un Mac toujours allumé sert d'hôte, joint depuis un second Mac, un iPhone, un iPad et une Apple Watch via Tailscale. La reconnaissance vocale, les modèles de langage et sa voix sont tous locaux : rien ne part vers un cloud.",
     "Nous parlons comme deux personnes : chacun peut interrompre l'autre, et elle peut prendre la parole sur un sujet en cours. Elle propose, elle n'agit jamais seule.",
-    "Encore en cours : l'architecture et le design sont arrêtés, le cœur et les apps tournent sur mon Mac de développement, et le passage sur l'hôte vient ensuite."
+    "Les difficultés : capter et reconnaître la voix à longue distance, de 3 à 5 mètres du micro, et faire une détection de mot-clé maison qui la réveille quand on l'appelle."
    ],
    "bullets": [
     "Cœur : un seul processus Python - conversation, cerveau, mémoire, tâches planifiées",
     "Voix : whisper.cpp, Silero VAD, Smart Turn et Kokoro, en WebRTC",
     "Cerveau : llama.cpp, un petit modèle toujours chargé, un plus grand à la demande",
-    "Mémoire : recherche plein texte SQLite, et un SearXNG auto-hébergé pour le web",
+    "Mémoire : recherche plein texte SQLite, recherche de fichiers en local et dans iCloud, et un SearXNG auto-hébergé pour le web",
     "Outils : chacun est un simple serveur MCP, ajouté par son adresse",
     "Interfaces : Electron sur Mac, Expo avec des cibles Swift sur iPhone, iPad et Watch"
    ],

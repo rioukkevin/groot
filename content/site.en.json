@@ -59,13 +59,13 @@
     "Pandora is my assistant the way a human secretary would be: I hand her anything, she remembers it, files it and analyses it. When her memory lacks something, she searches the web on her own.",
     "Everything runs at home. An always-on Mac is the host, reached from a second Mac, an iPhone, an iPad and an Apple Watch over Tailscale. Speech recognition, the language models and her voice are all local: nothing leaves for a cloud.",
     "We talk like two people: either one can interrupt, and she may speak first on a subject in progress. She suggests, she never acts on her own.",
-    "Still in progress: the architecture and the design are settled, the core and the apps run on my development Mac, and the move to the host comes next."
+    "The hard parts: picking up and recognising speech at a distance, 3 to 5 metres from the microphone, and a home-made keyword detection that wakes her when she is called."
    ],
    "bullets": [
     "Core: one Python process - conversation, brain, memory, scheduled tasks",
     "Voice: whisper.cpp, Silero VAD, Smart Turn and Kokoro, over WebRTC",
     "Brain: llama.cpp, a small model always loaded, a larger one on demand",
-    "Memory: SQLite full-text search, and a self-hosted SearXNG for the web",
+    "Memory: SQLite full-text search, file search locally and in iCloud, and a self-hosted SearXNG for the web",
     "Tools: each one a plain MCP server, added by its address",
     "Interfaces: Electron on the Mac, Expo with Swift targets on iPhone, iPad and Watch"
    ],
