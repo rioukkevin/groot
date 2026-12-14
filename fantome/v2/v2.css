@@ -1,0 +1,254 @@
+/* ── Fantôme v2 · the system applied to the page ─────────────────────────
+   Pure overrides of app/globals.css, fantome/ui/*.css, fantome/chat/chat.css,
+   fantome/ghost/ghost.css and fantome/games/games.css. Every rule is nested
+   under `.v2 .fantome` and repeats the original selector, so it always wins
+   by two classes whatever the load order. No markup changes: every
+   `data-target`, `.t`, `.ai-hover`, `.lit` hook stays as the cursor expects.
+   Tokens and the rules behind them: tokens.css. */
+
+.v2 .fantome {
+  /* ═══ 1 · Primitives ═══════════════════════════════════════════════════ */
+
+  /* Radius: none. Everything is square: buttons, chips, fields, rows,
+     boards, images, panels, the chat bar, the cursor's label. The one
+     exception is a true circle, a dot or a disc that draws a real object:
+     status dots, Connect 4 slots and pieces, match heads, the touch finger,
+     the scrolling mouse. */
+  &, & *, & *::before, & *::after { border-radius: 0 !important; }
+  & :is(.avail i, #games .gstatus i, #pilot i, #games .c4 .slot, #games .c4 .piece, #ghost .finger) { border-radius: 50% !important; }
+  & #games .c4 .piece::after, & #ghost .finger::after { border-radius: 50% !important; }
+  & #games .nim .m::after { border-radius: 50% 50% 45% 45% !important; }
+  & #ghost .mouse { border-radius: 10px !important; }
+  & #ghost .mouse i { border-radius: 2px !important; }
+
+  /* Focus: one ring everywhere, the accent drawn as a line. */
+  & :focus-visible { outline: 2px solid var(--accent-text); outline-offset: 2px; }
+
+  /* Buttons. Secondary is the default .btn: outline at rest, lime on hover. */
+  & .btn {
+    min-height: var(--h-control); padding: 0 20px; gap: 8px;
+    border: 1px solid var(--line-strong); background: transparent; color: var(--ink);
+    font-size: 15px; font-weight: 500; letter-spacing: -0.005em;
+    transition: background var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease), scale var(--t-fast) var(--ease);
+  }
+  & .btn:is(:hover, .ai-hover) { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+  & .btn:active { scale: 0.97; }
+  /* Primary: lime at rest, deeper lime on hover. */
+  & :is(.btn.solid, .cform .btn.solid) { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+  & :is(.btn.solid, .cform .btn.solid):is(:hover, .ai-hover) { background: var(--accent-press); border-color: var(--accent-press); }
+  & .btn:disabled { opacity: 0.6; }
+  & .btn.busy::after { background: var(--on-accent); }
+
+  /* ═══ 2 · Type and rhythm ══════════════════════════════════════════════ */
+
+  & section { padding-block: var(--sp-section); }
+  & h2 { font-size: var(--fs-h2); line-height: 1; letter-spacing: var(--tr-tight); margin-bottom: var(--sp-title); }
+  & h3 { font-size: var(--fs-lead); line-height: 1.2; letter-spacing: -0.015em; }
+  & .dw h2 { margin-bottom: 12px; }
+  & .meta { font-size: var(--fs-label); }
+  & .lede { font-size: var(--fs-lead); }
+
+  /* Section markers: the menu's numbers, as lime blocks above each title. */
+  & main { counter-reset: v2-sec; }
+  & main > section { counter-increment: v2-sec; }
+  & main > section:not(#profile)::before {
+    content: counter(v2-sec, decimal-leading-zero);
+    display: block; width: fit-content;
+    margin: 0 0 24px calc(max((100% - 1240px) / 2, 0px) + max(5vw, 16px));
+    padding: 3px 10px;
+    background: var(--accent); color: var(--on-accent);
+    font: 500 var(--fs-label) / 1.4 var(--mono); letter-spacing: 0.02em;
+  }
+
+  /* ═══ 3 · Header and menu ══════════════════════════════════════════════ */
+
+  & :is(.mt, #lang) {
+    min-height: var(--h-chip); border-color: var(--line-strong);
+    transition: background var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease);
+  }
+  & :is(.mt, #lang):is(:hover, .ai-hover) { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+  & #lang:is(:hover, .ai-hover) span { color: inherit; }
+  & .mt[aria-expanded="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+  /* The current section: its number is a lime block, its label stays ink. */
+  & #menu a .meta { justify-self: start; padding: 2px 7px; transition: background var(--t-fast) var(--ease), color var(--t-fast) var(--ease); }
+  & #menu a[aria-current="true"] { --ml: var(--ink); }
+  & #menu a[aria-current="true"] .meta { background: var(--accent); color: var(--on-accent); }
+  & #menu a:is(:hover, :focus-visible, .ai-hover) .meta { color: var(--ink); }
+  & #menu a[aria-current="true"]:is(:hover, :focus-visible, .ai-hover) .meta { color: var(--on-accent); }
+  & .msheet { box-shadow: var(--shadow-float); }
+
+  /* ═══ 4 · Profile ══════════════════════════════════════════════════════ */
+
+  & .hero h1 { font-size: var(--fs-display); letter-spacing: -0.045em; margin: 24px 0 16px; }
+  & .tag { font-size: var(--fs-lead); margin-bottom: 32px; }
+  /* Availability: the first lime block of the page, with a live dot.
+     The cursor's highlighter switches to dark ink on it. */
+  & .avail {
+    --mark: var(--mark-on-accent); --accent-text: var(--on-accent);
+    margin: 0; padding: 6px 14px 6px 12px;
+    background: var(--accent); color: var(--on-accent); font-size: var(--fs-small); font-weight: 500;
+  }
+  & .avail i { width: 8px; height: 8px; background: var(--on-accent); box-shadow: none; animation: v2-live 2.4s var(--ease) infinite; }
+  & .now li::before { content: "→"; color: var(--accent-text); }
+  /* "Ask a question at the bottom": the lead is marked like the AI marks text. */
+  & .howto b { background: var(--accent); color: var(--on-accent); padding: 0 4px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+
+  /* ═══ 5 · Method ═══════════════════════════════════════════════════════ */
+
+  & .orb-steps .word { font-size: var(--fs-h2); }
+  /* The AI stage wears the accent as a block, like the AI's own label. */
+  & .orb-steps li.ai .word { background: var(--accent); color: var(--on-accent); padding: 0.06em 0.18em 0.1em; margin-left: -0.18em; }
+  & .orb-steps li.ai:is(.on, .lit) .word, & .orb-steps li.ai:is(.lit, .ai-hover) .word, & .orb-steps li.ai .word.ai-hover { color: var(--on-accent); }
+  & .orb-steps h3 { font-size: var(--fs-small); }
+  & .orb-lab.ai.on { color: var(--on-accent); background: var(--accent); padding: 1px 8px; }
+  & .orbit .ret { border-top-style: solid; }
+  & .orb-loop { display: inline-grid; place-items: center; width: 1.6em; height: 1.6em; font-size: 1em; background: var(--accent); color: var(--on-accent); }
+  @media (max-width: 860px) {
+    & .orb-dial { box-shadow: var(--shadow-float); }
+  }
+
+  /* Chips that open content (method examples, a role's projects, the panel's
+     "built at"): compact, outline at rest, lime on hover. */
+  & :is(.orb-ex button, .rpj, .dwrole) {
+    min-height: var(--h-chip); border: 1px solid var(--line-strong); background: transparent; color: var(--ink);
+    font-size: var(--fs-small);
+    transition: background var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease), translate var(--t-base) var(--ease);
+  }
+  & .orb-ex button { padding: 0 14px; }
+  & .rpj { min-height: 40px; }
+  & .dwrole { padding: 6px 16px; }
+  & .dwrole .meta { color: var(--mute); }
+  & :is(.orb-ex button, .rpj, .dwrole):is(:hover, :focus-visible, .ai-hover) { background: var(--accent); border-color: var(--accent); color: var(--on-accent); translate: 0 -2px; }
+  & .dwrole:is(:hover, :focus-visible, .ai-hover) .meta { color: var(--on-accent); }
+
+  /* ═══ 6 · Experience ═══════════════════════════════════════════════════ */
+
+  & .rh { padding: var(--sp-row) 12px; }
+  & .rb-in { padding-inline: 12px; }
+  & .rh .co { font-size: var(--fs-title); letter-spacing: var(--tr-title); }
+  /* The fold control: an icon button (a plus that flattens into a minus). */
+  & .rh .tg {
+    width: 28px; height: 28px; margin-left: 14px; vertical-align: middle;
+    border: 1px solid var(--line-strong); color: var(--ink);
+    transition: background var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease);
+  }
+  & .rh .tg::before, & .rh .tg::after { left: 8px; right: 8px; top: 12.5px; }
+  & .role:is(:hover, :has(.ai-hover)) .rh .tg { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+  & .edu div { padding: 16px 12px; }
+
+  /* ═══ 7 · Projects ═════════════════════════════════════════════════════ */
+
+  & .pr { padding: var(--sp-row) 12px; transition: background var(--t-fast) var(--ease), color var(--t-fast) var(--ease); }
+  & .pr .pn { font-size: var(--fs-title); letter-spacing: var(--tr-title); transition: transform var(--t-base) var(--ease); }
+  /* An arrow says the row opens something; it slides in with the lime band. */
+  & .pr .pn::after { content: "→"; display: inline-block; margin-left: 0.3em; opacity: 0; transform: translateX(-8px); transition: opacity var(--t-fast) var(--ease), transform var(--t-base) var(--ease); }
+  & .pr:is(:hover, .ai-hover) .pn::after { opacity: 1; transform: none; }
+  & #peek { box-shadow: var(--shadow-float); }
+
+  /* ═══ 8 · Stack ════════════════════════════════════════════════════════ */
+
+  & .grid2 h3 { margin-top: 0; }
+  & .rows div { padding-block: 16px; }
+  /* The AI line is a lime band: the AI's own colour where the AI is the subject. */
+  & .rows .ai-row {
+    --mark: var(--mark-on-accent); --accent-text: var(--on-accent);
+    margin-inline: -12px; padding-inline: 12px; border-bottom-color: transparent;
+    background: var(--accent); color: var(--on-accent);
+  }
+  & .rows .ai-row dt { color: var(--on-accent); }
+
+  /* ═══ 9 · Games ════════════════════════════════════════════════════════ */
+
+  & #games .seg { border-color: var(--line-strong); }
+  & #games .seg button, & #games .seg label span { transition: background var(--t-fast) var(--ease), color var(--t-fast) var(--ease); }
+  & #games .seg button:is(:hover, .ai-hover), & #games .seg label:hover span { background: var(--soft); color: var(--ink); }
+  & #games .seg button[aria-selected="true"], & #games .seg input:checked + span { background: var(--accent); color: var(--on-accent); }
+  & #games .level input:focus-visible + span { outline-color: var(--accent-text); }
+  & #games .gscore .ai dd { color: var(--accent-text); }
+  & #games .gscore dd { font-size: var(--fs-h2); }
+  & #games .gover p { font-size: var(--fs-title); }
+  & #games .gside .btn { margin-top: 8px; }
+  & #games .c4 { border-color: var(--line); }
+
+  /* ═══ 10 · Contact ═════════════════════════════════════════════════════ */
+
+  & .mail .t { font-size: var(--fs-h2); letter-spacing: var(--tr-tight); }
+  /* Copy the address: the contact section's primary action. */
+  & .mail .btn { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+  & .mail .btn:is(:hover, .ai-hover) { background: var(--accent-press); border-color: var(--accent-press); }
+  /* Both CVs are equal secondary actions (production makes one an ink block). */
+  & #contact .cvlinks .btn.solid { background: transparent; border-color: var(--ink); color: var(--ink); }
+  & #contact .cvlinks .btn.solid:is(:hover, .ai-hover) { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+  & #rates summary { font-size: var(--fs-lead); }
+  & #rates summary::before { display: inline-grid; place-items: center; width: 28px; height: 28px; background: var(--accent); color: var(--on-accent); font-size: 15px; }
+
+  /* The form: a choice chip is outlined, ink on hover, lime when chosen. */
+  & .chead h3 { font-size: var(--fs-title); letter-spacing: var(--tr-title); }
+  & .crow { padding-block: var(--sp-row); }
+  & .chip span { min-height: var(--h-control); border-color: var(--line-strong); transition: background var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease); }
+  & .chip:is(:hover, .ai-hover) span { border-color: var(--ink); background: var(--soft); }
+  & .chip input:checked + span { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+  & .chip input:focus-visible + span { outline-color: var(--accent-text); }
+  & .cfield :is(input, textarea) { border-color: var(--line-strong); }
+  & .cfield :is(input, textarea):hover { border-color: var(--ink); }
+  /* Tags (not pressable): mono, filled soft, no border. */
+  & :is(.cpill, .chips2 span) { border: 0; background: var(--soft); color: var(--ink); font: var(--fs-label) / 1.5 var(--mono); padding: 4px 10px; }
+
+  /* Footer: the last lime band. It stops above the chat bar (whose top sits
+     76px into the footer whatever its height, since the padding below is
+     --dock + 40px), so the translucent bar never turns lime. */
+  & footer { padding-top: 24px; background: linear-gradient(var(--accent) 0 68px, transparent 68px); color: var(--on-accent); font-weight: 500; }
+
+  /* ═══ 11 · Project panel ═══════════════════════════════════════════════ */
+
+  & .dwbar { border-bottom-color: var(--line); }
+  & .gctl .btn { width: var(--h-control); padding: 0; border-color: var(--line-strong); }
+  & .gctl .btn:is(:hover, :focus-visible, .ai-hover) { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+  & .dwnext .nx-name { font-size: var(--fs-h2); letter-spacing: var(--tr-tight); }
+  & .dwnext .nx-name span { transition: transform var(--t-base) var(--ease); }
+
+  /* ═══ 12 · Chat bar: the AI's surface ══════════════════════════════════ */
+
+  & #dock { box-shadow: var(--shadow-float); }
+  & #dock.piloting { border-color: var(--accent-text); box-shadow: 0 0 0 3px var(--mark), var(--shadow-float); }
+  /* The step the AI is on is a lime block; done steps are ink. */
+  & .loop [data-now] { background: var(--accent); color: var(--on-accent); padding: 1px 8px; }
+  & .speed { border-color: var(--line-strong); }
+  & .speed button { transition: background var(--t-fast) var(--ease), color var(--t-fast) var(--ease); }
+  & .speed button:hover { color: var(--ink); background: var(--soft); }
+  & .speed button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
+  & #dock .caption b { color: var(--ink); background: var(--mark); padding: 0 4px; }
+  /* Suggestions: action chips. The guided tour is the chat's primary action. */
+  & .chips button {
+    min-height: var(--h-chip); border-color: var(--line-strong); background: var(--bg); padding: 0 14px;
+    transition: background var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease);
+  }
+  & .chips button:is(:hover, .ai-hover) { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+  & .chips .tour { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 500; }
+  & .chips .tour:is(:hover, .ai-hover) { background: var(--accent-press); border-color: var(--accent-press); }
+    & #dock .ask .q { border-color: var(--line-strong); }
+  & #dock .ask .q:focus-visible { outline: 2px solid var(--accent-text); outline-offset: -1px; }
+  & #dock .ask .go { transition: background var(--t-fast) var(--ease); }
+  & #dock .ask .go:is(:hover, .ai-hover) { background: var(--accent-press); }
+  & #dock .ask .go:active { scale: 0.97; }
+
+  /* The AI's label: a dark keyline so it reads over lime fills too. */
+  & #ghost .pill { box-shadow: 0 0 0 1px var(--on-accent); }
+}
+
+@keyframes v2-live {
+  0%, 100% { box-shadow: 0 0 0 0 rgb(26 32 0 / 0.35); }
+  60% { box-shadow: 0 0 0 6px rgb(26 32 0 / 0); }
+}
+
+@media (max-width: 860px) {
+  .v2 .fantome {
+    & .rh { padding: 18px 8px; }
+    & .pr { padding: 18px 8px; }
+    & .rb-in { padding-inline: 8px; }
+    & .rows .ai-row { margin-inline: -8px; padding-inline: 8px; }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .v2 .fantome .avail i { animation: none; }
+}
