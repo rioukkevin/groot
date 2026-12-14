@@ -42,8 +42,8 @@ const fr = {
   roleProjects: "Projets réalisés",
   roleTech: "Technologies",
   /** After the project chips, or alone when none can be shown. */
-  roleMore: "+ bien d'autres, confidentiels",
-  roleOnly: "Des projets confidentiels",
+  roleMore: "+ bien d'autres que je ne peux montrer",
+  roleOnly: "Des projets que je ne peux montrer",
   builtAt: "Réalisé chez",
   prevShot: "Capture précédente",
   nextShot: "Capture suivante",
