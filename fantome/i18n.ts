@@ -30,7 +30,7 @@ const fr = {
   },
   howto: {
     lead: "Posez une question en bas de l'écran.",
-    rest: " Au lieu de répondre en texte, l'IA prend un second curseur et va chercher la réponse sur la page, sous vos yeux. L'idée : éviter l'effet boîte noire, où l'on reçoit une réponse sans savoir d'où elle vient. Ici, vous voyez chaque geste, et tout reste navigable à la main.",
+    rest: " L'IA de ce site garde l'humain dans la boucle : plutôt que de le remplacer, elle montre comment atteindre les informations souhaitées, puis laisse le visiteur en autonomie.",
   },
   portraitAlt: "Portrait de Kévin Riou",
   now: "En ce moment",
