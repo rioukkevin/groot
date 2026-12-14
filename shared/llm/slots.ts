@@ -98,12 +98,12 @@ const ROLE_ALIAS: Record<string, string> = {
 };
 
 /** Words that name a role only when the question is about roles: "are you
- *  freelance?" is about today, "your freelance years" about 2020–2022. */
+ *  freelance?" is about today, "your freelance years" about Nareli, which carries that work. */
 const WEAK_ROLE: Record<string, string> = {
-  freelance: "freelance",
-  freelancer: "freelance",
-  independant: "freelance",
-  independent: "freelance",
+  freelance: "nareli",
+  freelancer: "nareli",
+  independant: "nareli",
+  independent: "nareli",
 };
 
 /**

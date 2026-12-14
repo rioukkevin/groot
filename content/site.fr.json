@@ -5,10 +5,10 @@
   "location": "Paris, France",
   "availability": "À la recherche d'un CDI, dès maintenant.",
   "sections_md": {
-   "about": "Je m'appelle Kévin — développeur web et mobile fullstack à Paris, à la recherche d'un CDI. Je dirige Nareli.\n\nNeuf ans plus tard — une coopérative, un industriel agroalimentaire, un SaaS, une société suisse de capteurs, et aujourd'hui les équipes qui font appel à Nareli — le métier n'a pas changé : être la personne qui porte l'architecture, l'interface, le déploiement et l'appel quand ça casse. Dernièrement : la refonte de la boutique Shopify de Muscintime pour sa nouvelle marque, et des outils à moi — Gantt MCP, qui planifie un projet à partir d'une conversation, et Localhost Aliases, qui donne un nom à chaque serveur de dev.\n\nJe travaille avec l'IA comme avec un bon junior : elle écrit beaucoup, je relis tout, et je reste responsable de ce qui part en production.",
+   "about": "Je m'appelle Kévin, développeur web et mobile fullstack à Paris, à la recherche d'un CDI. Je dirige Nareli.\n\nNeuf ans plus tard (une coopérative, un industriel agroalimentaire, un SaaS, une société suisse de capteurs, et aujourd'hui les équipes qui font appel à Nareli), le métier n'a pas changé : être la personne qui porte l'architecture, l'interface, le déploiement et l'appel quand ça casse. Dernièrement : la refonte de la boutique Shopify de Muscintime pour sa nouvelle marque, et des outils à moi : Gantt MCP, qui planifie un projet à partir d'une conversation, et Localhost Aliases, qui donne un nom à chaque serveur de dev.\n\nJe travaille avec l'IA comme avec un bon junior : elle écrit beaucoup, je relis tout, et je reste responsable de ce qui part en production.",
    "now": "```diff\n  ## Disponibilité\n  \n- Fermé aux missions jusqu'en 2027.\n+ À la recherche d'un CDI, dès maintenant.\n+ Fullstack web & mobile · un mot via le formulaire ci-dessous.\n  \n  ## En ce moment\n+ Je construis Lili · un assistant personnel, entièrement auto-hébergé.\n+ Publication d'Overlitch · une boutique d'overlays pour les streamers Twitch.\n```",
    "rates": "- **développement** · 600 € / jour · fullstack, web et mobile\n- **management** · 500 € / jour · encadrement d'équipe ou de projet\n- **conseil** · 1 000 € / jour · architecture et direction technique\n- **forfait** · quand le périmètre est assez clair pour être honnête",
-   "contact": "- **email** · kevin@nare.li\n- **github** · github.com/rioukkevin\n- **linkedin** · in/kevinatooof\n\nParis, France · CET · français, anglais"
+   "contact": "- **email** · riou.kkevin@gmail.com\n- **github** · github.com/rioukkevin\n- **linkedin** · in/rioukevin\n\nParis, France · CET · français, anglais"
   }
  },
  "projects": [
@@ -156,7 +156,7 @@
    "what": "Un service MCP qui vous épargne les diagrammes de Gantt faits à la main, et vous rend le temps qu'ils coûtent.",
    "paragraphs": [
     "Mon analyse : construire un Gantt aujourd'hui est une corvée, alors que la plupart des entreprises ont déjà un abonnement IA sous la main. Gantt MCP fait travailler cet abonnement et la planification de projet ensemble.",
-    "Branchez-le sur Claude, ChatGPT, Codex, Cursor ou n'importe quel client MCP, décrivez le projet en langage courant, et il planifie chaque tâche à l'échelle de votre équipe — dépendances, calendriers de travail, capacité des ressources, chemin critique — puis rend l'URL d'un diagramme partageable et un PNG à glisser directement dans une présentation.",
+    "Branchez-le sur Claude, ChatGPT, Codex, Cursor ou n'importe quel client MCP, décrivez le projet en langage courant, et il planifie chaque tâche à l'échelle de votre équipe (dépendances, calendriers de travail, capacité des ressources, chemin critique), puis rend l'URL d'un diagramme partageable et un PNG à glisser directement dans une présentation.",
     "Toutes ces capacités, combinées au raisonnement de l'IA et aux informations récupérées dans vos outils de gestion de tâches et vos outils internes, vous aident à construire le Gantt le plus fiable pour vos projets.",
     "Gratuit pour les petits et moyens projets ; collaborer sur des Gantts demande un petit abonnement, qui représentera moins de **0,01 %** du coût de votre projet."
    ],
@@ -298,7 +298,7 @@
    "what": "Le site vitrine du produit SaaS d'Alpha8, DiagEvol.",
    "paragraphs": [
     "Réalisé pendant mon CDI chez Alpha8 : le site vitrine diagevol.fr, mené depuis des maquettes partielles jusqu'à la production.",
-    "Diagevol est le SaaS de questionnaires et de diagnostics d'Alpha8. Le site devait rendre ses fonctions lisibles — questionnaires sur mesure, analyse automatique des réponses, rapports professionnels générés — et montrer en quoi il change la manière dont une entreprise recueille et lit ses propres données.",
+    "Diagevol est le SaaS de questionnaires et de diagnostics d'Alpha8. Le site devait rendre ses fonctions lisibles (questionnaires sur mesure, analyse automatique des réponses, rapports professionnels générés) et montrer en quoi il change la manière dont une entreprise recueille et lit ses propres données.",
     "J'ai produit les visuels et développé la majeure partie du site seul, dans un délai serré : il a fallu prioriser les modules qui portaient l'enjeu commercial et laisser le reste attendre."
    ],
    "bullets": [],
@@ -318,7 +318,7 @@
     "Chrome extension",
     "JavaScript"
    ],
-   "year": "—",
+   "year": "",
    "status": "en ligne",
    "links": [
     {
@@ -346,13 +346,13 @@
     "Web",
     "multi-device sync"
    ],
-   "year": "—",
+   "year": "",
    "status": "livré",
    "links": [],
    "what": "Un compteur d'entrées synchronisé pour les 15 ans de l'association Outrans.",
    "paragraphs": [
     "Une application web mobile construite pour les quinze ans de l'association Outrans. La jauge était limitée, il fallait donc aux bénévoles un compteur synchronisé sur plusieurs appareils pour gérer les entrées précisément.",
-    "L'accès passe par des codes hachés — léger, mais suffisant pour que seuls les bénévoles à l'entrée atteignent les données.",
+    "L'accès passe par des codes hachés : léger, mais suffisant pour que seuls les bénévoles à l'entrée atteignent les données.",
     "Au-delà du comptage, des scripts sur mesure produisent des statistiques détaillées : l'association garde une image de la façon dont l'événement s'est réellement déroulé, et de quoi préparer le suivant."
    ],
    "bullets": [],
@@ -369,12 +369,12 @@
    "key": "nareli",
    "title": "CEO",
    "company": "Nareli",
-   "when": "2024 — auj.",
+   "when": "2024 - auj.",
    "where": "Paris / à distance",
    "sections": [
     {
      "label": "Périmètre",
-     "text": "Fondation de Nareli. Toute l'activité freelance fullstack passe par elle — cadrage, architecture, livraison, et l'appel de support qui suit."
+     "text": "Fondation de Nareli. Toute l'activité freelance fullstack passe par elle : cadrage, architecture, livraison, et l'appel de support qui suit."
     },
     {
      "label": "Historique",
@@ -390,7 +390,7 @@
    "key": "technis",
    "title": "Développeur fullstack",
    "company": "Technis",
-   "when": "2022 — 2024",
+   "when": "2022 - 2024",
    "where": "Paris",
    "sections": [
     {
@@ -403,7 +403,7 @@
     },
     {
      "label": "Encadrement",
-     "text": "Une équipe de développeurs pendant trois mois à l'échelle internationale, et un projet mené de bout en bout — idée, production, support, planning, et les personnes dessus."
+     "text": "Une équipe de développeurs pendant trois mois à l'échelle internationale, et un projet mené de bout en bout : idée, production, support, planning, et les personnes dessus."
     },
     {
      "label": "Livré",
@@ -416,27 +416,10 @@
    ]
   },
   {
-   "key": "freelance",
-   "title": "Développeur web freelance",
-   "company": "",
-   "when": "2020 — 2022",
-   "where": "France",
-   "sections": [
-    {
-     "label": "Périmètre",
-     "text": "Développement web indépendant, mené en parallèle du contrat Alpha8 sur la majeure partie de sa durée."
-    },
-    {
-     "label": "Au quotidien",
-     "text": "Des développements fullstack pour qui en avait besoin, sous mon propre nom, avant qu'ooof.dev existe."
-    }
-   ]
-  },
-  {
    "key": "alpha8",
    "title": "Développeur fullstack",
    "company": "Alpha8",
-   "when": "2020 — 2022",
+   "when": "2020 - 2022",
    "where": "Denée",
    "sections": [
     {
@@ -449,7 +432,7 @@
     },
     {
      "label": "Encadrement",
-     "text": "Une équipe sur le générateur de rapports personnalisables — la partie la plus complexe du produit."
+     "text": "Une équipe sur le générateur de rapports personnalisables, la partie la plus complexe du produit."
     },
     {
      "label": "Résolu",
@@ -465,7 +448,7 @@
    "key": "pasquier",
    "title": "Assistant R&D",
    "company": "Brioche Pasquier",
-   "when": "2019 — 2020",
+   "when": "2019 - 2020",
    "where": "Les Cerqueux",
    "sections": [
     {
@@ -490,7 +473,7 @@
    "key": "triskalia",
    "title": "Développeur web",
    "company": "Triskalia",
-   "when": "2018 — 2019",
+   "when": "2018 - 2019",
    "where": "Landerneau",
    "sections": [
     {
@@ -515,7 +498,7 @@
    "key": "cdg29",
    "title": "Technicien informatique",
    "company": "CDG29",
-   "when": "2017 — 2018",
+   "when": "2017 - 2018",
    "where": "Quimper",
    "sections": [
     {
@@ -531,17 +514,17 @@
  ],
  "education": [
   {
-   "when": "2019 — 2021",
+   "when": "2019 - 2021",
    "what": "MBA · Expert en système d'information",
    "where": "MyDigitalSchool Angers"
   },
   {
-   "when": "2018 — 2019",
+   "when": "2018 - 2019",
    "what": "Licence pro · Métiers du web",
    "where": "Université de Rennes I"
   },
   {
-   "when": "2016 — 2018",
+   "when": "2016 - 2018",
    "what": "DUT Informatique",
    "where": "Université de Rennes I Lannion"
   }
@@ -652,7 +635,7 @@
    ]
   }
  ],
- "resume_txt": "KÉVIN RIOU — DÉVELOPPEUR WEB & MOBILE FULLSTACK\nParis, France · kevin@nare.li · github.com/rioukkevin · in/kevinatooof\n\nEXPÉRIENCE\n2024—auj.  CEO · Nareli (ooof.dev jusqu'en oct. 2025) · Paris / à distance\n2022—2024  Développeur fullstack · Technis · Paris\n2020—2022  Développeur web freelance · France\n2020—2022  Développeur fullstack · Alpha8 · Denée\n2019—2020  Assistant R&D · Brioche Pasquier · Les Cerqueux\n2018—2019  Développeur web · Triskalia (Eureden) · Landerneau\n2017—2018  Technicien informatique · CDG29 · Quimper\n\nFORMATION\n2019—2021  MBA Expert en système d'information · MyDigitalSchool Angers\n2018—2019  Licence pro Métiers du web · Université de Rennes I\n2016—2018  DUT Informatique · Université de Rennes I\n\nSTACK\nTypeScript, React/Next.js, Vue/Nuxt, Node/NestJS, GraphQL, React Native,\nPostgreSQL, MongoDB, Docker, Kubernetes\n\nDISPONIBILITÉ\nÀ la recherche d'un CDI, dès maintenant.\n",
+ "resume_txt": "KÉVIN RIOU · DÉVELOPPEUR WEB & MOBILE FULLSTACK\nParis, France · riou.kkevin@gmail.com · github.com/rioukkevin · in/rioukevin\n\nEXPÉRIENCE\n2024-auj.  CEO · Nareli (ooof.dev jusqu'en oct. 2025) · Paris / à distance\n2022-2024  Développeur fullstack · Technis · Paris\n2020-2022  Développeur fullstack · Alpha8 · Denée\n2019-2020  Assistant R&D · Brioche Pasquier · Les Cerqueux\n2018-2019  Développeur web · Triskalia (Eureden) · Landerneau\n2017-2018  Technicien informatique · CDG29 · Quimper\n\nFORMATION\n2019-2021  MBA Expert en système d'information · MyDigitalSchool Angers\n2018-2019  Licence pro Métiers du web · Université de Rennes I\n2016-2018  DUT Informatique · Université de Rennes I\n\nSTACK\nTypeScript, React/Next.js, Vue/Nuxt, Node/NestJS, GraphQL, React Native,\nPostgreSQL, MongoDB, Docker, Kubernetes\n\nDISPONIBILITÉ\nÀ la recherche d'un CDI, dès maintenant.\n",
  "locale": "fr",
  "portrait": "/me.jpg",
  "cv": {

@@ -10,7 +10,7 @@ import type { Metadata } from "next";
  * the canonical is the locale root and the alternates are the other one.
  */
 export function pageMetadata(c: SiteContent, locale: Locale): Metadata {
-  const title = `${c.profile.name} — ${c.profile.tagline}`;
+  const title = `${c.profile.name} · ${c.profile.tagline}`;
   const description = firstParagraph(c.profile.sections_md.about);
 
   return {

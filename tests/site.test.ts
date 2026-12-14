@@ -31,7 +31,7 @@ describe("static content", () => {
 
 describe("derived facts", () => {
   test("reads the contact and rates lists", () => {
-    expect(email(en)).toBe("kevin@nare.li");
+    expect(email(en)).toBe("riou.kkevin@gmail.com");
     expect(contactChannels(en).map((c) => c.label)).toContain("github");
     expect(rates(fr).length).toBeGreaterThan(0);
     expect(listPairs("- **a** · b `c`\nnot a pair")).toEqual([{ label: "a", value: "b c" }]);

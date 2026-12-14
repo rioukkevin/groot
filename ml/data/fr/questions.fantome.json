@@ -24,7 +24,7 @@
   {"q": "ton passage chez Alpha8", "intent": "get_role", "role": "alpha8"},
   {"q": "c'est quoi Nareli ?", "intent": "get_role", "role": "nareli"},
   {"q": "ton poste chez Brioche Pasquier", "intent": "get_role", "role": "pasquier"},
-  {"q": "parle-moi de tes années en freelance", "intent": "get_role", "role": "freelance"},
+  {"q": "parle-moi de tes années en freelance", "intent": "get_role", "role": "nareli"},
   {"q": "tu as fait quoi chez Triskalia", "intent": "get_role", "role": "triskalia"},
   {"q": "CDG29, c'était quoi ce poste ?", "intent": "get_role", "role": "cdg29"},
   {"q": "c'était quoi ooof.dev ?", "intent": "get_role", "role": "nareli"},

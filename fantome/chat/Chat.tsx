@@ -213,7 +213,7 @@ export function Chat({ locale, content }: { locale: Locale; content: SiteContent
         </p>
         <p className="caption" aria-hidden="true">
           {meta}
-          {meta && crumbs.length > 0 && "  —  "}
+          {meta && crumbs.length > 0 && "  ·  "}
           {crumbs.map((c, i) => (
             <span key={i}>
               {i > 0 && " › "}

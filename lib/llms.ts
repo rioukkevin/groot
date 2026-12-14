@@ -7,7 +7,7 @@ import type { Locale } from "@/shared/content/locale";
 
 /**
  * The site as markdown, for language models: the same static content in the
- * shape a model handles best — headed sections, short lines, no chrome.
+ * shape a model handles best · headed sections, short lines, no chrome.
  * `full` keeps every paragraph; otherwise each item is cut to a line.
  */
 export function llmsTxt(c: SiteContent, locale: Locale, full: boolean) {
@@ -40,7 +40,7 @@ export function llmsTxt(c: SiteContent, locale: Locale, full: boolean) {
 
   out.push("## Experience", "");
   for (const r of c.roles) {
-    out.push(`### ${r.title} — ${r.company}${r.where ? `, ${r.where}` : ""} (${r.when})`, "");
+    out.push(`### ${r.title} · ${r.company}${r.where ? `, ${r.where}` : ""} (${r.when})`, "");
     for (const s of r.sections) {
       out.push(`- ${s.label ? `${s.label}: ` : ""}${short(s.text)}`);
       if (full) for (const i of s.items ?? []) out.push(`  - ${L(i)}`);

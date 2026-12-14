@@ -11,7 +11,7 @@ import type { Locale } from "@/shared/content/locale";
 import { email as emailOf, looseText, rates } from "@/shared/content/derive";
 
 export function Contact({ locale, content, t }: { locale: Locale; content: SiteContent; t: Strings }) {
-  const email = emailOf(content) ?? "kevin@nare.li";
+  const email = emailOf(content) ?? "riou.kkevin@gmail.com";
   const cvs = (["fr", "en"] as const).map((k) => ({ k, href: content.cv[k], label: t.cv[k] }));
 
   return (

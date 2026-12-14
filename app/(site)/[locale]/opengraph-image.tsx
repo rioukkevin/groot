@@ -11,7 +11,7 @@ import { SITE_URL } from "@/shared/seo/seo";
  * carries it.
  */
 
-export const alt = "Kévin Riou — portfolio";
+export const alt = "Kévin Riou · portfolio";
 export const size = CARD_SIZE;
 export const contentType = "image/png";
 

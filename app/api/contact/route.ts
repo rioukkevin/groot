@@ -4,7 +4,7 @@ import { clean, validate } from "@/lib/contact";
 
 export const runtime = "nodejs";
 
-const TO = "kevin@nare.li";
+const TO = "riou.kkevin@gmail.com";
 const FROM = "portfolio <contact@nare.li>";
 
 /**
