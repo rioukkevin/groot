@@ -56,6 +56,7 @@ const PROJECT_ALIAS: Record<string, string> = {
   ffa: "athle-equipements",
   athletisme: "athle-equipements",
   montage: "montagemagic",
+  vod: "montagemagic",
   flooring: "smart-flooring",
 };
 

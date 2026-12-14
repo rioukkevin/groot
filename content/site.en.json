@@ -141,13 +141,30 @@
    "key": "montagemagic",
    "name": "MontageMagic",
    "color": "#2ec4d6",
-   "stack": [],
+   "stack": [
+    "React",
+    "Electron",
+    "Python",
+    "Qwen",
+    "Remotion"
+   ],
    "year": "",
    "status": "in progress",
    "links": [],
-   "what": "Description coming soon.",
-   "paragraphs": [],
-   "bullets": [],
+   "what": "A tool for a Twitch streamer: from a VOD link, a local AI finds the best moments and prepares their vertical edit.",
+   "paragraphs": [
+    "MontageMagic starts from a Twitch VOD link. The AI runs locally and pulls out candidate moments to turn into vertical content for the other platforms. Qwen models analyse the audio and the picture, then prepare a rough cut of each moment.",
+    "To spot a good moment, several signals are crossed: what is said, how intense the exchanges are, how the chat reacts, the streamer's face, what happens on screen, and the markers already set on Twitch.",
+    "The rough cut stays fully editable: MontageMagic has a small built-in video editor, with a timeline, ready-made effects, automatic subtitles and any element you want to add. Once the edit is approved, the video is exported."
+   ],
+   "bullets": [
+    "Transcript of the VOD",
+    "Intensity of the exchanges between speakers",
+    "Intensity and content of the live chat",
+    "Expressions on the streamer's face",
+    "Analysis of what is on screen",
+    "Existing Twitch markers, such as clips already made"
+   ],
    "images": []
   },
   {

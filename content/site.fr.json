@@ -141,13 +141,30 @@
    "key": "montagemagic",
    "name": "MontageMagic",
    "color": "#2ec4d6",
-   "stack": [],
+   "stack": [
+    "React",
+    "Electron",
+    "Python",
+    "Qwen",
+    "Remotion"
+   ],
    "year": "",
    "status": "en cours",
    "links": [],
-   "what": "Description à venir.",
-   "paragraphs": [],
-   "bullets": [],
+   "what": "Un outil pour une influenceuse Twitch : à partir du lien d'une VOD, une IA locale repère les meilleurs moments et prépare leur montage en format vertical.",
+   "paragraphs": [
+    "MontageMagic part du lien d'une VOD Twitch. L'IA tourne en local et en extrait les moments candidats pour créer du contenu vertical à publier sur les autres plateformes. Des modèles Qwen analysent l'audio et l'image, puis préparent un prémontage de chaque moment.",
+    "Pour repérer un bon moment, plusieurs signaux sont croisés : ce qui se dit, l'intensité des échanges, la réaction du chat, le visage de l'influenceuse, ce qui se passe à l'écran, et les marqueurs déjà posés sur Twitch.",
+    "Le prémontage reste entièrement modifiable : MontageMagic intègre un petit logiciel de montage, avec une timeline, des effets prêts à appliquer, des sous-titres automatiques et l'ajout de n'importe quel élément. Une fois le montage validé, la vidéo est exportée."
+   ],
+   "bullets": [
+    "Transcription de la VOD",
+    "Intensité des échanges entre les locuteurs",
+    "Intensité et contenu du chat en direct",
+    "Expressions sur le visage de l'influenceuse",
+    "Analyse du contenu à l'écran",
+    "Marqueurs Twitch existants, comme les clips déjà faits"
+   ],
    "images": []
   },
   {
