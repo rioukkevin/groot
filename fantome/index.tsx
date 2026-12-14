@@ -1,8 +1,8 @@
 import { Geist, Geist_Mono } from "next/font/google";
 
+import { Chat } from "./chat/Chat";
 import { strings } from "./i18n";
 import { GALLERY_SIZES, optimized } from "./lib/images";
-import { ChatSlot } from "./ui/ChatSlot";
 import { Contact } from "./ui/Contact";
 import { Footer } from "./ui/Footer";
 import { Header } from "./ui/Header";
@@ -46,8 +46,8 @@ export function Fantome({ locale, content }: { locale: Locale; content: SiteCont
         </main>
         <Footer content={content} />
       </PanelHost>
-      {/* PHASE 2: the chat (fantome/chat/) replaces this slot. */}
-      <ChatSlot t={t} />
+      {/* Outside PanelHost: the panel's inert never reaches the chat or the cursor. */}
+      <Chat locale={locale} content={content} />
     </div>
   );
 }

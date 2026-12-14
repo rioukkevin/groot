@@ -11,8 +11,12 @@ import { GALLERY_SIZES } from "../lib/images";
 import type { PanelProject } from "./ProjectPanel";
 import type { Locale } from "@/shared/content/locale";
 
-/** The figure nearest the middle of the track. */
+/**
+ * The figure nearest the middle of the track — or the last one once the track
+ * can't scroll further, since an end figure may never reach the middle.
+ */
 function centred(track: HTMLElement): number {
+  if (track.scrollLeft >= track.scrollWidth - track.clientWidth - 1) return track.children.length - 1;
   const mid = track.scrollLeft + track.clientWidth / 2;
   let best = 0;
   let d = Infinity;
