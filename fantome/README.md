@@ -14,6 +14,7 @@ fantome/
   index.tsx              <Fantome locale content /> — the page body
   i18n.ts                interface strings, fr/en (never content about Kévin)
   ui/                    sections and panels (server components where possible)
+  ui/hero/               the hero, built live by the AI cursor (see "The hero")
   chat/                  the chat bar, replies, suggestions            (phase 2)
   ghost/                 cursor engine, tours, path planner             (phase 2)
 shared/llm/              intent models, tiers, slots                    (phase 3)
@@ -33,7 +34,7 @@ is a path a visitor can take by hand. The page must therefore expose:
 | `menu-toggle` | the menu button in the fixed header; `aria-expanded` says whether the drawer is open | opens / closes the menu drawer |
 | `menu-drawer` | the menu, a drawer from the left; `inert` and off screen while closed. Open, its items have settled after `MENU_OPEN_MS`; closed, it is gone after `MENU_CLOSE_MS` (both in `fantome/ui/motion.ts`). Esc and a click on the veil close it too | — |
 | `nav-profile`, `nav-method`, `nav-roles`, `nav-projects`, `nav-stack`, `nav-games`, `nav-contact` | menu links, inside `menu-drawer` | closes the drawer and scrolls to the section |
-| `profile`, `availability`, `now` | profile section, availability line, "now" block | — |
+| `profile`, `availability`, `now` | the hero (`#profile`, fantome/ui/hero), its availability pill, its "now" block. Inside `profile`, tours also use `.about .t` (the about paragraphs, under the first screen) and `.portrait img` (the photo) | — |
 | `method`, `method-stage-0..3` | method section, each stage (Humain, Besoin, IA, Dév) | — |
 | `roles`, `role-<key>`, `role-<key>-toggle`, `role-<key>-section-<i>` | roles section, one role, its expand control, one of its sections | toggle expands/collapses (`aria-expanded`); roles start expanded, so check it before clicking or the click hides the section you meant to show |
 | `role-<key>-project-<projectKey>` | a project chip inside an expanded role (from `Role.projects` in content) | opens that project's panel, like a project row |
@@ -41,7 +42,7 @@ is a path a visitor can take by hand. The page must therefore expose:
 | `projects`, `project-<key>` | projects index, one row | row opens the project panel |
 | `panel`, `panel-close`, `panel-gallery`, `panel-gallery-prev`, `panel-gallery-next`, `panel-section-<i>` (i = paragraph index), `panel-next` | the project panel and its parts; all but `panel` exist only once a project has been opened | close / previous, next image / next project |
 | `panel-role` | "Réalisé chez / Built at <company>" in the open panel, when the project belongs to a role (derived from `Role.projects` by `roleOfProject`) | closes the panel, scrolls to that role, expands it if collapsed, flashes it lime |
-| `stack`, `stack-<group index>`, `soft-skills` | stack groups, soft skills | — |
+| `stack`, `stack-<group index>`, `soft-skills`, `ai-skills`, `ai-skills-<line index>` | stack groups, soft skills, the AI table (below the soft skills, a lime card) | — |
 | `games` | the mini-games section (`#games`) | — |
 | `games-tab-<tictactoe\|connect4\|nim>` | one game's tab (`role="tab"`, `aria-selected`) | shows that game at once (the previous one slides out over ~320 ms, `inert`); the others keep their state |
 | `game-board` | the board of the game shown (only one at a time) | its cells, columns or matches are `<button data-move>`; the AI's own turns click them through `fantome/ghost/api.ts`, so leave them to the game |
@@ -70,6 +71,33 @@ means) is documented with its tokens at the top of `app/globals.css`.
 Roles are expanded by default (the detail of experiences is always visible);
 the toggle exists so the cursor can still act on it. Rates are the only thing
 hidden by default.
+
+## The hero
+
+`fantome/ui/hero/` is the top section (`#profile`). Its first screen arrives
+as a wireframe, a dot grid with a dashed slot per piece, and the real AI
+cursor builds it in front of the visitor, one piece by hand (about 9 s at ×1):
+it fetches the availability pill from beyond the top-left corner and drags
+it into its slot, types the name (the clip follows the cursor), drags the
+photo into its frame, pulls the tagline out of the chat bar, pastes the
+"now" block askew and drags it until it snaps to the column's guide, and
+stretches the call to action by its right handle. Then the wireframe clears,
+the scroll cue shows and the run ends with the cursor parked, idle.
+
+- `Hero.tsx` (server) renders the final layout; `build.ts` only poses pieces
+  with CSS variables and clips, so nothing moves in the layout and a tour can
+  land on any piece at any time. `Director.tsx` (client) starts the run,
+  `field.ts` paints the dot grid (canvas 2D, lit by the AI cursor and the
+  visitor's pointer), `strings.ts` holds the build's labels, `hero.css` is
+  scoped under `.hero-build`.
+- The section's `data-build` is `draft` (server), `play` (building) or
+  `done`. Any click, wheel, touch or key, or a question in the chat, settles
+  `done` at once. Reduced motion, the instant speed, a load scrolled past the
+  hero or with another section's hash, and a language switch go straight to
+  `done`. Without a running script, CSS shows the finished hero after 3 s.
+- The run is a quiet `drive()` through `ghost/api.ts`; it replaces the
+  chat's own entrance and ends parked, so whatever waits for an idle cursor
+  follows it.
 
 ## Contact
 
@@ -111,6 +139,7 @@ if (ghost) {
 | `moveTo(el, o?)`, `click(el, o?)` | the halves of `play`, each its own run |
 | `drive(fn, o?)` | any choreography as one run; `fn(g)` gets the `Gestures` (`move`, `moveTo(x, y)`, `hover`, `click`, `scroll`, `wait`, `label`); let their `Cancelled` errors propagate |
 | `park()`, `cancel()` | fly back above the chat bar / stop the current run |
+| `say(text, { kind?, near? })`, `hush()` | one line in the speech bubble next to the cursor (and the screen readers' live region) / take it away |
 
 Rules:
 
@@ -124,3 +153,27 @@ Rules:
   (`isTrusted === false`): disabled buttons ignore it, use `aria-disabled`.
 - Under reduced motion or the instant speed, the cursor jumps instead of
   travelling, and draws no trail.
+
+## The speech bubble
+
+The AI talks only through a bubble that follows its cursor (`ghost/bubble.ts`,
+styled in `bubble.css`); the chat bar keeps the question, the suggestions, the
+speed and the caption. Pure parts, tested in `tests/speech.test.ts`:
+`ghost/speech.ts` (who may speak), `ghost/perch.ts` (where the bubble sits),
+`games/commentary.ts` (what a game remarks on, and how often).
+
+- `answer`: the chat's reply, one per question, replacing whatever is shown;
+  a script with several `say` steps (the guided tour) says one per step.
+- `comment` (the default for other modules): never over an answer still being
+  read. The games remark on the first move, one strong move of the visitor's
+  per game, now and then their own move (two visitor moves apart at least,
+  half the time), and always on the result.
+- `welcome`: once per visit (`sessionStorage` `fantome.welcomed`), after the
+  entrance, not on a deep link, not while the visitor types, and never over
+  another module's run (it goes as soon as one starts).
+
+A line stays its reading time (by length) once typed, and at least until the
+run that said it ends. A click on it, Esc, a take-back or a new question makes
+it go. The bubble keeps clear of the cursor, its label, the element pointed at
+(or `near`), the header, the pilot banner and the chat bar, and flips near
+the edges. Reduced motion or instant speed: no typing, no travel, a fade.

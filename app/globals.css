@@ -246,26 +246,16 @@ main > section:not(#profile)::before {
 
 /* ── motion: entrances ────────────────────────────────────────────────────
    Opacity, a small lift and a blur, never layout: the cursor measures the
-   final geometry. Everything has landed within ~600ms. The hero plays on load
-   (CSS only, so it never waits for JS); the rest is armed by fantome/ui/Reveal
+   final geometry. Everything has landed within ~600ms. The hero is built by the
+   AI cursor (fantome/ui/hero); the rest is armed by fantome/ui/Reveal
    (.rv hides a block still off screen, .in plays it, then both are removed). */
 @keyframes rv-in { from { opacity: 0; transform: translate3d(0, 12px, 0); filter: blur(6px); } }
 @keyframes rv-down { from { opacity: 0; transform: translate3d(0, -6px, 0); filter: blur(4px); } }
 .rv:not(.in) { opacity: 0; }
 .rv.in { animation: rv-in 0.34s var(--ease) var(--rv-d, 0ms) backwards; }
-.hero > div > *, .portrait { animation: rv-in 0.42s var(--ease) backwards; }
-.hero > div > :nth-child(2) { animation-delay: 45ms; }
-.hero > div > :nth-child(3) { animation-delay: 90ms; }
-.hero > div > :nth-child(4), .portrait { animation-delay: 135ms; }
-.hero > div > :nth-child(n + 5) { animation-delay: 180ms; }
-/* The name fills in by scroll (ScrollFill): it gets no entrance of its own. */
-.hero .fill-title { animation: none; }
 
 /* ── profile ──────────────────────────────────────────────────────────── */
 #profile { min-height: calc(100svh - var(--hd)); padding-top: clamp(28px, 6vh, 72px); padding-bottom: calc(var(--dock) + 40px); }
-.hero { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: clamp(24px, 5vw, 80px); align-items: start; width: 100%; }
-.hero h1 { font-size: var(--fs-display); line-height: 0.95; letter-spacing: -0.045em; font-weight: 500; margin: 24px 0 16px; }
-.tag { font-size: var(--fs-lead); line-height: 1.25; letter-spacing: -0.015em; margin: 0 0 32px; max-width: 22ch; }
 /* Availability: the first lime block of the page, with a live dot. The
    cursor's highlighter switches to dark ink on it. */
 .avail {
@@ -286,12 +276,6 @@ main > section:not(#profile)::before {
 .portrait { margin: 0 0 0 auto; position: relative; width: min(100%, calc(46svh * 0.8)); }
 .portrait img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 24%; border-radius: var(--r-card); background: var(--soft); }
 .portrait figcaption { margin-top: 10px; }
-.howto { margin-top: 24px; font-size: 15px; color: var(--mute); max-width: 46ch; }
-/* "Ask a question at the bottom": the lead is marked like the AI marks text. */
-.howto b {
-  padding: 0 4px; border-radius: var(--r-mark); background: var(--accent); color: var(--on-accent); font-weight: 500;
-  -webkit-box-decoration-break: clone; box-decoration-break: clone;
-}
 
 /* ── method: the section itself is styled in fantome/ui/method.css ───── */
 .lede { font-size: var(--fs-lead); line-height: 1.4; letter-spacing: -0.01em; max-width: 46ch; margin: -12px 0 clamp(36px, 6vw, 72px); }
@@ -342,7 +326,7 @@ main > section:not(#profile)::before {
 .rb dd { margin: 0; max-width: 60ch; }
 .rb dd ul { margin: 6px 0 0; padding-left: 18px; }
 
-/* The projects built in a role: chips with a thumbnail, each opening its panel.
+/* The projects built in a role: chips with a colour dot, each opening its panel.
    They fold in and out with the role's sections (the last step of the stagger). */
 .rpl { grid-column: 2; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin: -6px 0 28px; }
 .rpl ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
@@ -354,7 +338,6 @@ main > section:not(#profile)::before {
   font-size: var(--fs-small);
   transition: background var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease), translate var(--t-base) var(--ease);
 }
-.rpj img { width: 44px; height: 30px; object-fit: contain; border-radius: var(--r-ctl); background: var(--soft); }
 .rpj:is(:hover, :focus-visible, .ai-hover) { background: var(--accent); border-color: var(--accent); color: var(--on-accent); translate: 0 -2px; }
 
 /* Landing on a role from a project's "built at": a lime wash that fades. */
@@ -401,13 +384,6 @@ main > section:not(#profile)::before {
 .rows { display: grid; border-top: 1px solid var(--ink); margin: 0; }
 .rows div { display: grid; grid-template-columns: 8.5em minmax(0, 1fr); gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--line); }
 .rows dt { font-family: var(--mono); font-size: 13px; color: var(--mute); padding-top: 3px; }
-/* The AI line is a lime card: the AI's own colour where the AI is the subject. */
-.rows .ai-row {
-  --mark: var(--mark-on-accent); --accent-text: var(--on-accent);
-  margin-inline: -16px; padding-inline: 16px; border-bottom-color: transparent; border-radius: var(--r-card);
-  background: var(--accent); color: var(--on-accent);
-}
-.rows .ai-row dt { color: var(--on-accent); }
 .rows dd { margin: 0; }
 
 /* ── contact ──────────────────────────────────────────────────────────── */
@@ -561,11 +537,9 @@ footer .wrap { width: calc(min(1240px, 100%) - 2 * max(5vw, 16px)); padding: 20p
 
 /* ── responsive ───────────────────────────────────────────────────────── */
 @media (max-width: 860px) {
-  .hero { grid-template-columns: minmax(0, 1fr); gap: 20px; }
   .portrait { order: -1; width: auto; max-width: none; margin: 0; display: flex; align-items: flex-end; gap: 16px; }
   .portrait img { width: 112px; flex: none; aspect-ratio: 1; object-position: 50% 22%; }
   .portrait figcaption { margin: 0; }
-  .howto { display: none; }
   .rh { grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; padding: 18px 16px; }
   .rh .when { grid-column: 1 / -1; order: -1; }
   .rh .ti { grid-column: 1 / -1; }
@@ -577,7 +551,6 @@ footer .wrap { width: calc(min(1240px, 100%) - 2 * max(5vw, 16px)); padding: 20p
   .pr .py { display: none; }
   .grid2, .cgrid { grid-template-columns: minmax(0, 1fr); }
   .rows div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
-  .rows .ai-row { margin-inline: -12px; padding-inline: 12px; }
   #peek { display: none; }
 }
 @media (max-width: 560px) {

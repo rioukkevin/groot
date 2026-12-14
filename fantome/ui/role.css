@@ -1,0 +1,10 @@
+/* A role's project chips (.rpj in app/globals.css): a dot in the project's
+   own colour before its name, instead of a thumbnail. The hairline ring
+   follows the chip's text colour, so the dot stays visible on the page,
+   light or dark, and on the lime of a hovered chip. */
+.rpj.dotted { gap: 9px; padding-left: 13px; }
+.rpj .pdot {
+  flex: none; width: 10px; height: 10px; border-radius: 50%;
+  background: var(--dot);
+  box-shadow: 0 0 0 1px color-mix(in srgb, currentColor 24%, transparent);
+}

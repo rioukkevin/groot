@@ -71,6 +71,9 @@ export class Engine {
   private reduce = matchMedia("(prefers-reduced-motion: reduce)");
   private coarse = matchMedia("(pointer: coarse)");
   private off: (() => void)[] = [];
+  private aimed: Element | null = null;
+  /** Called when a person takes the controls back from any run, quiet or not (the speech bubble goes). */
+  onTakeBack?: () => void;
 
   constructor(
     private ghost: HTMLElement,
@@ -90,7 +93,8 @@ export class Engine {
 
     // Humans always win.
     const takeBack = (e: Event) => {
-      if (e.target instanceof Element && e.target.closest("#dock, #pilot")) return;
+      // The speech bubble dismisses itself on a click: that is not taking the controls back.
+      if (e.target instanceof Element && e.target.closest("#dock, #pilot, #bubble")) return;
       this.cancel(true);
     };
     this.listen(window, "wheel", takeBack, { passive: true });
@@ -198,8 +202,10 @@ export class Engine {
     if (!r) return;
     r.cancelled = true;
     this.run = null;
-    if (!r.parking) this.end(r, byUser);
-    else this.changed();
+    if (!r.parking) {
+      this.end(r, byUser);
+      if (byUser) this.onTakeBack?.();
+    } else this.changed();
   }
 
   private end(r: Run, byUser: boolean) {
@@ -229,6 +235,7 @@ export class Engine {
   /** Rests above the chat bar, dimmed: the controls are the visitor's. */
   async park() {
     if (this.busy) return;
+    this.aimed = null;
     this.rest();
     const p = this.parkPoint();
     if (this.instant || this.pos.x < 0) {
@@ -301,6 +308,16 @@ export class Engine {
   /** @internal */
   get at() {
     return this.pos;
+  }
+
+  /** @internal The element the cursor last went to (the speech bubble keeps clear of it), null once parked. */
+  get aim(): Element | null {
+    return this.aimed;
+  }
+
+  /** @internal */
+  setAim(el: Element) {
+    this.aimed = el;
   }
 
   /** @internal Glide step: the trail follows. */
@@ -460,6 +477,7 @@ export class Gestures {
   /** Go to an element (horizontal track first), the label saying "looking". */
   async move(el: Element) {
     this.check();
+    this.e.setAim(el);
     this.e.label(this.e.looks.look);
     await this.scrollX(el);
     const p = this.pointOn(el);
@@ -469,6 +487,7 @@ export class Gestures {
   /** Reduced motion: be there at once. */
   async jump(el: Element) {
     this.check();
+    this.e.setAim(el);
     const box = scrollerOf(el);
     if (!isChrome(el)) {
       const band = bandOf(el);
@@ -484,6 +503,7 @@ export class Gestures {
 
   async hover(el: Element, ms = 380) {
     this.check();
+    this.e.setAim(el);
     el.classList.add("ai-hover");
     hoverEvent(el, this.e.at);
     try {
@@ -497,6 +517,7 @@ export class Gestures {
   /** Press, ripple, and a real `el.click()`: the same path a visitor's click takes. */
   async click(el: HTMLElement) {
     this.check();
+    this.e.setAim(el);
     this.e.label(this.e.looks.click);
     el.classList.add("ai-hover");
     await this.wait(160);
@@ -546,6 +567,7 @@ export class Gestures {
   /** Marker: the cursor drags across the text while the highlight draws itself. */
   async mark(el: HTMLElement) {
     this.check();
+    this.e.setAim(el);
     await this.scroll(el, 0.3);
     this.e.label(this.e.looks.mark);
     const rects = el.getClientRects();

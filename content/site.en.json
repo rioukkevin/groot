@@ -15,6 +15,7 @@
   {
    "key": "overlitch",
    "name": "Overlitch",
+   "color": "#f8cf3a",
    "stack": [
     "Next.js 16",
     "React 19",
@@ -56,6 +57,7 @@
   {
    "key": "pandora",
    "name": "Pandora",
+   "color": "#7db8f5",
    "stack": [
     "Python",
     "llama.cpp",
@@ -94,6 +96,7 @@
   {
    "key": "muscintime",
    "name": "Muscintime",
+   "color": "#a33a5f",
    "stack": [
     "E-commerce",
     "Web"
@@ -141,6 +144,7 @@
   {
    "key": "gantt-mcp",
    "name": "Gantt MCP",
+   "color": "#3a7be8",
    "stack": [
     "Gantt MCP",
     "Freemium"
@@ -180,6 +184,7 @@
   {
    "key": "aliases",
    "name": "Localhost Aliases",
+   "color": "#6dab3c",
    "stack": [
     "Mac native app and web"
    ],
@@ -207,6 +212,7 @@
   {
    "key": "portfolio",
    "name": "Portfolio",
+   "color": "#3f8f8a",
    "stack": [
     "Everything"
    ],
@@ -244,6 +250,7 @@
   {
    "key": "vscode-commit",
    "name": "VSCode Git Commit",
+   "color": "#ce4638",
    "stack": [
     "TypeScript",
     "VSCode API"
@@ -283,6 +290,7 @@
   {
    "key": "diagevol",
    "name": "Diagevol",
+   "color": "#f0864a",
    "stack": [
     "Web",
     "design & build"
@@ -314,6 +322,7 @@
   {
    "key": "britch",
    "name": "Britch",
+   "color": "#9c59fc",
    "stack": [
     "Chrome extension",
     "JavaScript"
@@ -342,6 +351,7 @@
   {
    "key": "outrans-counter",
    "name": "Outrans Counter",
+   "color": "#8c3a80",
    "stack": [
     "Web",
     "multi-device sync"
@@ -596,16 +606,6 @@
    ]
   },
   {
-   "group": "ai",
-   "items": [
-    "AI-assisted",
-    "Reviewing",
-    "Querying",
-    "Automations",
-    "Embeddings"
-   ]
-  },
-  {
    "group": "infra",
    "items": [
     "Docker",
@@ -652,6 +652,28 @@
     "Suggesting improvements at balanced cost",
     "Autonomy",
     "Constant review while in development"
+   ]
+  }
+ ],
+ "aiSkills": [
+  {
+   "group": "Cloud AI",
+   "items": [
+    "Development help",
+    "Design help"
+   ]
+  },
+  {
+   "group": "Open weight",
+   "items": [
+    "Assistant",
+    "Video analysis"
+   ]
+  },
+  {
+   "group": "Embedded",
+   "items": [
+    "Adding AI to business applications"
    ]
   }
  ],

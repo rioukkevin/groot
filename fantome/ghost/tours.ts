@@ -227,14 +227,25 @@ export function education({ t }: TourCtx): Script {
   ];
 }
 
+/** The stack row by row, then the AI table next to it, marked: the highlight of the section. */
 export function skills({ content, t }: TourCtx): Script {
-  const ai = content.stack.findIndex((g) => /^(ia|ai)$/i.test(g.group));
   return [
     { do: "say", text: t.chat.say.skills },
     page("stack", "stack", "h3"),
     { do: "phase", n: 3 },
     ...content.stack.map((_, i): Action => ({ do: "hover", ref: ref(`stack-${i}`), ms: 110 })),
-    ...(ai >= 0 ? [{ do: "mark", ref: ref(`stack-${ai}`) } as Action] : []),
+    ...(content.aiSkills.length ? [{ do: "mark", ref: ref("ai-skills-0") } as Action] : []),
+  ];
+}
+
+/** How Kévin works with AI: the AI table, every line marked. */
+export function aiSkills({ t }: TourCtx): Script {
+  return [
+    { do: "say", text: t.chat.say.aiSkills },
+    page("ai-skills", "stack", "h3"),
+    { do: "trace", text: t.h.ai },
+    { do: "phase", n: 3 },
+    { do: "markAll", ref: ref("ai-skills") },
   ];
 }
 

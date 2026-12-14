@@ -3,6 +3,7 @@
 import { useRef, useSyncExternalStore, type ComponentType } from "react";
 
 import { getScores, getServerScores, subscribeScores } from "./session";
+import { useCommentary } from "./useCommentary";
 import { useMatch } from "./useMatch";
 
 import type { Level } from "./ai/types";
@@ -27,6 +28,7 @@ export function Match<S, M>({ game, rules, Board, level, t, shown, leaving }: Pr
   const out = leaving === game && !active;
   const boardRef = useRef<HTMLDivElement>(null);
   const { round, phase, press, restart } = useMatch(rules, game, level, boardRef, t.cursor, active);
+  useCommentary(game, round, active, boardRef, t);
   const score = useSyncExternalStore(subscribeScores, getScores, getServerScores)[game];
 
   const aiTurn = !round.end && round.turn === "ai";

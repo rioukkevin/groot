@@ -96,12 +96,12 @@
 #games .nim { display: grid; justify-items: center; gap: 16px; width: 100%; padding-top: 8px; }
 #games .nrow { display: flex; justify-content: center; gap: clamp(4px, 1.1vw, 12px); }
 #games .nim .m { all: unset; box-sizing: border-box; position: relative; display: block; flex: none; width: clamp(13px, 2.6vw, 26px); height: clamp(68px, 9vw, 92px); transition: transform 0.22s var(--g-ease); }
-#games .nim button.m { cursor: pointer; }
+#games .nim button.m:not(.idle) { cursor: pointer; }
 #games .nim .m::before { content: ""; position: absolute; left: 50%; bottom: 4px; width: 3px; height: calc(100% - 22px); margin-left: -1.5px; border-radius: var(--r-mark); background: var(--mute); transition: background 0.2s; }
 #games .nim .m::after { content: ""; position: absolute; left: 50%; top: 4px; width: 9px; height: 12px; margin-left: -4.5px; border-radius: 50% 50% 45% 45%; background: var(--ink); transition: background 0.2s; }
 /* A match takes the ones after it: lift the whole group. */
-#games .nim button.m:not([aria-disabled="true"]):is(:hover, :focus-visible),
-#games .nim button.m:not([aria-disabled="true"]):is(:hover, :focus-visible) ~ button.m { transform: translateY(-10px); }
+#games .nim button.m:not(.idle, [aria-disabled="true"]):is(:hover, :focus-visible),
+#games .nim button.m:not(.idle, [aria-disabled="true"]):is(:hover, :focus-visible) ~ button.m { transform: translateY(-10px); }
 #games .nim .m:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 #games .nim .m.ai-hover, #games .nim .m.ai-hover ~ button.m { transform: translateY(-10px); }
 #games .nim .m.ai-hover::before, #games .nim .m.ai-hover ~ button.m::before,

@@ -8,8 +8,8 @@ import { Contact } from "./ui/Contact";
 import { Footer } from "./ui/Footer";
 import { Header } from "./ui/Header";
 import { Method } from "./ui/Method";
+import { Hero } from "./ui/hero/Hero";
 import { PanelHost } from "./ui/PanelHost";
-import { Profile } from "./ui/Profile";
 import { Projects } from "./ui/Projects";
 import { Reveal } from "./ui/Reveal";
 import { Roles } from "./ui/Roles";
@@ -48,7 +48,7 @@ export function Fantome({ locale, content }: { locale: Locale; content: SiteCont
       <PanelHost locale={locale} projects={projects}>
         <Header locale={locale} name={content.profile.name} />
         <main>
-          <Profile content={content} t={t} />
+          <Hero locale={locale} content={content} t={t} />
           <Method content={content} t={t} />
           <Roles content={content} t={t} />
           <Projects content={content} t={t} />

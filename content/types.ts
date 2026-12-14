@@ -16,6 +16,8 @@ export interface Link {
 export interface Project {
   key: string;
   name: string;
+  /** The project's own colour (hex, from its brand), for its dot in a role's chips; the same in every locale. */
+  color: string;
   stack: string[];
   /** A year, or "—" when undated. */
   year: string;
@@ -92,6 +94,8 @@ export interface SiteContent {
   education: Study[];
   stack: Group[];
   softSkills: Group[];
+  /** How Kévin works with AI, one line per kind (cloud, open weight, embedded): its own table, next to the stack. */
+  aiSkills: Group[];
   resume_txt: string;
   portrait: string;
   cv: { fr: string; en: string };

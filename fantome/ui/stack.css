@@ -1,0 +1,23 @@
+/* ── stack: soft skills and AI in one column, the stack in the other ───── */
+#stack .stack-col { display: grid; gap: inherit; align-content: start; }
+
+/* The AI table is a lime card: the AI's own colour where the AI is the
+   subject. Its rows keep their inset hairlines, tinted for the lime; the
+   cursor's highlighter turns dark on it. */
+#stack .ai-table .rows {
+  --mark: var(--mark-on-accent);
+  --accent-text: var(--on-accent);
+  margin-inline: -16px;
+  padding-inline: 16px;
+  border-top: 0;
+  border-radius: var(--r-card);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+#stack .ai-table .rows div { border-bottom-color: color-mix(in srgb, var(--on-accent) 16%, transparent); }
+#stack .ai-table .rows div:last-child { border-bottom-color: transparent; }
+#stack .ai-table dt { color: var(--on-accent); }
+
+@media (max-width: 860px) {
+  #stack .ai-table .rows { margin-inline: -12px; padding-inline: 12px; }
+}

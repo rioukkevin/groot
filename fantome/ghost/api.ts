@@ -13,9 +13,11 @@
  */
 import { useSyncExternalStore } from "react";
 
+import type { Bubble, SayOptions } from "./bubble";
 import type { Engine, Gestures, RunOptions } from "./engine";
+import type { SpeechKind } from "./speech";
 
-export type { Gestures, RunOptions };
+export type { Gestures, RunOptions, SayOptions, SpeechKind };
 
 export interface PlayOptions extends RunOptions {
   /** What the pill says while the cursor heads there (e.g. "joue" / "plays"). */
@@ -41,9 +43,18 @@ export interface GhostApi {
   park(): Promise<void>;
   /** Stop the current run, whoever started it (not reported as a take-back). */
   cancel(): void;
+  /**
+   * One line in the speech bubble next to the cursor (and the screen readers'
+   * live region). Default kind "comment": never over the chat's answer, and
+   * at most one at a time; see fantome/ghost/speech.ts. True when shown.
+   */
+  say(text: string, opts?: SayOptions): boolean;
+  /** Take the bubble away now. */
+  hush(): void;
 }
 
 let engine: Engine | null = null;
+let bubble: Bubble | null = null;
 let api: GhostApi | null = null;
 const listeners = new Set<() => void>();
 let unsub: (() => void) | undefined;
@@ -52,7 +63,7 @@ const emit = () => listeners.forEach((f) => f());
 /** Other modules default to quiet runs that rest where they end. */
 const runOpts = ({ quiet = true, park = false }: RunOptions = {}): RunOptions => ({ quiet, park });
 
-function wrap(e: Engine): GhostApi {
+function wrap(e: Engine, b: Bubble | null): GhostApi {
   const drive = (fn: (g: Gestures) => Promise<void>, o?: RunOptions) => e.start(fn, runOpts(o));
   const go = async (g: Gestures, el: Element, label?: string) => {
     await g.scroll(el);
@@ -87,15 +98,18 @@ function wrap(e: Engine): GhostApi {
       }, o),
     park: () => e.park(),
     cancel: () => e.cancel(false),
+    say: (text, o) => b?.say(text, o) ?? false,
+    hush: () => b?.hush(),
   };
 }
 
-/** @internal The chat registers its engine (null on unmount). */
-export function register(e: Engine | null) {
+/** @internal The chat registers its engine and speech bubble (null on unmount). */
+export function register(e: Engine | null, b: Bubble | null = null) {
   unsub?.();
   unsub = e?.subscribe(emit);
   engine = e;
-  api = e ? wrap(e) : null;
+  bubble = e ? b : null;
+  api = e ? wrap(e, bubble) : null;
   emit();
 }
 

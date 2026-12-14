@@ -2,14 +2,16 @@
 
 import { useState } from "react";
 
-import type { Optimized } from "../lib/images";
 import type { Role as RoleData } from "@/content";
+
+import "./role.css";
 
 /** A project built in this role, as the role's body shows it. */
 export interface RoleProject {
   key: string;
   name: string;
-  thumb?: Optimized;
+  /** The project's colour, shown as a dot before its name. */
+  color: string;
 }
 
 /**
@@ -76,16 +78,13 @@ export function Role({
                 {projects.map((p) => (
                   <li key={p.key}>
                     <button
-                      className="rpj"
+                      className="rpj dotted"
                       type="button"
                       aria-haspopup="dialog"
                       data-project={p.key}
                       data-target={`role-${role.key}-project-${p.key}`}
                     >
-                      {p.thumb && (
-                        // eslint-disable-next-line @next/next/no-img-element -- URLs come from getImageProps
-                        <img src={p.thumb.src} srcSet={p.thumb.srcSet} sizes="96px" alt="" loading="lazy" decoding="async" />
-                      )}
+                      <span className="pdot" style={{ "--dot": p.color } as React.CSSProperties} aria-hidden="true" />
                       <span>{p.name}</span>
                     </button>
                   </li>

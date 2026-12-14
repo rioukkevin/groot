@@ -6,6 +6,8 @@ import type { BoardProps } from "./types";
 /**
  * One row of matches. Only the last three can be taken: each is a button
  * that takes itself and the matches to its right (hovering lifts that group).
+ * The others are disabled buttons, not spans: a match that becomes takable
+ * keeps its element (no remount), so it never replays an entrance animation.
  * Taken matches fly off (in the AI's colour when it took them) and leave
  * their place empty, so the row never shifts.
  */
@@ -25,7 +27,8 @@ export function Nim({ round, press, t, boardRef, active }: BoardProps<number, nu
             return <span key={i} className={`m gone${justNow ? ` ${last.by}` : ""}`} style={style} aria-hidden="true" />;
           }
           const take = n - i;
-          if (take > MAX_TAKE) return <span key={i} className="m idle" style={style} aria-hidden="true" />;
+          if (take > MAX_TAKE)
+            return <button key={i} type="button" className="m idle" style={style} disabled tabIndex={-1} aria-hidden="true" />;
           return (
             <button
               key={i}

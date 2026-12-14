@@ -151,10 +151,11 @@ export const TOOLS: ToolDef[] = [
   {
     name: "get_skills",
     description:
-      "Technical stack and soft skills, grouped. Use this before claiming Kévin does or does not know a technology.",
+      "Technical stack, how Kévin works with AI, and soft skills, grouped. Use this before claiming Kévin does or does not know a technology.",
     inputSchema: { type: "object", properties: {} },
     run: (_a, c) => ({
       stack: Object.fromEntries(c.stack.map((g) => [g.group, g.items])),
+      ai: Object.fromEntries(c.aiSkills.map((g) => [g.group, g.items])),
       soft: Object.fromEntries(c.softSkills.map((g) => [g.group, g.items])),
       education: c.education,
     }),
@@ -201,7 +202,7 @@ export const TOOLS: ToolDef[] = [
         roles: c.roles
           .filter((r) => [r.title, r.company, r.where, ...roleText(r)].some(hit))
           .map((r) => ({ key: r.key, role: r.title, company: r.company, when: r.when })),
-        skills: [...c.stack, ...c.softSkills].flatMap((g) =>
+        skills: [...c.stack, ...c.aiSkills, ...c.softSkills].flatMap((g) =>
           g.items.filter(hit).map((i) => `${g.group}: ${i}`),
         ),
       };

@@ -66,7 +66,7 @@ export function llmsTxt(c: SiteContent, locale: Locale, full: boolean) {
   out.push("");
 
   out.push("## Skills", "");
-  for (const g of [...c.stack, ...c.softSkills]) out.push(`- ${g.group}: ${g.items.join(", ")}`);
+  for (const g of [...c.stack, ...c.aiSkills, ...c.softSkills]) out.push(`- ${g.group}: ${g.items.join(", ")}`);
   out.push("");
 
   const r = rates(c);

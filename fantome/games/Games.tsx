@@ -19,6 +19,13 @@ import type { Locale } from "@/shared/content/locale";
 
 /** How long the previous game takes to slide out (games.css `g-out`). */
 const OUT_MS = 320;
+/**
+ * How long the chosen game takes to build in: the last of Nim's 18 matches
+ * starts at 80 + 17 x 26 ms and lasts 420 ms (games.css `g-build`). After
+ * that the stage drops `.anim`, or every piece mounted later (a match that
+ * becomes takable, a restarted board) would build in again.
+ */
+const BUILD_MS = 1000;
 
 /**
  * Mini-games against the AI: tic-tac-toe, connect four, misère Nim. On its
@@ -36,18 +43,27 @@ export function Games({ locale }: { locale: Locale }) {
   const [switched, setSwitched] = useState(false);
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
   const outTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const buildTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
 
-  useEffect(() => () => clearTimeout(outTimer.current), []);
+  useEffect(
+    () => () => {
+      clearTimeout(outTimer.current);
+      clearTimeout(buildTimer.current);
+    },
+    [],
+  );
 
   const select = (g: GameId) => {
     if (g === game) return;
     clearTimeout(outTimer.current);
+    clearTimeout(buildTimer.current);
     setDir(GAMES.indexOf(g) > GAMES.indexOf(game) ? 1 : -1);
     setGame(g);
     if (prefersReducedMotion()) return setLeaving(null);
     setSwitched(true);
     setLeaving(game);
     outTimer.current = setTimeout(() => setLeaving(null), OUT_MS);
+    buildTimer.current = setTimeout(() => setSwitched(false), BUILD_MS);
   };
 
   // Tabs: arrows move between them (roving tabindex), Home/End jump.

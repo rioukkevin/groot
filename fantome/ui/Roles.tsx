@@ -1,18 +1,16 @@
 import { Role, type RoleProject } from "./Role";
 import { ScrollFill } from "./ScrollFill";
 
-import { optimized } from "../lib/images";
-
 import type { Strings } from "../i18n";
 import type { SiteContent } from "@/content";
 
 /** Experience, most recent first, every section visible; education below. */
 export function Roles({ content, t }: { content: SiteContent; t: Strings }) {
-  // The projects each role lists, with a small thumbnail (README: role-<key>-project-<projectKey>).
+  // The projects each role lists, each with its colour dot (README: role-<key>-project-<projectKey>).
   const linked = (keys: string[] = []): RoleProject[] =>
     keys.flatMap((k) => {
       const p = content.projects.find((x) => x.key === k);
-      return p ? [{ key: p.key, name: p.name, thumb: p.images[0] ? optimized(p.images[0], 256, "96px") : undefined }] : [];
+      return p ? [{ key: p.key, name: p.name, color: p.color }] : [];
     });
 
   return (

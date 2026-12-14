@@ -38,6 +38,28 @@ const fr = {
     free ? `Colonne ${col}, ${free} place${free > 1 ? "s" : ""} libre${free > 1 ? "s" : ""}` : `Colonne ${col}, pleine`,
   match: (take: number) => `Prendre ${take} allumette${take > 1 ? "s" : ""}`,
   left: (n: number) => (n ? `${n} allumette${n > 1 ? "s" : ""} en jeu` : "Plus d'allumette"),
+  /** The AI's remarks in its speech bubble during a game (commentary.ts decides when). */
+  talk: {
+    start: [
+      "C'est parti. Je vous préviens, je compte tout.",
+      "Nouvelle partie. Que le meilleur gagne, de préférence moi.",
+      "On joue ! Je promets d'être beau joueur.",
+    ],
+    ai: [
+      "Hmm, celle-là, je la sentais bien.",
+      "À vous. Prenez votre temps, je ne m'ennuie jamais.",
+      "Coup joué. Je fais semblant de ne pas calculer.",
+      "Je ne dis rien, mais je n'en pense pas moins.",
+    ],
+    strong: ["Bien vu. Vous avez du métier.", "Ah. Celle-là, je ne l'avais pas vue venir.", "Joli coup. Je prends note."],
+    /** Nim, the visitor found the trick (leave 1 mod 4). */
+    nim: ["Vous avez trouvé le truc des multiples de quatre, je me trompe ?", "Hmm. Vous comptez aussi bien que moi, on dirait."],
+    end: {
+      you: ["Bravo, vous m'avez eu. Kévin n'en saura rien.", "Gagné ! Je demande une revanche, par principe."],
+      ai: ["Partie pour moi. Une revanche ?", "Je gagne celle-ci. Sans rancune ?"],
+      draw: ["Match nul. Personne ne perd la face.", "Égalité. On se quitte bons amis."],
+    },
+  },
 };
 
 export type GameStrings = typeof fr;
@@ -77,6 +99,26 @@ const en: GameStrings = {
   column: (col, free) => (free ? `Column ${col}, ${free} free slot${free > 1 ? "s" : ""}` : `Column ${col}, full`),
   match: (take) => `Take ${take} match${take > 1 ? "es" : ""}`,
   left: (n) => (n ? `${n} match${n > 1 ? "es" : ""} left` : "No match left"),
+  talk: {
+    start: [
+      "Here we go. Fair warning, I count everything.",
+      "New game. May the best player win, preferably me.",
+      "Let's play! I promise to be a good sport.",
+    ],
+    ai: [
+      "Hmm, I had a good feeling about that one.",
+      "Your move. Take your time, I never get bored.",
+      "Done. I'm pretending I didn't calculate that.",
+      "I'm not saying anything. I'm thinking it, though.",
+    ],
+    strong: ["Well spotted. You've done this before.", "Oh. Didn't see that one coming.", "Nice move. Duly noted."],
+    nim: ["You found the multiples-of-four trick, didn't you?", "Hmm. You count as well as I do, it seems."],
+    end: {
+      you: ["Well played, you got me. Kévin will never know.", "You win! I demand a rematch, on principle."],
+      ai: ["That one's mine. Rematch?", "I take this one. No hard feelings?"],
+      draw: ["A draw. Nobody loses face.", "A tie. We part as friends."],
+    },
+  },
 };
 
 export const gameStrings = (locale: Locale): GameStrings => (locale === "en" ? en : fr);

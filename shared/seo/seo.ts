@@ -42,7 +42,7 @@ export function personJsonLd(c: SiteContent, locale: Locale) {
         url: SITE_URL,
         image: `${SITE_URL}${c.portrait}`,
         sameAs,
-        knowsAbout: [...c.stack, ...c.softSkills].flatMap((g) => g.items),
+        knowsAbout: [...c.stack, ...c.aiSkills, ...c.softSkills].flatMap((g) => g.items),
         knowsLanguage: ["fr", "en"],
         address: { "@type": "PostalAddress", addressLocality: city, addressCountry: "FR" },
         alumniOf: c.education.map((e) => ({ "@type": "EducationalOrganization", name: e.where })),

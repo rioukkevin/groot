@@ -1,0 +1,46 @@
+/* The AI's speech bubble (fantome/ghost/bubble.ts). Lime like everything the AI
+   owns (its cursor, its label, its highlighter), dark ink and keyline like the
+   cursor's pill. bubble.ts sets the position (transform), the tail's x (--tail)
+   and which side the tail is on (data-vert: the bubble is above or below the cursor). */
+#bubble {
+  position: fixed; left: 0; top: 0; z-index: 71;
+  width: max-content; max-width: min(300px, calc(100vw - 16px));
+  transform: translate3d(-400px, -400px, 0); will-change: transform;
+  visibility: hidden; pointer-events: none; cursor: pointer;
+  /* Hidden only once the fade out is over (bubble.ts OUT_MS). */
+  transition: visibility 0s linear 0.22s;
+}
+#bubble.on { visibility: visible; pointer-events: auto; transition-delay: 0s; }
+#bubble .bb {
+  position: relative; margin: 0;
+  padding: 10px 14px 11px;
+  border-radius: var(--r-card);
+  background: color-mix(in srgb, var(--ai) 94%, transparent);
+  -webkit-backdrop-filter: blur(12px) saturate(1.4);
+  backdrop-filter: blur(12px) saturate(1.4);
+  box-shadow: 0 0 0 1px var(--on-accent, var(--ai-ink)), var(--shadow-float);
+  color: var(--on-accent, var(--ai-ink));
+  font-size: 15px; line-height: 1.4; letter-spacing: -0.005em; text-wrap: pretty;
+  opacity: 0; scale: 0.9; transform-origin: var(--tail, 22px) 100%;
+  transition: opacity 0.2s var(--ease), scale 0.22s var(--ease);
+}
+#bubble[data-vert="below"] .bb { transform-origin: var(--tail, 22px) 0; }
+#bubble.on .bb { opacity: 1; scale: 1; }
+#bubble .unsaid { color: transparent; }
+/* The tail: a turned square whose outer corner points at the cursor; its two outer sides carry the keyline. */
+#bubble .bb::after {
+  content: ""; position: absolute; left: var(--tail, 22px); bottom: -6px;
+  width: 11px; height: 11px; margin-left: -5.5px; rotate: 45deg;
+  background: var(--ai);
+  border-right: 1px solid var(--on-accent, var(--ai-ink)); border-bottom: 1px solid var(--on-accent, var(--ai-ink));
+}
+#bubble[data-vert="below"] .bb::after { bottom: auto; top: -6px; rotate: 225deg; }
+/* The little "IA" tag that opens each line: who is speaking. */
+#bubble .who { font: 500 11px/1 var(--mono, ui-monospace, monospace); letter-spacing: 0.04em; opacity: 0.62; margin-right: 6px; vertical-align: 1px; }
+
+@media (max-width: 560px) {
+  #bubble .bb { font-size: 14px; padding: 9px 12px 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #bubble .bb { scale: 1; transition: opacity 0.2s linear; }
+}

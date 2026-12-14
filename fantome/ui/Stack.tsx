@@ -3,15 +3,13 @@ import { ScrollFill } from "./ScrollFill";
 import type { Strings } from "../i18n";
 import type { Group, SiteContent } from "@/content";
 
+import "./stack.css";
+
 function Rows({ groups, prefix }: { groups: Group[]; prefix?: string }) {
   return (
     <dl className="rows">
       {groups.map((g, i) => (
-        <div
-          key={g.group}
-          className={/^(ia|ai)$/i.test(g.group) ? "ai-row" : undefined}
-          data-target={prefix ? `${prefix}-${i}` : undefined}
-        >
+        <div key={g.group} data-target={prefix ? `${prefix}-${i}` : undefined}>
           <dt>{g.group}</dt>
           <dd>
             <span className="t">{g.items.join(" · ")}</span>
@@ -22,14 +20,20 @@ function Rows({ groups, prefix }: { groups: Group[]; prefix?: string }) {
   );
 }
 
-/** Soft skills, then the stack (AI has its own line, in the AI colour). */
+/** Soft skills with AI below them (its own table, in the AI colour), then the stack. */
 export function Stack({ content, t }: { content: SiteContent; t: Strings }) {
   return (
     <section id="stack">
       <div className="wrap grid2">
-        <div data-target="soft-skills">
-          <ScrollFill as="h3">{t.h.soft}</ScrollFill>
-          <Rows groups={content.softSkills} />
+        <div className="stack-col">
+          <div data-target="soft-skills">
+            <ScrollFill as="h3">{t.h.soft}</ScrollFill>
+            <Rows groups={content.softSkills} />
+          </div>
+          <div className="ai-table" data-target="ai-skills">
+            <ScrollFill as="h3">{t.h.ai}</ScrollFill>
+            <Rows groups={content.aiSkills} prefix="ai-skills" />
+          </div>
         </div>
         <div data-target="stack">
           <ScrollFill as="h3">{t.h.stack}</ScrollFill>

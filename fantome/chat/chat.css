@@ -4,8 +4,8 @@
 .speed button { border: 0; background: none; border-radius: var(--r-ctl); padding: 3px 10px; font-size: 13px; font-family: var(--mono); color: var(--mute); min-height: 28px; transition: background var(--t-fast) var(--ease), color var(--t-fast) var(--ease); }
 .speed button:hover { color: var(--ink); background: var(--soft); }
 .speed button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
-#dock .say { margin: 8px 4px 2px; font-size: 15px; line-height: 1.45; min-height: 1.45em; }
-#dock .caption { margin: 0 4px 6px; font-family: var(--mono); font-size: 13px; color: var(--mute); white-space: pre; overflow: hidden; text-overflow: ellipsis; min-height: 1.4em; }
+/* The AI's answers are in its speech bubble (fantome/ghost/bubble.css); the caption says what it understood. */
+#dock .caption { margin: 8px 4px 6px; font-family: var(--mono); font-size: 13px; color: var(--mute); white-space: pre; overflow: hidden; text-overflow: ellipsis; min-height: 1.4em; }
 #dock .caption b { padding: 0 4px; border-radius: var(--r-mark); background: var(--mark); color: var(--ink); font-weight: 500; }
 /* The question (its frame is in globals.css) and its button: the chat's
    primary action, a lime pill with the label and the arrow on one line. */
@@ -41,7 +41,6 @@
 
 @media (max-width: 560px) {
   .speed button { padding: 3px 8px; }
-  #dock .say { font-size: 14px; }
   /* On phones the virtual keyboard's send key submits (enterKeyHint="send"): no button, the field gets the full row. */
   #dock .ask .go { display: none; }
   #pilot { font-size: 13px; }

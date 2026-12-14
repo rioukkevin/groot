@@ -44,8 +44,10 @@ const LINES: Record<string, LineKey> = {
   set_theme: "theme",
 };
 
-/** A list of projects narrowed to AI: a slot, read from words like a project name is. */
+/** AI named in the question: a slot, read from words like a project name is (AI projects, the AI table). */
 const AI_WORDS = /(^| )(ia|ai|llm|llms|mcp|intelligence artificielle|artificial intelligence)( |$)/;
+/** Whether the question names AI. French "j'ai", "n'ai", "l'ai" are the verb, not AI. */
+const namesAi = (q: string) => AI_WORDS.test(` ${norm(q)} `.replace(/ [jnmtsl] ai(?= )/g, " "));
 
 /** The language a question asks for, if it names one. */
 function askedLocale(q: string): Locale | undefined {
@@ -82,8 +84,12 @@ export function respond(u: Understanding, ctx: RespondCtx): Reply {
   const say = t.chat.say;
   // A project or role named outright is as sure as the model gets.
   const named = (u.project || u.role) && ["get_project", "get_photos", "get_role"].includes(u.intent);
+  // "How does he use AI?", "his AI skills": the AI table, even when the model
+  // hesitates between the method and the skills (both are about AI here).
+  const aiAsked = ["get_skills", "get_approach"].includes(u.intent) && namesAi(ctx.question);
   // Off-topic, or a guess: a line and a few suggestions, the cursor stays put.
   if (u.intent === "unknown") return line(ctx, say.unknown, 4);
+  if (aiAsked) return tour(tours.aiSkills(ctx));
   if (u.unsure && !named) return line(ctx, say.unsure, 4);
 
   switch (u.intent) {
@@ -102,7 +108,7 @@ export function respond(u: Understanding, ctx: RespondCtx): Reply {
     case "get_resume":
       return tour(tours.resume(ctx));
     case "list_projects":
-      if (AI_WORDS.test(` ${norm(ctx.question)} `)) {
+      if (namesAi(ctx.question)) {
         const list = tours.aiProjects(content);
         return tour(tours.aiChain(ctx), list.length ? { kind: "project", key: list[list.length - 1].key } : null);
       }

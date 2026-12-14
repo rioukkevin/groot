@@ -11,7 +11,8 @@ import { respond, type Reply } from "./respond";
 import { SPEEDS, getServerSpeed, getSpeed, setSpeed, subscribeSpeed } from "./speed";
 import { suggestions } from "./suggestions";
 
-import { register } from "../ghost/api";
+import { getGhost, register } from "../ghost/api";
+import { Bubble } from "../ghost/bubble";
 import { resetMarks } from "../ghost/dom";
 import { Engine } from "../ghost/engine";
 import { GhostLayer } from "../ghost/GhostLayer";
@@ -26,18 +27,22 @@ import type { Locale } from "@/shared/content/locale";
 
 /** Carries a line across the language switch (the other page says it on arrival). */
 const ARRIVE = "fantome.arrive";
+/** Set once the AI has greeted the visitor: once per visit. */
+const WELCOMED = "fantome.welcomed";
+/** After the entrance, the page settles this long before the welcome. */
+const WELCOME_MS = 1200;
 
 const metaOf = (u: Understanding, notSure: string) =>
   [u.intent, u.project ?? u.role, u.confidence.toFixed(2), u.tier, u.unsure ? notSure : null].filter(Boolean).join(" · ");
 
 /**
  * The chat bar: a question goes to the model (shared/llm), the reply is a line
- * with suggestions or a tour the AI cursor performs on the page. Owns the
- * engine; everything it shows comes from fantome/i18n.ts or the content.
+ * in the cursor's speech bubble, with suggestions, or a tour the AI cursor
+ * performs on the page. Owns the engine and the bubble; everything it shows
+ * comes from fantome/i18n.ts or the content.
  */
 export function Chat({ locale, content }: { locale: Locale; content: SiteContent }) {
   const t = strings(locale);
-  const [say, setSay] = useState(t.chat.say.intro);
   const [meta, setMeta] = useState("");
   const [crumbs, setCrumbs] = useState<string[]>([]);
   const [phase, setPhase] = useState(0);
@@ -47,33 +52,44 @@ export function Chat({ locale, content }: { locale: Locale; content: SiteContent
   const speed = useSyncExternalStore(subscribeSpeed, getSpeed, getServerSpeed);
 
   const engine = useRef<Engine | null>(null);
+  const bubble = useRef<Bubble | null>(null);
   const last = useRef<Last>(null);
   const dock = useRef<HTMLDivElement>(null);
   const input = useRef<HTMLInputElement>(null);
   const idle = useRef<ReturnType<typeof setTimeout>>(undefined);
 
-  // The cursor, its take-back listeners, the intro — once per page.
+  // The cursor, its bubble, its take-back listeners, the intro and the welcome: once per page.
   useEffect(() => {
     const ghost = document.getElementById("ghost");
     const pill = document.getElementById("pill");
     const trail = document.querySelector<HTMLCanvasElement>("canvas#trail");
-    if (!ghost || !pill || !trail) return;
+    const said = document.getElementById("bubble");
+    const live = document.getElementById("bubble-live");
+    if (!ghost || !pill || !trail || !said || !live) return;
     const tt = strings(locale);
     // True while the entrance plays: interrupting it is not "taking back".
     let intro = false;
+    // The visitor cut the entrance short: they are busy, no welcome. (A hero's intro taking the cursor over is not that.)
+    let interrupted = false;
+    let gone = false;
+    let welcomeTimer: ReturnType<typeof setTimeout> | undefined;
     const e = new Engine(ghost, pill, trail, tt.chat.cursor, {
       onStart: () => setPiloting(true),
       onEnd: (byUser) => {
         setPiloting(false);
+        if (byUser && intro) interrupted = true;
         if (byUser && !intro) {
-          setSay(tt.chat.say.cancel);
+          // The bubble goes with the controls (bubble.ts); screen readers still hear it.
+          b.announce(tt.chat.say.cancel);
           setPhase(0);
         }
       },
     });
+    const b = new Bubble(said, live, e);
     e.speed = getSpeed();
     engine.current = e;
-    register(e);
+    bubble.current = b;
+    register(e, b);
     preloadIntent(locale);
     upgradeWhenIdle(locale);
 
@@ -84,28 +100,67 @@ export function Chat({ locale, content }: { locale: Locale; content: SiteContent
     } catch {
       /* storage blocked */
     }
+    // Opened on a section (a link to #contact, a reload mid-page): no welcome over it.
+    const deep = !!location.hash || scrollY > innerHeight;
+    // The welcome: once per visit, near the chat bar, only on a calm page.
+    const calm = () => {
+      if (gone) return false;
+      try {
+        if (sessionStorage.getItem(WELCOMED)) return false;
+      } catch {
+        /* storage blocked: the welcome may come again, that is all */
+      }
+      const q = input.current;
+      return !!q && !q.value && document.activeElement !== q;
+    };
+    const welcome = () => {
+      welcomeTimer = setTimeout(async () => {
+        const g = getGhost();
+        if (!g || !calm()) return;
+        // Another module has the cursor (a hero's intro): let it finish, then greet if still calm.
+        if (g.busy) {
+          await g.whenIdle();
+          await new Promise((res) => (welcomeTimer = setTimeout(res, 800)));
+        }
+        if (!calm() || g.busy) return;
+        if (!b.say(tt.chat.say.welcome, { kind: "welcome" })) return;
+        try {
+          sessionStorage.setItem(WELCOMED, "1");
+        } catch {
+          /* see calm() */
+        }
+      }, WELCOME_MS);
+    };
+
     if (arrived) {
-      const line = arrived;
-      void Promise.resolve().then(() => setSay(line));
       void e.park();
-    } else if (e.instant) void e.park();
-    else {
-      // Entrance: the cursor arrives, points at the question, then waits.
-      intro = true;
-      void e
-        .start(async (g) => {
-          await g.wait(500);
-          if (input.current) {
-            await g.move(input.current);
-            await g.hover(input.current, 600);
-          }
-        })
-        .finally(() => (intro = false));
+      b.say(arrived, { kind: "answer" });
+    } else {
+      let entrance = Promise.resolve(true);
+      if (e.instant) void e.park();
+      else {
+        // Entrance: the cursor arrives, points at the question, then waits.
+        intro = true;
+        entrance = e
+          .start(async (g) => {
+            await g.wait(500);
+            if (input.current) {
+              await g.move(input.current);
+              await g.hover(input.current, 600);
+            }
+          })
+          .finally(() => (intro = false));
+      }
+      if (!deep) void entrance.then(() => !interrupted && welcome());
     }
     return () => {
+      gone = true;
+      clearTimeout(welcomeTimer);
       register(null);
+      b.dispose();
       e.dispose();
       engine.current = null;
+      bubble.current = null;
     };
   }, [locale]);
 
@@ -132,11 +187,15 @@ export function Chat({ locale, content }: { locale: Locale; content: SiteContent
   const perform = useCallback(
     async (reply: Reply) => {
       const e = engine.current;
-      if (!e) return;
+      const b = bubble.current;
+      if (!e || !b) return;
       const ctx = { content, locale, t };
+      // One bubble per request; a script that says several lines (the guided tour) says one per step.
+      b.request(reply.kind === "tour" && reply.script.filter((a) => a.do === "say").length > 1);
+      const say = (text: string) => b.say(text, { kind: "answer" });
       if (reply.kind === "line") {
         e.cancel(false);
-        setSay(reply.say);
+        say(reply.say);
         setChips(reply.chips);
         if (reply.last !== undefined) last.current = reply.last;
         restLoop();
@@ -153,7 +212,7 @@ export function Chat({ locale, content }: { locale: Locale; content: SiteContent
       resetMarks();
       setPhase(2);
       const stage: Stage = {
-        say: setSay,
+        say,
         // The same crumb twice in a row (a menu item, then the tour's own) is said once.
         trace: (c) => setCrumbs((cs) => (cs[cs.length - 1] === c ? cs : [...cs, c])),
         phase: setPhase,
@@ -174,10 +233,20 @@ export function Chat({ locale, content }: { locale: Locale; content: SiteContent
       if (!q) return;
       setQuestion("");
       clearTimeout(idle.current);
+      // Something else asked: the last answer goes at once.
+      bubble.current?.request();
       setPhase(0);
       setCrumbs([]);
       setMeta(`« ${q} »`);
-      const u = await understand(q, locale, content);
+      let u: Understanding;
+      try {
+        u = await understand(q, locale, content);
+      } catch (err) {
+        console.error(err);
+        setMeta("");
+        bubble.current?.say(t.chat.say.error, { kind: "answer" });
+        return;
+      }
       setMeta(metaOf(u, t.chat.notSure));
       setPhase(1);
       await perform(respond(u, { content, locale, t, question: q, last: last.current }));
@@ -212,9 +281,6 @@ export function Chat({ locale, content }: { locale: Locale; content: SiteContent
             ))}
           </div>
         </div>
-        <p className="say" aria-live="polite">
-          {say}
-        </p>
         <p className="caption" aria-hidden="true">
           {meta}
           {meta && crumbs.length > 0 && "  ·  "}
@@ -263,7 +329,7 @@ export function Chat({ locale, content }: { locale: Locale; content: SiteContent
         </form>
       </div>
 
-      <GhostLayer />
+      <GhostLayer who={t.chat.cursor.idle} />
     </>
   );
 }
