@@ -140,7 +140,7 @@
   {
    "key": "montagemagic",
    "name": "MontageMagic",
-   "color": "#2ec4d6",
+   "color": "#b1a1ff",
    "stack": [
     "React",
     "Electron",
@@ -165,7 +165,16 @@
     "Analyse du contenu à l'écran",
     "Marqueurs Twitch existants, comme les clips déjà faits"
    ],
-   "images": []
+   "images": [
+    "/projects/montagemagic/Logo.jpg",
+    "/projects/montagemagic/Shot01.jpg",
+    "/projects/montagemagic/Shot02.jpg",
+    "/projects/montagemagic/Shot03.jpg",
+    "/projects/montagemagic/Shot04.jpg",
+    "/projects/montagemagic/Shot05.jpg",
+    "/projects/montagemagic/Shot06.jpg",
+    "/projects/montagemagic/Shot07.jpg"
+   ]
   },
   {
    "key": "overlitch",
