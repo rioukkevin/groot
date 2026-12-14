@@ -59,6 +59,9 @@
 .creveal .crow:nth-child(2) { animation-delay: 60ms; }
 .creveal .crow:nth-child(3) { animation-delay: 120ms; }
 @keyframes copen { from { grid-template-rows: 0fr; } }
+/* and fold away when the subject no longer calls for them */
+.creveal.out { grid-template-rows: 0fr; opacity: 0; animation: cclose 0.35s cubic-bezier(0.4, 0, 0.6, 1); }
+@keyframes cclose { from { grid-template-rows: 1fr; opacity: 1; } }
 @keyframes crise { from { opacity: 0; transform: translateY(10px); } }
 
 /* recap, send, status */

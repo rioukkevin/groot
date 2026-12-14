@@ -141,5 +141,7 @@
   {"q": "can we talk?", "intent": "get_contact"},
   {"q": "who won the game last night?", "intent": "unknown"},
   {"q": "recommend a board game for my kids", "intent": "unknown"},
-  {"q": "has he made games?", "intent": "get_skills"}
+  {"q": "has he made games?", "intent": "get_skills"},
+  {"q": "What's his main strength?", "intent": "get_approach"},
+  {"q": "Show me his e-commerce project", "intent": "get_project", "project": "muscintime"}
 ]

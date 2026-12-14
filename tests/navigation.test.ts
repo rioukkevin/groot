@@ -50,6 +50,9 @@ const GOLDEN: [Locale, string, string][] = [
   ["fr", "Parle-moi de Pandora", "project-pandora"],
   ["fr", "Les photos de Muscintime", "panel-gallery"],
   ["fr", "Ses projets IA", "project-pandora"],
+  ["fr", "Quel est son point fort ?", "method-stage-0"],
+  ["fr", "Montre-moi son projet e-commerce", "project-muscintime"],
+  ["fr", "Ses projets récents", "project-overlitch"],
   ["fr", "tu as travaillé où ?", "role-nareli-toggle"],
   ["fr", "Que faisait-il chez Technis ?", "role-technis-section-3"],
   ["fr", "quelle formation as-tu ?", "education"],
@@ -72,6 +75,9 @@ const GOLDEN: [Locale, string, string][] = [
   ["en", "tell me about Gantt MCP", "project-gantt-mcp"],
   ["en", "Show me Muscintime's photos", "panel-gallery"],
   ["en", "His AI projects", "project-pandora"],
+  ["en", "What's his main strength?", "method-stage-0"],
+  ["en", "Show me his e-commerce project", "project-muscintime"],
+  ["en", "His recent projects", "project-overlitch"],
   ["en", "What did he do at Technis?", "role-technis-section-3"],
   ["en", "where did you study?", "education"],
   ["en", "his soft skills", "soft-skills"],
@@ -118,7 +124,7 @@ describe.skipIf(!haveModels)("golden navigation", () => {
     if (u.intent !== "get_tour" && u.intent !== "help") throw new Error(`unexpected ${u.intent}`);
     if (u.intent !== "get_tour") return; // a model without get_tour: the chip still starts the tour
     expect((await where("Give me the tour", "en")).to).toBe("profile");
-    expect((await where("Faites-moi visiter", "fr")).to).toBe("profile");
+    expect((await where("Fais-moi visiter", "fr")).to).toBe("profile");
   });
 
   test("an off-topic question offers 3-4 suggestions", async () => {

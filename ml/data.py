@@ -299,9 +299,9 @@ _extend(EN, {
     "list_roles": ["where did you work before", "tell me your career path", "your past jobs", "have you led developers"],
     "get_role": ["your current job", "what is your job today", "your years as a freelancer", "what was ooof.dev"],
     "list_projects": ["your projects", "what did you build", "projects?"],
-    "get_project": ["your latest project", "your newest project", "the first project you made"],
+    "get_project": ["your e-commerce project", "his e-commerce project", "your latest project", "your newest project", "the first project you made"],
     "get_skills": ["what's your stack", "stack?", "tech stack"],
-    "get_approach": ["what's your process", "process?", "your methodology", "how do you go about it", "your way of doing things"],
+    "get_approach": ["your main strength", "his main strength", "your strong suit", "what's your process", "process?", "your methodology", "how do you go about it", "your way of doing things"],
 })
 _extend(FR, {
     "get_profile": ["qui es-tu", "tu es qui", "tu fais quoi", "tu fais quoi dans la vie", "tu es basé où", "tu habites où", "c'est quoi ton métier",
@@ -316,11 +316,11 @@ _extend(FR, {
     "get_role": ["ton poste actuel", "ton job actuel", "tu fais quoi en ce moment comme poste", "tes années freelance", "ta période freelance",
                  "c'était quoi ooof.dev", "tu faisais quoi chez {company}"],
     "list_projects": ["montre tes projets", "tes projets", "qu'est-ce que tu as construit", "tu as fait quoi comme projets", "projets ?"],
-    "get_project": ["ton dernier projet", "ton projet le plus récent", "ton premier projet", "parle-moi de {project}", "c'est quoi {project}"],
+    "get_project": ["ton projet e-commerce", "son projet e-commerce", "ton dernier projet", "ton projet le plus récent", "ton premier projet", "parle-moi de {project}", "c'est quoi {project}"],
     "get_skills": ["ta stack", "c'est quoi ta stack", "tu connais {tech}", "tes technos", "tu codes en quoi", "tu maîtrises {tech}"],
     "get_education": ["tu as étudié où", "ton diplôme", "tu as fait quelles études"],
     "get_resume": ["tu as un cv", "ton cv en pdf", "ton cv en anglais"],
-    "get_approach": ["ton approche", "c'est quoi ta démarche", "ta façon de bosser", "tu bosses comment", "comment tu t'y prends"],
+    "get_approach": ["ton point fort", "son point fort", "ta plus grande force", "ton approche", "c'est quoi ta démarche", "ta façon de bosser", "tu bosses comment", "comment tu t'y prends"],
 })
 # The other language, a little: visitors on /fr type English and back.
 _extend(EN, {"get_approach": ["ta méthode", "comment tu travailles"], "get_availability": ["tu es dispo", "es-tu disponible"],

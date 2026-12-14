@@ -667,10 +667,11 @@
    "items": [
     "React",
     "Next.js",
-    "Tailwind",
-    "CSS-in-JS",
     "Vue",
-    "Nuxt"
+    "Sass",
+    "Less",
+    "CSS",
+    "CSS-in-JS"
    ]
   },
   {
@@ -708,15 +709,14 @@
     "Helm",
     "Vercel",
     "Netlify",
-    "OVHcloud"
+    "OVHcloud",
+    "GCP"
    ]
   },
   {
    "group": "testing",
    "items": [
-    "Bun Tests",
-    "Vitest",
-    "Jest"
+    "AI-automated tests"
    ]
   }
  ],

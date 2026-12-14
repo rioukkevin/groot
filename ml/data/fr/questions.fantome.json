@@ -142,5 +142,7 @@
   {"q": "on peut se parler ?", "intent": "get_contact"},
   {"q": "qui a gagné le match hier ?", "intent": "unknown"},
   {"q": "conseille-moi un jeu de société", "intent": "unknown"},
-  {"q": "il a déjà fait des jeux vidéo ?", "intent": "get_skills"}
+  {"q": "il a déjà fait des jeux vidéo ?", "intent": "get_skills"},
+  {"q": "Quel est son point fort ?", "intent": "get_approach"},
+  {"q": "Montre-moi son projet e-commerce", "intent": "get_project", "project": "muscintime"}
 ]

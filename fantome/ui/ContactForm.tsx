@@ -58,6 +58,10 @@ export function ContactForm({ locale, email }: { locale: Locale; email: string }
   const err = (f: Field) => (problems[f] ? problemText(t, f, problems[f]) : undefined);
   const has = (choice: "project" | "workMode" | "budget" | "timing") => applies(choice, c.kind);
   const branch = c.kind === "cdi" || c.kind === "freelance" ? c.kind : null;
+  // The branch on screen: it outlives `branch` while its choices fold away.
+  const [shown, setShown] = useState(branch);
+  if (branch && branch !== shown) setShown(branch);
+  const open = shown ?? branch;
 
   const recap = [
     c.kind && t.kind[c.kind],
@@ -188,12 +192,19 @@ export function ContactForm({ locale, email }: { locale: Locale; email: string }
             hint={c.kind ? t.kindHint[c.kind] : undefined}
           />
 
-          {branch && (
-            <div className="creveal" key={branch}>
+          {open && (
+            <div
+              className={branch ? "creveal" : "creveal out"}
+              key={open}
+              inert={!branch}
+              onAnimationEnd={(e) => {
+                if (!branch && e.target === e.currentTarget) setShown(null);
+              }}
+            >
               <div>
               <ChoiceGroup
                 name="project"
-                legend={t.groups.project[branch]}
+                legend={t.groups.project[open]}
                 note={t.several}
                 options={optionsOf(PROJECTS, t.project)}
                 multiple
@@ -201,7 +212,7 @@ export function ContactForm({ locale, email }: { locale: Locale; email: string }
                 onChange={set("project")}
                 target="contact-project"
               />
-              {has("workMode") && (
+              {applies("workMode", open) && (
                 <ChoiceGroup
                   name="workMode"
                   legend={t.groups.workMode}
@@ -211,7 +222,7 @@ export function ContactForm({ locale, email }: { locale: Locale; email: string }
                   target="contact-workmode"
                 />
               )}
-              {has("budget") && (
+              {applies("budget", open) && (
                 <ChoiceGroup
                   name="budget"
                   legend={t.groups.budget}
@@ -223,7 +234,7 @@ export function ContactForm({ locale, email }: { locale: Locale; email: string }
               )}
               <ChoiceGroup
                 name="timing"
-                legend={t.groups.timing[branch]}
+                legend={t.groups.timing[open]}
                 options={optionsOf(TIMINGS, t.timing)}
                 value={c.timing}
                 onChange={set("timing")}

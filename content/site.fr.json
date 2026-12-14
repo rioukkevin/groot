@@ -681,10 +681,11 @@
    "items": [
     "React",
     "Next.js",
-    "Tailwind",
-    "CSS-in-JS",
     "Vue",
-    "Nuxt"
+    "Sass",
+    "Less",
+    "CSS",
+    "CSS-in-JS"
    ]
   },
   {
@@ -722,15 +723,14 @@
     "Helm",
     "Vercel",
     "Netlify",
-    "OVHcloud"
+    "OVHcloud",
+    "GCP"
    ]
   },
   {
    "group": "tests",
    "items": [
-    "Tests Bun",
-    "Vitest",
-    "Jest"
+    "Tests automatisés par l'IA"
    ]
   }
  ],
@@ -739,7 +739,7 @@
    "group": "diriger",
    "items": [
     "Pilotage de projet",
-    "Direction technique",
+    "Choix techniques",
     "Management d'équipe",
     "Avis sur le recrutement"
    ]
@@ -747,11 +747,11 @@
   {
    "group": "avec les autres",
    "items": [
+    "Communication",
     "Mentorat",
     "Formation",
     "Empathie",
-    "Communication",
-    "Refuser une dérive de périmètre"
+    "Compréhension"
    ]
   },
   {

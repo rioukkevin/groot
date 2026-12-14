@@ -39,6 +39,8 @@ const PROJECT_ALIAS: Record<string, string> = {
   vocal: "pandora",
   voice: "pandora",
   shopify: "muscintime",
+  commerce: "muscintime",
+  ecommerce: "muscintime",
   gantt: "gantt-mcp",
   localhost: "aliases",
   alias: "aliases",

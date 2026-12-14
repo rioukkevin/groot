@@ -272,7 +272,7 @@ main > section:not(#profile)::before {
 .about p + p { color: var(--mute); }
 .now { list-style: none; padding: 0; margin: 22px 0 0; display: grid; gap: 6px; }
 .now li { display: flex; gap: 10px; font-size: 15px; }
-.now li::before { content: "→"; font-family: var(--mono); color: var(--accent-text); }
+.now li::before { flex: none; content: "→"; font-family: var(--mono); color: var(--accent-text); }
 .portrait { margin: 0 0 0 auto; position: relative; width: min(100%, calc(46svh * 0.8)); }
 .portrait img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 24%; border-radius: var(--r-card); background: var(--soft); }
 .portrait figcaption { margin-top: 10px; }
@@ -387,7 +387,7 @@ main > section:not(#profile)::before {
 .rows dd { margin: 0; }
 
 /* ── contact ──────────────────────────────────────────────────────────── */
-.mail { display: flex; flex-wrap: wrap; align-items: baseline; gap: 12px 20px; }
+.mail { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
 .mail .t { font-size: var(--fs-h2); letter-spacing: var(--tr-tight); font-weight: 500; line-height: 1.05; overflow-wrap: anywhere; }
 /* Buttons. Secondary is the default .btn: outlined at rest, lime on hover.
    Primary (.solid): lime at rest, deeper lime on hover. */

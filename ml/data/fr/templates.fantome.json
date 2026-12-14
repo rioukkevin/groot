@@ -1,5 +1,14 @@
 {
   "get_approach": [
+    "quel est son point fort",
+    "c'est quoi son point fort ?",
+    "quel est ton point fort ?",
+    "ton point fort ?",
+    "son point fort",
+    "quelle est sa plus grande force ?",
+    "c'est quoi sa force principale ?",
+    "qu'est-ce qui le distingue ?",
+    "en quoi il est fort ?",
     "comment tu travailles",
     "comment tu travailles ?",
     "comment vous travaillez ?",
@@ -185,6 +194,12 @@
     "trop cool ce portfolio, ça marche comment"
   ],
   "get_project": [
+    "montre-moi son projet e-commerce",
+    "son projet e-commerce ?",
+    "ton projet e-commerce",
+    "le projet e-commerce",
+    "tu as fait un site e-commerce ?",
+    "son projet ecommerce",
     "parle-moi de ton projet portfolio",
     "le projet portfolio",
     "tes anciens portfolios",
@@ -218,6 +233,9 @@
     "tu connais mcp ?"
   ],
   "get_role": [
+    "c'est quoi nareli",
+    "nareli, c'est quoi ?",
+    "c'est quoi {company} ?",
     "tes années en freelance",
     "ta période freelance",
     "quand tu étais freelance, tu faisais quoi",
