@@ -18,7 +18,7 @@
    "color": "#ff4b55",
    "stack": [],
    "year": "2026",
-   "status": "in progress",
+   "status": "published",
    "links": [],
    "what": "Cataloguing the French Athletics Federation's sports facilities, for AI-assisted decision making.",
    "paragraphs": [],
@@ -47,7 +47,7 @@
     "Expo"
    ],
    "year": "2026",
-   "status": "ongoing",
+   "status": "in trial",
    "links": [
     {
      "label": "pandora-show.vercel.app",
@@ -97,7 +97,7 @@
     "Web"
    ],
    "year": "2026",
-   "status": "live",
+   "status": "published",
    "links": [
     {
      "label": "Muscintime",
@@ -149,7 +149,7 @@
     "Remotion"
    ],
    "year": "2026",
-   "status": "in progress",
+   "status": "in beta testing",
    "links": [],
    "what": "A tool for a Twitch streamer: from a VOD link, a local AI finds the best moments and prepares their vertical edit.",
    "paragraphs": [
@@ -181,7 +181,7 @@
     "Twitch API"
    ],
    "year": "2026",
-   "status": "live",
+   "status": "in a promotional campaign",
    "links": [
     {
      "label": "overlitch.com",
@@ -217,7 +217,7 @@
     "Everything"
    ],
    "year": "2021",
-   "status": "live",
+   "status": "published",
    "links": [
     {
      "label": "Nareli",
@@ -255,7 +255,7 @@
     "Mac native app and web"
    ],
    "year": "2026",
-   "status": "shipped",
+   "status": "published",
    "links": [
     {
      "label": "Website",
@@ -286,7 +286,7 @@
     "GraphQL"
    ],
    "year": "2024",
-   "status": "shipped",
+   "status": "delivered",
    "links": [],
    "what": "A web application that helps manage buildings from the data of Technis's sensor floors.",
    "paragraphs": [],
@@ -302,7 +302,7 @@
     "Freemium"
    ],
    "year": "2026",
-   "status": "live",
+   "status": "published",
    "links": [
     {
      "label": "gantt.nare.li",
@@ -342,7 +342,7 @@
     "design & build"
    ],
    "year": "2021",
-   "status": "shipped",
+   "status": "abandoned",
    "links": [
     {
      "label": "Website",
@@ -374,7 +374,7 @@
     "JavaScript"
    ],
    "year": "",
-   "status": "live",
+   "status": "published",
    "links": [
     {
      "label": "Chrome Web Store",
@@ -403,7 +403,7 @@
     "VSCode API"
    ],
    "year": "2022",
-   "status": "on hold",
+   "status": "obsolete",
    "links": [
     {
      "label": "Marketplace",
@@ -443,7 +443,7 @@
     "multi-device sync"
    ],
    "year": "",
-   "status": "shipped",
+   "status": "published",
    "links": [],
    "what": "A synced entry counter for the Outrans association's 15-year event.",
    "paragraphs": [

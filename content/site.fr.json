@@ -18,7 +18,7 @@
    "color": "#ff4b55",
    "stack": [],
    "year": "2026",
-   "status": "en cours",
+   "status": "publié",
    "links": [],
    "what": "Référencer les équipements sportifs de la Fédération française d'athlétisme, pour l'aide à la décision assistée par IA.",
    "paragraphs": [],
@@ -47,7 +47,7 @@
     "Expo"
    ],
    "year": "2026",
-   "status": "en cours",
+   "status": "en essai",
    "links": [
     {
      "label": "pandora-show.vercel.app",
@@ -97,7 +97,7 @@
     "Web"
    ],
    "year": "2026",
-   "status": "en ligne",
+   "status": "publié",
    "links": [
     {
      "label": "Muscintime",
@@ -149,7 +149,7 @@
     "Remotion"
    ],
    "year": "2026",
-   "status": "en cours",
+   "status": "en bêta-test",
    "links": [],
    "what": "Un outil pour une influenceuse Twitch : à partir du lien d'une VOD, une IA locale repère les meilleurs moments et prépare leur montage en format vertical.",
    "paragraphs": [
@@ -181,7 +181,7 @@
     "Twitch API"
    ],
    "year": "2026",
-   "status": "en ligne",
+   "status": "en campagne promotionnelle",
    "links": [
     {
      "label": "overlitch.com",
@@ -217,7 +217,7 @@
     "Everything"
    ],
    "year": "2021",
-   "status": "en ligne",
+   "status": "publié",
    "links": [
     {
      "label": "Nareli",
@@ -255,7 +255,7 @@
     "Mac native app and web"
    ],
    "year": "2026",
-   "status": "livré",
+   "status": "publié",
    "links": [
     {
      "label": "Site",
@@ -302,7 +302,7 @@
     "Freemium"
    ],
    "year": "2026",
-   "status": "en ligne",
+   "status": "publié",
    "links": [
     {
      "label": "gantt.nare.li",
@@ -342,7 +342,7 @@
     "design & build"
    ],
    "year": "2021",
-   "status": "livré",
+   "status": "abandonné",
    "links": [
     {
      "label": "Site",
@@ -374,7 +374,7 @@
     "JavaScript"
    ],
    "year": "",
-   "status": "en ligne",
+   "status": "publié",
    "links": [
     {
      "label": "Chrome Web Store",
@@ -403,7 +403,7 @@
     "VSCode API"
    ],
    "year": "2022",
-   "status": "en pause",
+   "status": "obsolète",
    "links": [
     {
      "label": "Marketplace",
@@ -443,7 +443,7 @@
     "multi-device sync"
    ],
    "year": "",
-   "status": "livré",
+   "status": "publié",
    "links": [],
    "what": "Un compteur d'entrées synchronisé pour les 15 ans de l'association Outrans.",
    "paragraphs": [
