@@ -15,7 +15,7 @@
   {
    "key": "athle-equipements",
    "name": "Athlé Equipements",
-   "color": "#e85d8a",
+   "color": "#ff4b55",
    "stack": [],
    "year": "2026",
    "status": "en cours",
@@ -23,7 +23,14 @@
    "what": "Référencer les équipements sportifs de la Fédération française d'athlétisme, pour l'aide à la décision assistée par IA.",
    "paragraphs": [],
    "bullets": [],
-   "images": []
+   "images": [
+    "/projects/athle-equipements/Thumbnail.jpg",
+    "/projects/athle-equipements/Screen1.jpg",
+    "/projects/athle-equipements/Screen2.jpg",
+    "/projects/athle-equipements/Screen3.jpg",
+    "/projects/athle-equipements/Screen4.jpg",
+    "/projects/athle-equipements/Screen5.jpg"
+   ]
   },
   {
    "key": "pandora",
