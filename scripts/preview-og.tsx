@@ -12,12 +12,10 @@ const out = process.argv[2] ?? "og-preview.png";
 const res = renderCard(
   {
     name: "Kévin Riou",
-    tagline: "fullstack web & mobile, en recherche de CDI",
+    tagline: "Problem solver through software and AI",
+    banner: "À la recherche d'un CDI, dès janvier 2027.",
     location: "Paris, France",
-    prefix: "portfolio",
-    banner: "À la recherche d'un CDI, dès maintenant.",
-    placeholder: "posez une question",
-    host: "nare.li",
+    host: "kevin.riou.pro",
   },
   await loadCardAssets(),
 );

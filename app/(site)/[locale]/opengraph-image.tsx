@@ -11,7 +11,7 @@ import { SITE_URL } from "@/shared/seo/seo";
  * carries it.
  */
 
-export const alt = "Kévin Riou · portfolio";
+export const alt = "Kévin Riou";
 export const size = CARD_SIZE;
 export const contentType = "image/png";
 
@@ -24,10 +24,8 @@ export default async function Image({ params }: { params: Promise<{ locale: stri
     {
       name: profile.name,
       tagline: profile.tagline,
-      location: profile.location,
-      prefix: "portfolio",
       banner: profile.availability,
-      placeholder: locale === "fr" ? "posez une question" : "ask anything",
+      location: profile.location,
       host: new URL(SITE_URL).host,
     },
     await loadCardAssets(),

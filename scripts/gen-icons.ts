@@ -1,123 +1,45 @@
 /**
- * Draws the site's icons from the buddy.
+ * Draws the site's icons and the share card's portrait.
  *
- * The favicon is the same face the header shows: the blobatar for
- * "kevin-riou", happy, in the default theme's accent, put through the same
- * pixelation as BuddyShader — one colour per cell on a 16×16 grid, a gutter
- * between cells, six levels per channel. It is built as an SVG of squares, so
- * it stays crisp at any size and the ICO, the Apple icon and the Open Graph
- * portrait are all rasterised from the one drawing.
+ * The mark is a "K" in Geist, dark on the acid-lime accent, the same pair as
+ * the page's lime pills and buttons. The letter is an outline (taken from
+ * Geist at weight 600), so app/icon.svg needs no font and every raster is
+ * drawn from the one SVG.
  *
  *   bun run icons
  *
  * Writes app/icon.svg, app/favicon.ico, app/apple-icon.png and
- * assets/og/buddy.png. Re-run after changing the buddy's traits or the accent.
+ * assets/og/portrait.jpg (the hero photo, sized for the card). Re-run after
+ * changing the accent or the portrait.
  */
-import { mkdir, writeFile } from "node:fs/promises";
-
-import { blobatar } from "blobatar";
-import { happy } from "blobatar/expression";
 import sharp from "sharp";
 
-/** Mirrors BuddyShader's defaults, so the icon and the header agree. */
-const CELLS = 16;
-const GAP = 0.14;
-const LEVELS = 6;
+/** globals.css's --accent and --on-accent. */
+const ACCENT = "#d4f53c";
+const ON_ACCENT = "#1a2000";
 
-/** The default theme's --bg and --accent (oklch(0.8 0.115 152)) as sRGB. */
-const BG = "#0c0c0c";
-const HEAD = "#82d399";
-/** As in Buddy.tsx: tall, narrow eyes. */
-const TRAITS = { "eye.ratio": 0.92, "eye.stretch": 0.85 };
-/** Green channel below this (the head's is 0xd6) means the cell is mostly eye. */
-const EYE_CUTOFF = 0x90;
+/** Geist SemiBold's "K", in font units (cap height 710, advance 672): heavier than the page's 500 so it holds at 16px. */
+const K = "M80 0V710H210V385.8L488.2 710H642.4L376 398.4L659.4 0H509.6L290 309.2L210 218.2V0Z";
+const K_WIDTH = 672;
+const CAP = 710;
 
 /** The drawing's unit square; every output is a multiple of it. */
 const UNIT = 512;
 
-interface Cell {
-  x: number;
-  y: number;
-  fill: string;
-  alpha: number;
-}
-
-/** The blob, downsampled to the cell grid and posterised, cell by cell. */
-async function sampleCells(): Promise<Cell[]> {
-  const svg = blobatar("kevin-riou", {
-    size: CELLS * 8,
-    background: false,
-    expression: happy,
-    palette: { head: HEAD, eye: BG },
-    traits: TRAITS,
-  })
-    // The face sits in the middle ~66% of its 100-unit canvas; crop to it so
-    // the grid is spent on the face rather than on the margin around it.
-    .replace('viewBox="0 0 100 100"', 'viewBox="9 7 82 82"');
-
-  const { data } = await sharp(Buffer.from(svg))
-    .resize(CELLS, CELLS, { fit: "fill", kernel: "lanczos3" })
-    .ensureAlpha()
-    .raw()
-    .toBuffer({ resolveWithObject: true });
-
-  const step = 255 / LEVELS;
-  const post = (v: number) => Math.round(Math.round(v / step) * step);
-  const cells: Cell[] = [];
-  for (let y = 0; y < CELLS; y++) {
-    for (let x = 0; x < CELLS; x++) {
-      const i = (y * CELLS + x) * 4;
-      const a = data[i + 3];
-      if (a < 24) continue; // outside the blob: leave it empty
-      const rgb = [post(data[i]), post(data[i + 1]), post(data[i + 2])];
-      // An eye is under two cells wide, so its cells average to a murky
-      // teal. The header gets away with that at 56px; a tab icon does not, so
-      // a cell that is mostly eye becomes all eye.
-      const eye = rgb[1] < EYE_CUTOFF;
-      cells.push({
-        x,
-        y,
-        fill: eye ? BG : "#" + rgb.map((v) => v.toString(16).padStart(2, "0")).join(""),
-        alpha: a / 255,
-      });
-    }
-  }
-  return cells;
-}
-
-/**
- * The cells as an SVG. `pad` is the margin around the grid as a fraction of
- * the tile; `corner` rounds the tile (0 for iOS, which masks its own).
- */
-function draw(
-  cells: Cell[],
-  { background, pad, corner }: { background: boolean; pad: number; corner: number },
-): string {
-  const inner = UNIT * (1 - 2 * pad);
-  const cell = inner / CELLS;
-  const gutter = cell * GAP;
-  const off = UNIT * pad;
-  const n = (v: number) => Math.round(v * 100) / 100;
-  const rects = cells
-    .map(
-      (c) =>
-        `<rect x="${n(off + c.x * cell + gutter / 2)}" y="${n(off + c.y * cell + gutter / 2)}" ` +
-        `width="${n(cell - gutter)}" height="${n(cell - gutter)}" fill="${c.fill}"` +
-        (c.alpha < 0.995 ? ` fill-opacity="${n(c.alpha)}"` : "") +
-        "/>",
-    )
-    .join("");
-  const bg = background
-    ? `<rect width="${UNIT}" height="${UNIT}" rx="${n(UNIT * corner)}" fill="${BG}"/>`
-    : "";
+/** The mark as an SVG. `corner` rounds the tile (0 for iOS, which masks its own). */
+function mark({ corner, cap }: { corner: number; cap: number }): string {
+  const s = (UNIT * cap) / CAP;
+  const x = (UNIT - K_WIDTH * s) / 2;
+  const y = (UNIT + CAP * s) / 2;
+  const n = (v: number) => Math.round(v * 1000) / 1000;
   return (
-    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${UNIT} ${UNIT}">` +
-    `<title>kevin-riou, happy</title>${bg}${rects}</svg>`
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${UNIT} ${UNIT}"><title>Kévin Riou</title>` +
+    `<rect width="${UNIT}" height="${UNIT}" rx="${n(UNIT * corner)}" fill="${ACCENT}"/>` +
+    `<path transform="translate(${n(x)} ${n(y)}) scale(${n(s)} ${n(-s)})" d="${K}" fill="${ON_ACCENT}"/></svg>`
   );
 }
 
-const png = (svg: string, size: number) =>
-  sharp(Buffer.from(svg)).resize(size, size).png().toBuffer();
+const png = (svg: string, size: number) => sharp(Buffer.from(svg)).resize(size, size).png().toBuffer();
 
 /** An ICO is a small directory in front of PNGs; every browser reads it. */
 function ico(images: { size: number; data: Buffer }[]): Buffer {
@@ -139,23 +61,25 @@ function ico(images: { size: number; data: Buffer }[]): Buffer {
   return Buffer.concat([head, ...entries, ...images.map((i) => i.data)]);
 }
 
-const cells = await sampleCells();
-const tile = draw(cells, { background: true, pad: 0.08, corner: 0.22 });
-const apple = draw(cells, { background: true, pad: 0.12, corner: 0 });
-const portrait = draw(cells, { background: false, pad: 0, corner: 0 });
+// Tabs: a rounded tile, the letter a touch larger in the ICO so it holds at 16px.
+const tab = mark({ corner: 0.22, cap: 0.5 });
+const small = mark({ corner: 0.22, cap: 0.56 });
+// iOS masks the corners itself and adds no margin.
+const apple = mark({ corner: 0, cap: 0.46 });
 
-await mkdir("assets/og", { recursive: true });
-await writeFile("app/icon.svg", tile);
-await writeFile(
+await Bun.write("app/icon.svg", tab);
+await Bun.write(
   "app/favicon.ico",
-  ico(await Promise.all([16, 32, 48].map(async (size) => ({ size, data: await png(tile, size) })))),
+  ico([
+    { size: 16, data: await png(small, 16) },
+    { size: 32, data: await png(small, 32) },
+    { size: 48, data: await png(tab, 48) },
+  ]),
 );
-await writeFile("app/apple-icon.png", await png(apple, 180));
-await writeFile("assets/og/buddy.png", await png(portrait, 512));
-
-if (process.env.PREVIEW_DIR) {
-  await writeFile(`${process.env.PREVIEW_DIR}/icon-64.png`, await png(tile, 64));
-  await writeFile(`${process.env.PREVIEW_DIR}/icon-256.png`, await png(tile, 256));
-  await writeFile(`${process.env.PREVIEW_DIR}/apple-180.png`, await png(apple, 180));
-}
-console.log(`${cells.length} cells → app/icon.svg, app/favicon.ico, app/apple-icon.png, assets/og/buddy.png`);
+await Bun.write("app/apple-icon.png", await png(apple, 180));
+// The card shows the photo at 376×502; twice that keeps it sharp.
+await Bun.write(
+  "assets/og/portrait.jpg",
+  await sharp("public/me.jpg").resize(752, 1004, { fit: "cover" }).jpeg({ quality: 82, mozjpeg: true }).toBuffer(),
+);
+console.log("→ app/icon.svg, app/favicon.ico, app/apple-icon.png, assets/og/portrait.jpg");

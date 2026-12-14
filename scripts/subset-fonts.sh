@@ -9,9 +9,6 @@
 # on every first visit. Add a range here if a new glyph shows up as a fallback
 # (a glyph in a different width breaks the monospace grid).
 #
-# Also writes TTF subsets of Regular and Bold for the Open Graph image:
-# next/og's renderer reads TTF/OTF/WOFF, not WOFF2.
-#
 # Needs uv (https://docs.astral.sh/uv/); fonttools is fetched on the fly.
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -25,9 +22,4 @@ for face in Regular Italic Medium Bold; do
     --flavor=woff2 --output-file="app/fonts/JetBrainsMono-$face.woff2"
 done
 
-for face in Regular Bold; do
-  $SUBSET "app/fonts/full/JetBrainsMono-$face.woff2" $COMMON \
-    --output-file="assets/og/JetBrainsMono-$face.ttf"
-done
-
-ls -la app/fonts/*.woff2 assets/og/*.ttf
+ls -la app/fonts/*.woff2

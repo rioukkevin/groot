@@ -1,51 +1,50 @@
 import { ImageResponse } from "next/og";
 
 /**
- * The share card, drawn from plain strings.
+ * The share card, drawn from plain strings: the hero as a link unfurls it.
  *
- * Kept apart from the route: the route reads the content and hands it over, and a script can hand over sample text
- * to look at the card in a viewer. Everything the renderer needs — the two
- * font faces and the buddy portrait — comes in as bytes, read by the caller.
+ * Kept apart from the route: the route reads the content and hands it over,
+ * and a script can hand over sample text to look at the card in a viewer.
+ * Everything the renderer needs (the font faces and the portrait) comes in as
+ * bytes, read by the caller.
  */
 
 export const CARD_SIZE = { width: 1200, height: 630 };
 
-/** Side padding, and the buddy's footprint in the header row. */
-const PAD_X = 64;
-const BUDDY = 112;
-const GAP = 28;
+const PAD = 64;
+/** The portrait, 3:4 like the hero's. */
+const PHOTO = { width: 376, height: 502 };
 
 export interface CardCopy {
   name: string;
   tagline: string;
-  location: string;
-  /** "portfolio shell", or its translation. */
-  prefix: string;
+  /** The availability, in the lime pill. */
   banner: string;
-  placeholder: string;
-  /** The site's host, shown bottom right. */
+  location: string;
+  /** The site's host, shown bottom left. */
   host: string;
 }
 
 export interface CardAssets {
   regular: Buffer;
-  bold: Buffer;
-  /** The pixelated buddy, as PNG. */
-  buddy: Buffer;
+  medium: Buffer;
+  mono: Buffer;
+  /** The hero photo, as JPEG. */
+  portrait: Buffer;
 }
 
-/** globals.css's :root, as the browser resolves it — the renderer reads sRGB only. */
+/** globals.css's dark theme. */
 const THEME = {
-  bg: "#0c0c0c",
-  fg: "#cfcdc7",
-  dim: "#8a8880",
-  faint: "#7c7b77",
-  hair: "#242422",
-  accent: "#82d399",
-  warn: "#eccb61",
+  bg: "#0e0e0d",
+  ink: "#ecebe6",
+  mute: "#9c9a93",
+  dots: "#262624",
+  accent: "#d4f53c",
+  onAccent: "#1a2000",
 };
 
-const FONT = "JetBrains Mono";
+const SANS = "Geist";
+const MONO = "Geist Mono";
 
 export function renderCard(copy: CardCopy, assets: CardAssets): ImageResponse {
   return new ImageResponse(
@@ -53,69 +52,87 @@ export function renderCard(copy: CardCopy, assets: CardAssets): ImageResponse {
       <div
         style={{
           display: "flex",
-          flexDirection: "column",
           width: "100%",
           height: "100%",
-          padding: `52px ${PAD_X}px 48px`,
+          padding: PAD,
+          gap: 56,
           background: THEME.bg,
-          color: THEME.fg,
-          fontFamily: FONT,
-          fontSize: 26,
-          lineHeight: 1.5,
+          backgroundImage: `radial-gradient(circle at 1px 1px, ${THEME.dots} 1.5px, transparent 0)`,
+          backgroundSize: "28px 28px",
+          color: THEME.ink,
+          fontFamily: SANS,
         }}
       >
-        {/* The header row, as on the page. */}
-        <div style={{ display: "flex", alignItems: "flex-start", gap: GAP }}>
-          {/* eslint-disable-next-line @next/next/no-img-element -- the renderer draws a plain img */}
-          <img
-            src={`data:image/png;base64,${assets.buddy.toString("base64")}`}
-            width={BUDDY}
-            height={BUDDY}
-            alt=""
-          />
-          {/* Sized, or the identity line runs off the edge rather than wrapping. */}
-          <div
-            style={{
-              display: "flex",
-              flexDirection: "column",
-              width: CARD_SIZE.width - 2 * PAD_X - BUDDY - GAP,
-            }}
-          >
-            <div style={{ display: "flex" }}>
-              <span style={{ fontWeight: 700 }}>kr</span>
-              <span style={{ color: THEME.dim, marginLeft: 14 }}>v2.4.1</span>
+        <div style={{ display: "flex", flexDirection: "column", flex: 1 }}>
+          {/* The mark, as the tab shows it, and where this is. */}
+          <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
+            <div
+              style={{
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                width: 44,
+                height: 44,
+                borderRadius: 10,
+                background: THEME.accent,
+                color: THEME.onAccent,
+                fontSize: 26,
+                fontWeight: 500,
+              }}
+            >
+              K
             </div>
-            <div style={{ color: THEME.dim }}>{`${copy.prefix} · ${copy.name} · ${copy.tagline}`}</div>
-            <div style={{ color: THEME.dim }}>~/work/kevin-riou</div>
+            <span style={{ fontFamily: MONO, fontSize: 20, color: THEME.mute }}>{copy.host}</span>
+          </div>
+
+          <div style={{ display: "flex", flexDirection: "column", marginTop: "auto" }}>
+            <div
+              style={{
+                display: "flex",
+                alignItems: "center",
+                alignSelf: "flex-start",
+                gap: 12,
+                padding: "8px 18px",
+                borderRadius: 999,
+                background: THEME.accent,
+                color: THEME.onAccent,
+                fontSize: 22,
+                fontWeight: 500,
+              }}
+            >
+              <div style={{ width: 10, height: 10, borderRadius: 999, background: THEME.onAccent }} />
+              {copy.banner}
+            </div>
+            <div
+              style={{ fontSize: 112, fontWeight: 500, lineHeight: 1, letterSpacing: -5.5, marginTop: 28 }}
+            >
+              {copy.name}
+            </div>
+            <div style={{ fontSize: 36, lineHeight: 1.25, letterSpacing: -0.5, marginTop: 22, textWrap: "balance" }}>
+              {copy.tagline}
+            </div>
           </div>
         </div>
-        <div style={{ height: 2, background: THEME.hair, marginTop: 20, marginBottom: 20 }} />
-        <div style={{ display: "flex", color: THEME.warn }}>
-          <span>{`▲ ${copy.banner}`}</span>
-          <span style={{ color: THEME.dim, marginLeft: 14 }}>· /now</span>
-        </div>
 
-        {/* The name, at a size a feed can read. */}
-        <div style={{ display: "flex", flexDirection: "column", marginTop: "auto" }}>
-          <div style={{ fontSize: 64, fontWeight: 700, lineHeight: 1.15 }}>{copy.name}</div>
-          <div style={{ fontSize: 30, color: THEME.accent, marginTop: 10 }}>{copy.tagline}</div>
-          <div style={{ color: THEME.dim, marginTop: 6 }}>{copy.location}</div>
-        </div>
-
-        {/* The prompt, with the caret, and where this is. */}
-        <div style={{ display: "flex", alignItems: "center", marginTop: 40 }}>
-          <span style={{ color: THEME.accent }}>❯</span>
-          <span style={{ marginLeft: 18 }}>{copy.placeholder}</span>
-          <div style={{ width: 15, height: 30, background: THEME.accent, marginLeft: 8 }} />
-          <span style={{ marginLeft: "auto", color: THEME.faint }}>{copy.host}</span>
+        <div style={{ display: "flex", flexDirection: "column", gap: 14, alignSelf: "center" }}>
+          {/* eslint-disable-next-line @next/next/no-img-element -- the renderer draws a plain img */}
+          <img
+            src={`data:image/jpeg;base64,${assets.portrait.toString("base64")}`}
+            width={PHOTO.width}
+            height={PHOTO.height - 34}
+            style={{ borderRadius: 24, objectFit: "cover" }}
+            alt=""
+          />
+          <span style={{ fontFamily: MONO, fontSize: 18, color: THEME.mute }}>{copy.location}</span>
         </div>
       </div>
     ),
     {
       ...CARD_SIZE,
       fonts: [
-        { name: FONT, data: assets.regular, weight: 400, style: "normal" },
-        { name: FONT, data: assets.bold, weight: 700, style: "normal" },
+        { name: SANS, data: assets.regular, weight: 400, style: "normal" },
+        { name: SANS, data: assets.medium, weight: 500, style: "normal" },
+        { name: MONO, data: assets.mono, weight: 400, style: "normal" },
       ],
     },
   );

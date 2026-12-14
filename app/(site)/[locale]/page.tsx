@@ -3,11 +3,13 @@ import { notFound } from "next/navigation";
 import { getContent } from "@/content";
 import { Fantome } from "@/fantome";
 import { isLocale } from "@/shared/content/locale";
-import { pageMetadata } from "@/shared/seo/metadata";
+import { pageMetadata, pageViewport } from "@/shared/seo/metadata";
 import { personJsonLd } from "@/shared/seo/seo";
 import { WebMcp } from "@/shared/seo/WebMcp";
 
 import type { Metadata } from "next";
+
+export const viewport = pageViewport;
 
 export async function generateMetadata({ params }: PageProps<"/[locale]">): Promise<Metadata> {
   const { locale } = await params;

@@ -3,7 +3,7 @@ import { SITE_URL } from "@/shared/seo/seo";
 
 import type { SiteContent } from "@/content";
 import type { Locale } from "@/shared/content/locale";
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 
 /**
  * The page head, from the static content. There is one page per locale, so
@@ -21,8 +21,12 @@ export function pageMetadata(c: SiteContent, locale: Locale): Metadata {
       canonical: `/${locale}`,
       languages: { en: "/en", fr: "/fr", "x-default": "/en" },
     },
+    authors: [{ name: c.profile.name, url: SITE_URL }],
+    creator: c.profile.name,
     openGraph: {
       type: "profile",
+      firstName: c.profile.name.split(" ")[0],
+      lastName: c.profile.name.split(" ").slice(1).join(" "),
       locale: locale === "fr" ? "fr_FR" : "en_GB",
       alternateLocale: locale === "fr" ? "en_GB" : "fr_FR",
       url: `${SITE_URL}/${locale}`,
@@ -42,3 +46,12 @@ export function pageMetadata(c: SiteContent, locale: Locale): Metadata {
     ].slice(0, 24),
   };
 }
+
+/** The browser's chrome takes the page's background, light or dark like the page. */
+export const pageViewport: Viewport = {
+  colorScheme: "light dark",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#fbfbf9" },
+    { media: "(prefers-color-scheme: dark)", color: "#0e0e0d" },
+  ],
+};
