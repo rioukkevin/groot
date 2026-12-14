@@ -7,7 +7,7 @@
   "sections_md": {
    "about": "My name is Kévin. I started out as a developer and now act as the link between people, their needs, development and AI. I use my development expertise to find the best solutions to problems.\n\nWith more than 9 years of experience across several sectors (the public sector, an agricultural cooperative, a food manufacturer, a Swiss sensor company, a SaaS for consultants, and, as a freelancer, a women's beauty and health brand and the French Athletics Federation), my role has gradually shifted towards design, analysis and architecture. With AI now assisting me, my time is no longer spent writing code, but on finding the solution that meets every constraint of the problem at hand. I have worked on every aspect of development: from requirements gathering at Brioche Pasquier, Technis, Muscintime and the French Athletics Federation, to production releases and maintenance in every role, as well as design and architecture.\n\nI work with AI the way I would with a good junior developer: it writes a lot, I review everything, and I remain accountable for what goes into production.",
    "now": "```diff\n  ## Availability\n  \n- Closed to new assignments until 2027.\n+ Looking for a permanent role, from January 2027.\n+ Fullstack web & mobile · get in touch through the form below.\n  \n  ## Currently\n+ Building Pandora · my personal JARVIS, fully local.\n+ Athlé Equipements for the French Athletics Federation · cataloguing sports facilities for AI-assisted decision-making.\n```",
-   "rates": "- **development** · €600 / day · fullstack, web and mobile\n- **management** · €500 / day · leading a team or a project\n- **consulting** · €1 000 / day · architecture and technical direction\n- **fixed price** · when the scope is clear enough to be honest",
+   "rates": "- **development** · €600 / day · fullstack, web and mobile\n- **management** · €500 / day · leading a team or a project\n- **consulting** · €1,000 / day · architecture and technical direction\n- **fixed price** · when the scope is clear enough to be honest",
    "contact": "- **email** · riou.kkevin@gmail.com\n- **github** · github.com/rioukkevin\n- **linkedin** · in/rioukevin\n\nParis, France · CET · French, English"
   }
  },
@@ -725,12 +725,12 @@
  "education": [
   {
    "when": "2019 - 2021",
-   "what": "MBA · Information Systems Expert",
+   "what": "MBA · Information Systems",
    "where": "MyDigitalSchool Angers"
   },
   {
    "when": "2018 - 2019",
-   "what": "Professional bachelor's degree · Web professions",
+   "what": "Professional bachelor's degree · Web development",
    "where": "Université de Rennes I"
   },
   {
@@ -914,7 +914,7 @@
    },
    {
     "word": "AI",
-    "h": "Move faster, keep the judgment",
+    "h": "Move faster, keep the judgement",
     "p": "AI writes a lot; I review everything and remain accountable for what goes into production. I use it to code and to review, and I also build products with it.",
     "ex": [
      {
