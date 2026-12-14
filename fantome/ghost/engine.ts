@@ -41,6 +41,12 @@ export interface RunOptions {
   quiet?: boolean;
   /** Fly back above the chat bar when done (default). False: rest, dimmed, where it is. */
   park?: boolean;
+  /**
+   * The run speaks in page coordinates, not viewport ones: the cursor rides
+   * the page when it scrolls, and scrolling (wheel, touch, scroll keys) does
+   * not take the controls back. For a choreography that only uses `moveTo`.
+   */
+  anchored?: boolean;
 }
 
 interface Run {
@@ -48,6 +54,7 @@ interface Run {
   parking: boolean;
   quiet: boolean;
   park: boolean;
+  anchored: boolean;
 }
 
 const inOut = (p: number) => (p < 0.5 ? 4 * p * p * p : 1 - (-2 * p + 2) ** 3 / 2);
@@ -70,6 +77,8 @@ export class Engine {
   private coarse = matchMedia("(pointer: coarse)");
   private off: (() => void)[] = [];
   private aimed: Element | null = null;
+  /** `pos` is in page coordinates (an anchored run) rather than viewport ones. */
+  private paged = false;
   /** Called when a person takes the controls back from any run, quiet or not (the speech bubble goes). */
   onTakeBack?: () => void;
 
@@ -95,8 +104,15 @@ export class Engine {
       if (e.target instanceof Element && e.target.closest("#dock, #pilot, #bubble")) return;
       this.cancel(true);
     };
-    this.listen(window, "wheel", takeBack, { passive: true });
-    this.listen(window, "touchstart", takeBack, { passive: true });
+    // Scrolling: an anchored run keeps going while the page moves under it.
+    const scrolled = (e: Event) => {
+      if (!this.run?.anchored) takeBack(e);
+    };
+    this.listen(window, "wheel", scrolled, { passive: true });
+    this.listen(window, "touchstart", scrolled, { passive: true });
+    this.listen(window, "scroll", () => {
+      if (this.paged) this.draw();
+    }, { passive: true });
     this.listen(window, "pointerdown", (e) => {
       if (e.isTrusted && (e as PointerEvent).pointerType !== "touch") takeBack(e);
     }, true);
@@ -109,7 +125,7 @@ export class Engine {
         return;
       }
       const inField = k.target instanceof Element && k.target.closest("input, textarea, select");
-      if (NAV_KEYS.has(k.key) && !inField) takeBack(k);
+      if (NAV_KEYS.has(k.key) && !inField) scrolled(k);
     }, true);
     this.listen(window, "resize", () => {
       if (!this.run) this.teleport(this.parkPoint());
@@ -155,10 +171,32 @@ export class Engine {
   private place({ x, y }: { x: number; y: number }, trace = true) {
     const from = this.pos;
     this.pos = { x, y };
-    this.ghost.style.transform = `translate3d(${x}px,${y}px,0)`;
+    const v = this.draw();
     if (!trace || this.instant || from.x < 0) this.trail.clear();
     // The head sits on the arrow's tip, or the circle's centre on touch.
-    else this.trail.push(this.coarse.matches ? x : x + 2, this.coarse.matches ? y : y + 2);
+    else this.trail.push(this.coarse.matches ? v.x : v.x + 2, this.coarse.matches ? v.y : v.y + 2);
+  }
+
+  /** Where the cursor is on screen. */
+  private get view() {
+    return this.paged ? { x: this.pos.x - scrollX, y: this.pos.y - scrollY } : this.pos;
+  }
+
+  private draw() {
+    const v = this.view;
+    this.ghost.style.transform = `translate3d(${v.x}px,${v.y}px,0)`;
+    return v;
+  }
+
+  /** Switch `pos` between page and viewport coordinates, the cursor staying where it is. */
+  private frame(paged: boolean) {
+    if (paged === this.paged || this.pos.x < 0) {
+      this.paged = paged;
+      return;
+    }
+    const k = paged ? 1 : -1;
+    this.pos = { x: this.pos.x + k * scrollX, y: this.pos.y + k * scrollY };
+    this.paged = paged;
   }
 
   private teleport(p: { x: number; y: number }) {
@@ -173,8 +211,9 @@ export class Engine {
       // A quiet run taking over a chat tour: the chat still has to hear the tour is over.
       if (!prev.quiet && opts.quiet) this.hooks.onEnd(false);
     }
-    const r: Run = { cancelled: false, parking: false, quiet: !!opts.quiet, park: opts.park !== false };
+    const r: Run = { cancelled: false, parking: false, quiet: !!opts.quiet, park: opts.park !== false, anchored: !!opts.anchored };
     this.run = r;
+    this.frame(r.anchored);
     this.clearHover();
     this.ghost.classList.add("show");
     this.ghost.classList.remove("idle");
@@ -207,6 +246,7 @@ export class Engine {
   }
 
   private end(r: Run, byUser: boolean) {
+    this.frame(false);
     this.ghost.classList.remove("down", "wheel");
     this.clearHover();
     if (!r.quiet) this.hooks.onEnd(byUser);
@@ -240,7 +280,7 @@ export class Engine {
       this.teleport(p);
       return;
     }
-    const r: Run = { cancelled: false, parking: true, quiet: true, park: false };
+    const r: Run = { cancelled: false, parking: true, quiet: true, park: false, anchored: false };
     this.run = r;
     try {
       await new Gestures(this, r).moveTo(p.x, p.y);
@@ -297,15 +337,20 @@ export class Engine {
     if (on && !this.instant) {
       const s = document.createElement("span");
       s.className = "ripple";
-      s.style.setProperty("--p", `translate(${this.pos.x}px,${this.pos.y}px)`);
+      s.style.setProperty("--p", `translate(${this.view.x}px,${this.view.y}px)`);
       document.body.appendChild(s);
       setTimeout(() => s.remove(), 700);
     }
   }
 
-  /** @internal */
+  /** @internal In the run's own coordinates (page ones in an anchored run). */
   get at() {
     return this.pos;
+  }
+
+  /** @internal On screen, whatever the run. */
+  get screen() {
+    return this.view;
   }
 
   /** @internal The element the cursor last went to (the speech bubble keeps clear of it), null once parked. */

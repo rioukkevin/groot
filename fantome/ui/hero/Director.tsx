@@ -15,6 +15,8 @@ import type { Locale } from "@/shared/content/locale";
 const FALLBACK_MS = 3000;
 /** The chat says on arrival that the language changed (fantome/chat/Chat.tsx): no build then. */
 const ARRIVE = "fantome.arrive";
+/** Keys that scroll the page: they let the build go on. */
+const SCROLL_KEYS = new Set(["PageDown", "PageUp", "ArrowDown", "ArrowUp", " ", "Home", "End"]);
 
 function arrived(): boolean {
   try {
@@ -26,9 +28,11 @@ function arrived(): boolean {
 
 /**
  * The hero's dot grid (field.ts) and the build, played once on arrival with
- * the real AI cursor (fantome/ghost/api.ts). Any click, wheel, touch or key
- * settles the finished hero at once; a chat question replaces the run, and
- * the hero settles too. The run ends with the cursor parked, idle.
+ * the real AI cursor (fantome/ghost/api.ts). Scrolling does not stop it: the
+ * cursor keeps building, off screen if need be, then flies back to its place.
+ * A click, a tap or a key settles the finished hero at once; a chat question
+ * replaces the run, and the hero settles too. The run ends with the cursor
+ * parked, idle.
  */
 export function Director({ locale }: { locale: Locale }) {
   const s = heroStrings(locale);
@@ -64,13 +68,16 @@ export function Director({ locale }: { locale: Locale }) {
       live = false;
     };
 
-    // The visitor's own input: their click, wheel, touch or key ends the show.
+    // The visitor's own input ends the show: a click, a tap or a key, but not
+    // scrolling (a wheel, a finger sliding, a scroll key).
     const skip = (e: Event) => {
       if (!e.isTrusted || !live) return;
+      if (e instanceof PointerEvent && e.pointerType === "touch") return; // maybe a scroll: wait for the click
+      if (e instanceof KeyboardEvent && SCROLL_KEYS.has(e.key)) return;
       if (ours()) getGhost()?.cancel();
       finish();
     };
-    const EVENTS = ["pointerdown", "keydown", "wheel", "touchstart"] as const;
+    const EVENTS = ["pointerdown", "click", "keydown"] as const;
     const listen = (on: boolean) =>
       EVENTS.forEach((t) => (on ? addEventListener : removeEventListener)(t, skip, { capture: true }));
 
@@ -89,7 +96,7 @@ export function Director({ locale }: { locale: Locale }) {
           if (g.instant) return;
           await build(g, p, s, field);
         },
-        { quiet: true, park: true },
+        { quiet: true, park: true, anchored: true },
       );
       if (live) finish();
     };

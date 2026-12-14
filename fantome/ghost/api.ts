@@ -73,7 +73,7 @@ const setWave = (on: boolean) => ghostEl()?.classList.toggle("wave", on);
 const answering = () => !!document.querySelector('#bubble.on[data-kind="answer"]');
 
 /** Other modules default to quiet runs that rest where they end. */
-const runOpts = ({ quiet = true, park = false }: RunOptions = {}): RunOptions => ({ quiet, park });
+const runOpts = ({ quiet = true, park = false, anchored = false }: RunOptions = {}): RunOptions => ({ quiet, park, anchored });
 
 function wrap(e: Engine, b: Bubble | null): GhostApi {
   const drive = (fn: (g: Gestures) => Promise<void>, o?: RunOptions) => e.start(fn, runOpts(o));

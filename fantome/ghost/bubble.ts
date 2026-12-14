@@ -197,7 +197,7 @@ export class Bubble {
     const frame = (now: number) => {
       const dt = Math.min(64, now - this.last);
       this.last = now;
-      const at = this.engine.at;
+      const at = this.engine.screen;
       if (at.x >= 0) {
         const p = perch(at, this.size, this.bounds(), this.avoid());
         const snap = !this.pos || this.engine.instant;

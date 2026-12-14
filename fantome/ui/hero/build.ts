@@ -46,12 +46,24 @@ export function settle(p: Parts) {
   document.getElementById("ghost")?.classList.remove("down");
 }
 
-/** Where the AI cursor's tip is, in the viewport. */
+/*
+ * The build speaks in page coordinates (an anchored run, fantome/ghost/engine.ts):
+ * the visitor may scroll while it plays, and the cursor keeps building the
+ * hero, off screen if need be.
+ */
+
+/** Where the AI cursor's tip is, on the page. */
 function ghostAt(): { x: number; y: number } | null {
   const g = document.getElementById("ghost");
   if (!g) return null;
   const r = g.getBoundingClientRect();
-  return { x: r.left, y: r.top };
+  return { x: r.left + scrollX, y: r.top + scrollY };
+}
+
+/** An element's box on the page. */
+function pageRect(el: Element): DOMRect {
+  const r = el.getBoundingClientRect();
+  return new DOMRect(r.left + scrollX, r.top + scrollY, r.width, r.height);
 }
 
 /** Run `fn` every frame until the returned stop is called. */
@@ -158,7 +170,7 @@ async function steps(g: Gestures, p: Parts, s: HeroStrings, field: Field, stops:
   const pill = avail?.querySelector<HTMLElement>(".avail");
   if (avail && pill) {
     g.label(C.fetch);
-    const base = pill.getBoundingClientRect();
+    const base = pageRect(pill);
     const grip = { x: 18, y: base.height / 2 };
     await g.moveTo(10, 10);
     select(p, avail);
@@ -182,7 +194,7 @@ async function steps(g: Gestures, p: Parts, s: HeroStrings, field: Field, stops:
     g.label(C.name);
     select(p, name);
     name.classList.add("typing");
-    const ink = p.ink.getBoundingClientRect();
+    const ink = pageRect(p.ink);
     const setX = (x: number) => name.style.setProperty("--x", `${Math.max(0, Math.min(ink.width + 4, x)).toFixed(1)}px`);
     let reached = 0;
     const stop = everyFrame(() => {
@@ -206,7 +218,7 @@ async function steps(g: Gestures, p: Parts, s: HeroStrings, field: Field, stops:
   if (photo) {
     g.label(C.photo);
     select(p, photo);
-    const f = p.card.getBoundingClientRect();
+    const f = pageRect(p.card);
     const scale = Math.min(0.8, 150 / f.width);
     const tw = f.width * scale;
     const th = f.height * scale;
@@ -249,13 +261,14 @@ async function steps(g: Gestures, p: Parts, s: HeroStrings, field: Field, stops:
   // 4 · The tagline, pulled up out of the chat bar.
   const tag = p.slot("tag");
   const line = tag?.firstElementChild as HTMLElement | null;
-  const dock = document.getElementById("dock")?.getBoundingClientRect();
+  const dockEl = document.getElementById("dock");
+  const dock = dockEl ? pageRect(dockEl) : null;
   if (tag && line) {
-    const base = line.getBoundingClientRect();
+    const base = pageRect(line);
     const grip = { x: 22, y: Math.min(16, base.height / 2) };
     g.label(C.fetch);
     select(p, tag);
-    const from = dock ? { x: dock.left + Math.min(120, dock.width / 4), y: dock.top + 6 } : { x: base.left + grip.x, y: innerHeight - 40 };
+    const from = dock ? { x: dock.left + Math.min(120, dock.width / 4), y: dock.top + 6 } : { x: base.left + grip.x, y: scrollY + innerHeight - 40 };
     await g.moveTo(from.x, from.y);
     const pose = poseOf(line, { x: from.x - base.left - grip.x, y: from.y - base.top - grip.y + 30 });
     line.classList.add("hb-held");
@@ -273,13 +286,13 @@ async function steps(g: Gestures, p: Parts, s: HeroStrings, field: Field, stops:
   const now = p.slot("now");
   const list = now?.firstElementChild as HTMLElement | null;
   if (now && list) {
-    const base = list.getBoundingClientRect();
+    const base = pageRect(list);
     const askew = { x: Math.min(64, base.width * 0.18), y: 14, rot: -2.5 };
     g.label(C.paste);
     select(p, now);
     const pose = poseOf(list, askew);
     list.classList.add("hb-held");
-    field.ripple(base.left + askew.x + base.width / 2, base.top + askew.y + base.height / 2);
+    field.ripple(base.left + askew.x + base.width / 2 - scrollX, base.top + askew.y + base.height / 2 - scrollY);
     const grip = { x: 24, y: base.height / 2 };
     await g.moveTo(base.left + askew.x + grip.x, base.top + askew.y + grip.y);
     g.label(C.align);
@@ -302,7 +315,7 @@ async function steps(g: Gestures, p: Parts, s: HeroStrings, field: Field, stops:
   const cta = p.slot("cta");
   const box = cta?.firstElementChild as HTMLElement | null;
   if (cta && box) {
-    const base = box.getBoundingClientRect();
+    const base = pageRect(box);
     const min = Math.min(40, base.width);
     const setW = (w: number) => {
       const v = Math.max(min, Math.min(base.width, w));
