@@ -1,0 +1,18 @@
+/* Scroll-filled titles (ScrollFill.tsx): an outline that fills with ink in
+   reading order. The fill is the background of an inline span, clipped to the
+   text; with box-decoration-break: slice (the default) its lines are laid end
+   to end, so `--fill` 0..1 runs along every line in turn. Once full, the title
+   is plain coloured text again (marks and selections behave as usual). */
+.fill-title .fill-ink {
+  color: transparent;
+  -webkit-text-stroke: 1px color-mix(in srgb, var(--fill-color, var(--ink)) 38%, transparent);
+  background-image: linear-gradient(var(--fill-color, var(--ink)), var(--fill-color, var(--ink)));
+  background-repeat: no-repeat;
+  background-size: calc(var(--fill, 0) * 100%) 100%;
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-box-decoration-break: slice; box-decoration-break: slice;
+}
+.fill-title.filled .fill-ink { color: var(--fill-color, var(--ink)); background: none; -webkit-text-stroke: 0; }
+@media (prefers-reduced-motion: reduce) {
+  .fill-title .fill-ink { color: var(--fill-color, var(--ink)); background: none; -webkit-text-stroke: 0; }
+}

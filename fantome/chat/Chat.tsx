@@ -11,6 +11,7 @@ import { respond, type Reply } from "./respond";
 import { SPEEDS, getServerSpeed, getSpeed, setSpeed, subscribeSpeed } from "./speed";
 import { suggestions } from "./suggestions";
 
+import { register } from "../ghost/api";
 import { resetMarks } from "../ghost/dom";
 import { Engine } from "../ghost/engine";
 import { GhostLayer } from "../ghost/GhostLayer";
@@ -55,7 +56,7 @@ export function Chat({ locale, content }: { locale: Locale; content: SiteContent
   useEffect(() => {
     const ghost = document.getElementById("ghost");
     const pill = document.getElementById("pill");
-    const trail = document.querySelector<SVGPathElement>("#trail path");
+    const trail = document.querySelector<HTMLCanvasElement>("canvas#trail");
     if (!ghost || !pill || !trail) return;
     const tt = strings(locale);
     // True while the entrance plays: interrupting it is not "taking back".
@@ -72,6 +73,7 @@ export function Chat({ locale, content }: { locale: Locale; content: SiteContent
     });
     e.speed = getSpeed();
     engine.current = e;
+    register(e);
     preloadIntent(locale);
     upgradeWhenIdle(locale);
 
@@ -101,6 +103,7 @@ export function Chat({ locale, content }: { locale: Locale; content: SiteContent
         .finally(() => (intro = false));
     }
     return () => {
+      register(null);
       e.dispose();
       engine.current = null;
     };
@@ -151,7 +154,8 @@ export function Chat({ locale, content }: { locale: Locale; content: SiteContent
       setPhase(2);
       const stage: Stage = {
         say: setSay,
-        trace: (c) => setCrumbs((cs) => [...cs, c]),
+        // The same crumb twice in a row (a menu item, then the tour's own) is said once.
+        trace: (c) => setCrumbs((cs) => (cs[cs.length - 1] === c ? cs : [...cs, c])),
         phase: setPhase,
         routes: t.chat.route,
         projects: content.projects.map((p) => p.key),

@@ -1,6 +1,7 @@
 import { Geist, Geist_Mono } from "next/font/google";
 
 import { Chat } from "./chat/Chat";
+import { Games } from "./games/Games";
 import { strings } from "./i18n";
 import { GALLERY_SIZES, optimized } from "./lib/images";
 import { Contact } from "./ui/Contact";
@@ -10,6 +11,7 @@ import { Method } from "./ui/Method";
 import { PanelHost } from "./ui/PanelHost";
 import { Profile } from "./ui/Profile";
 import { Projects } from "./ui/Projects";
+import { Reveal } from "./ui/Reveal";
 import { Roles } from "./ui/Roles";
 import { Stack } from "./ui/Stack";
 
@@ -21,7 +23,7 @@ const mono = Geist_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: 
 
 /**
  * Fantôme: the portfolio as one calm editorial page. Every section is
- * server-rendered; the client islands are the menu, the project panel and
+ * server-rendered; the client islands are the menu drawer, the scroll reveal, the project panel and
  * gallery, the method animation, copy, the form and the rates.
  * Elements the AI cursor drives carry `data-target` (see README.md).
  */
@@ -42,9 +44,11 @@ export function Fantome({ locale, content }: { locale: Locale; content: SiteCont
           <Roles content={content} t={t} />
           <Projects content={content} t={t} />
           <Stack content={content} t={t} />
+          <Games locale={locale} />
           <Contact locale={locale} content={content} t={t} />
         </main>
         <Footer content={content} />
+        <Reveal />
       </PanelHost>
       {/* Outside PanelHost: the panel's inert never reaches the chat or the cursor. */}
       <Chat locale={locale} content={content} />

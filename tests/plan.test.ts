@@ -6,7 +6,7 @@
  */
 import { describe, expect, test } from "bun:test";
 
-import { NEAR, distance, plan, ref, type Snapshot, type Span, type Step } from "@/fantome/ghost/plan";
+import { MENU_OPEN, NEAR, distance, plan, ref, type Snapshot, type Span, type Step } from "@/fantome/ghost/plan";
 
 const VH = 800;
 const band: Span = { top: 72, bottom: 620 };
@@ -20,6 +20,7 @@ function snap(over: Partial<Snapshot> = {}): Snapshot {
     panel: { open: null, next: null, band: { top: 140, bottom: 620 } },
     roles: {},
     rates: { revealed: false, open: false },
+    menu: { open: false },
     galleryIndex: 0,
     instant: false,
     ...over,
@@ -31,6 +32,8 @@ const ops = (steps: Step[]) =>
   steps
     .filter((s) => s.op !== "route")
     .map((s) => ("ref" in s ? `${s.op} ${s.ref.target}${s.ref.sel ? ` ${s.ref.sel}` : ""}` : s.op === "wait" ? `wait ${s.ms}` : s.op));
+/** Opening the menu drawer, as planned. */
+const OPEN_MENU = ["move menu-toggle", "click menu-toggle", `wait ${MENU_OPEN}`];
 const via = (steps: Step[]) => steps.filter((s) => s.op === "route").map((s) => (s as { via: string }).via);
 
 describe("distance", () => {
@@ -60,16 +63,52 @@ describe("page targets", () => {
     expect(ops(steps)).toEqual(["scroll availability", "move availability"]);
   });
 
-  test("far: through the menu, then a fine scroll, then go", () => {
+  test("far: open the drawer, the section, then a fine scroll, then go", () => {
     const steps = plan(goal, snap({ rects: { availability: at(620 + NEAR * VH + 200) } }));
     expect(via(steps)).toEqual(["menu"]);
     expect(ops(steps)).toEqual([
+      ...OPEN_MENU,
       "move nav-profile",
       "click nav-profile",
+      "close-menu",
       "settle",
       "scroll availability",
       "move availability",
     ]);
+  });
+
+  test("far, the drawer already open: not reopened", () => {
+    const steps = plan(goal, snap({ menu: { open: true }, rects: { availability: at(5000) } }));
+    expect(ops(steps)).toEqual([
+      "move nav-profile",
+      "click nav-profile",
+      "close-menu",
+      "settle",
+      "scroll availability",
+      "move availability",
+    ]);
+  });
+
+  test("the drawer waits for the page's animation, not the cursor's speed", () => {
+    const steps = plan(goal, snap({ rects: { availability: at(5000) } }));
+    expect(steps.find((s) => s.op === "wait")).toEqual({ op: "wait", ms: MENU_OPEN, real: true });
+  });
+
+  test("visible or near with the drawer open: close it, then go direct", () => {
+    expect(ops(plan(goal, snap({ menu: { open: true }, rects: { availability: at(200) } })))).toEqual([
+      "close-menu",
+      "move availability",
+    ]);
+    expect(ops(plan(goal, snap({ menu: { open: true }, rects: { availability: at(620 + VH) } })))).toEqual([
+      "close-menu",
+      "scroll availability",
+      "move availability",
+    ]);
+  });
+
+  test("the games section has its own menu item", () => {
+    const steps = plan({ kind: "page", ref: ref("game-board"), section: "games" }, snap({ rects: { "game-board": at(4000) } }));
+    expect(ops(steps)).toContain("click nav-games");
   });
 
   test("far above counts too", () => {
@@ -105,7 +144,7 @@ describe("project panel", () => {
 
   test("row far away: menu, then the row", () => {
     const steps = plan(goal, snap({ rects: { "project-muscintime": at(5000) } }));
-    expect(ops(steps).slice(0, 3)).toEqual(["move nav-projects", "click nav-projects", "settle"]);
+    expect(ops(steps).slice(0, 7)).toEqual([...OPEN_MENU, "move nav-projects", "click nav-projects", "close-menu", "settle"]);
     expect(ops(steps)).toContain("click project-muscintime");
   });
 
@@ -188,8 +227,10 @@ describe("closed things", () => {
     expect(ops(steps)).toEqual([
       "reveal-rates",
       "settle",
+      ...OPEN_MENU,
       "move nav-contact",
       "click nav-contact",
+      "close-menu",
       "settle",
       "scroll rates-toggle",
       "move rates-toggle",

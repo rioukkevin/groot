@@ -8,7 +8,10 @@
  *    the panel closes it first.
  * 2. On the page: target already in the comfortable band → go straight to it;
  *    within NEAR viewports → roll the wheel, then go; further → the menu, then
- *    fine-scroll, then go. Header items are always on screen.
+ *    fine-scroll, then go. Header items are always on screen. The menu is a
+ *    drawer: open it with its toggle (unless open), wait for it to settle,
+ *    click the section; the click closes it, and `close-menu` makes sure.
+ *    A drawer left open by the visitor is closed before any other route.
  * 3. Inside a closed thing, open it by the shortest visible route:
  *    - project panel: already open on it → stay; open on the project just
  *      before it → "next project"; otherwise close (if open) and click its row,
@@ -24,7 +27,9 @@
  * positions when it runs a step, because a click can move everything after it.
  */
 
-export type SectionId = "profile" | "method" | "roles" | "projects" | "stack" | "contact";
+import { MENU_OPEN_MS } from "../ui/motion";
+
+export type SectionId = "profile" | "method" | "roles" | "projects" | "stack" | "games" | "contact";
 
 /** An element of the DOM contract: `[data-target=target]`, or its first `sel` descendant. */
 export interface Ref {
@@ -67,6 +72,8 @@ export interface Snapshot {
   /** aria-expanded of each role toggle. */
   roles: Record<string, boolean>;
   rates: { revealed: boolean; open: boolean };
+  /** The menu drawer (aria-expanded of its toggle). */
+  menu: { open: boolean };
   /** The image the open panel's gallery shows (0-based). */
   galleryIndex: number;
   /** Reduced motion or instant speed: jump instead of travelling. */
@@ -88,17 +95,23 @@ export type Step =
   /** Wait for what the last action set moving (smooth scroll, panel slide, render). */
   | { op: "settle" }
   | { op: "reveal-rates" }
-  | { op: "wait"; ms: number };
+  /** Close the menu drawer if it is still open (decided when the step runs). */
+  | { op: "close-menu" }
+  /** `real`: the page's own animation, not shortened by the cursor's speed. */
+  | { op: "wait"; ms: number; real?: true };
 
 /** Farther than this many viewports, a person uses the menu. */
 export const NEAR = 1.5;
 /** Pause between two gallery steps, so each image is seen. */
 export const GALLERY_PAUSE = 620;
+/** The menu drawer's slide and stagger: its items are in place after this. */
+export const MENU_OPEN = MENU_OPEN_MS;
 
 export const ref = (target: string, sel?: string): Ref => (sel ? { target, sel } : { target });
 export const refKey = (r: Ref): string => (r.sel ? `${r.target} ${r.sel}` : r.target);
 
 const NAV = (section: SectionId): Ref => ref(`nav-${section}`);
+const MENU_TOGGLE = ref("menu-toggle");
 const PANEL_CLOSE = ref("panel-close");
 const PANEL_NEXT = ref("panel-next");
 const RATES_TOGGLE = ref("rates-toggle");
@@ -128,7 +141,7 @@ export function goalTarget(goal: Goal): string {
 
 /** Every ref the planner may look at for this goal: what the snapshot must measure. */
 export function refsFor(goal: Goal): Ref[] {
-  const common = [PANEL_CLOSE, PANEL_NEXT];
+  const common = [PANEL_CLOSE, PANEL_NEXT, MENU_TOGGLE];
   switch (goal.kind) {
     case "page":
       return [...common, goal.ref, ...(goal.section === "header" ? [] : [NAV(goal.section)])];
@@ -175,10 +188,15 @@ function onPage(target: Ref, section: SectionId | "header", s: Snapshot, rect = 
   if (d === 0) return [{ op: "route", via: "here" }, { op: "move", ref: target }];
   if (d < NEAR * s.viewportHeight) return [{ op: "route", via: "near" }, { op: "scroll", ref: target }, { op: "move", ref: target }];
   const nav = NAV(section);
+  const open: Step[] = s.menu.open
+    ? []
+    : [{ op: "move", ref: MENU_TOGGLE }, { op: "click", ref: MENU_TOGGLE }, { op: "wait", ms: MENU_OPEN, real: true }];
   return [
     { op: "route", via: "menu" },
+    ...open,
     { op: "move", ref: nav },
     { op: "click", ref: nav },
+    { op: "close-menu" },
     { op: "settle" },
     { op: "scroll", ref: target },
     { op: "move", ref: target },
@@ -202,6 +220,13 @@ function inPanel(target: Ref, s: Snapshot, measured: boolean): Step[] {
 }
 
 export function plan(goal: Goal, s: Snapshot): Step[] {
+  const steps = route(goal, s);
+  // A drawer the visitor left open covers the page: closed first, unless the route goes through it.
+  const viaMenu = steps.some((x) => x.op === "click" && x.ref.target.startsWith("nav-"));
+  return s.menu.open && !viaMenu ? [{ op: "close-menu" }, ...steps] : steps;
+}
+
+function route(goal: Goal, s: Snapshot): Step[] {
   switch (goal.kind) {
     case "page":
       return [...closePanel(s), ...onPage(goal.ref, goal.section, s)];

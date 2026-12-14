@@ -1,13 +1,15 @@
-/* The AI cursor (fantome/ghost). Ported from the validated prototype. */
+/* The AI cursor (fantome/ghost). Ported from the validated prototype.
+   Accent: the fill is --ai (lime), outlined dark so it reads on the light page;
+   thin strokes and lines use --accent-text, the accent darkened for the light theme. */
 #ghost { position: fixed; left: 0; top: 0; z-index: 70; pointer-events: none; transform: translate3d(-100px, -100px, 0); will-change: transform; opacity: 0; transition: opacity 0.4s; }
 #ghost.show { opacity: 1; }
 #ghost.idle { opacity: 0.55; }
 #ghost .arrow { display: block; transform-origin: 2px 2px; transition: transform 0.12s; }
-#ghost .arrow path { fill: var(--ai); stroke: var(--bg); stroke-width: 1.6; stroke-linejoin: round; }
+#ghost .arrow path { fill: var(--ai); stroke: var(--on-accent, var(--ai-ink)); stroke-width: 1.6; stroke-linejoin: round; }
 #ghost.down .arrow { transform: scale(0.82); }
-#ghost .finger { display: none; position: absolute; left: -17px; top: -17px; width: 34px; height: 34px; border-radius: 50%; background: var(--mark); border: 2px solid var(--ai); transition: transform 0.12s; }
+#ghost .finger { display: none; position: absolute; left: -17px; top: -17px; width: 34px; height: 34px; border-radius: 50%; background: var(--mark); border: 2px solid var(--accent-text, var(--ai)); transition: transform 0.12s; }
 #ghost.down .finger { transform: scale(0.8); }
-#ghost .pill { position: absolute; left: 20px; top: 24px; background: var(--ai); color: var(--ai-ink); font: 500 13px/1 var(--mono, ui-monospace, monospace); padding: 5px 8px; border-radius: 6px; white-space: nowrap; }
+#ghost .pill { position: absolute; left: 20px; top: 24px; background: color-mix(in srgb, var(--ai) 82%, transparent); -webkit-backdrop-filter: blur(12px) saturate(1.4); backdrop-filter: blur(12px) saturate(1.4); box-shadow: 0 0 0 1px color-mix(in srgb, var(--on-accent, var(--ai-ink)) 18%, transparent); color: var(--on-accent, var(--ai-ink)); font: 500 13px/1 var(--mono, ui-monospace, monospace); padding: 5px 8px; border-radius: 6px; white-space: nowrap; }
 #ghost .pill:empty { display: none; }
 
 /* Touch: a circle instead of an arrow. */
@@ -16,8 +18,8 @@
 #ghost.coarse .pill { left: 22px; top: 18px; }
 
 /* Scrolling: the arrow becomes a little mouse whose wheel rolls the scroll's way. */
-#ghost .mouse { display: none; position: absolute; left: -1px; top: -2px; width: 18px; height: 28px; border: 2px solid var(--ai); border-radius: 10px; background: var(--bg); }
-#ghost .mouse i { position: absolute; left: 50%; top: 5px; width: 2px; height: 6px; margin-left: -1px; border-radius: 2px; background: var(--ai); animation: ghost-wd 0.55s linear infinite; }
+#ghost .mouse { display: none; position: absolute; left: -1px; top: -2px; width: 18px; height: 28px; border: 2px solid var(--accent-text, var(--ai)); border-radius: 10px; background: var(--bg); }
+#ghost .mouse i { position: absolute; left: 50%; top: 5px; width: 2px; height: 6px; margin-left: -1px; border-radius: 2px; background: var(--accent-text, var(--ai)); animation: ghost-wd 0.55s linear infinite; }
 #ghost[data-dir="up"] .mouse i { animation-name: ghost-wu; }
 #ghost.wheel .arrow { display: none; }
 #ghost.wheel .mouse { display: block; }
@@ -25,16 +27,15 @@
 @keyframes ghost-wu { 0% { transform: translateY(8px); opacity: 0; } 30% { opacity: 1; } 100% { transform: translateY(-2px); opacity: 0; } }
 /* On touch the circle stays, and a dot slides the way a finger would. */
 #ghost.coarse.wheel .mouse { display: none; }
-#ghost.coarse .finger::after { content: ""; position: absolute; left: 50%; top: 50%; width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 50%; background: var(--ai); opacity: 0; }
+#ghost.coarse .finger::after { content: ""; position: absolute; left: 50%; top: 50%; width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 50%; background: var(--accent-text, var(--ai)); opacity: 0; }
 #ghost.coarse.wheel .finger::after { animation: ghost-sd 0.6s ease-out infinite; }
 #ghost.coarse.wheel[data-dir="up"] .finger::after { animation-name: ghost-su; }
 @keyframes ghost-sd { 0% { transform: translateY(9px); opacity: 0; } 30% { opacity: 1; } 100% { transform: translateY(-11px); opacity: 0; } }
 @keyframes ghost-su { 0% { transform: translateY(-9px); opacity: 0; } 30% { opacity: 1; } 100% { transform: translateY(11px); opacity: 0; } }
 
-#trail { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 69; pointer-events: none; }
-#trail path { fill: none; stroke: var(--ai); stroke-width: 1.5; stroke-linecap: round; opacity: 0.45; transition: opacity 0.5s; }
-.ripple { position: fixed; z-index: 68; left: 0; top: 0; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%; border: 2px solid var(--ai); pointer-events: none; animation: ghost-rip 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) forwards; }
+/* The trail is painted by trail.ts; `color` is the ink it reads. */
+#trail { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 69; pointer-events: none; color: var(--accent-text, var(--ai)); }
+.ripple { position: fixed; z-index: 68; left: 0; top: 0; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%; border: 2px solid var(--accent-text, var(--ai)); pointer-events: none; animation: ghost-rip 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) forwards; }
 @keyframes ghost-rip { from { transform: var(--p) scale(0.2); opacity: 0.9; } to { transform: var(--p) scale(1.6); opacity: 0; } }
 
-@media (max-width: 560px) { #trail { display: none; } }
 @media (prefers-reduced-motion: reduce) { #trail { display: none; } }

@@ -1,6 +1,6 @@
 import { Resend } from "resend";
 
-import { clean, validate } from "@/lib/contact";
+import { clean, composeEmail, validate } from "@/lib/contact";
 
 export const runtime = "nodejs";
 
@@ -28,7 +28,8 @@ function rateLimited(ip: string): boolean {
 const error = (message: string, status: number) => Response.json({ error: message }, { status });
 
 /**
- * The contact form: validates server-side, then mails Kévin through Resend
+ * The contact form: validates server-side against `lib/contact.ts` (kind,
+ * conditional choices, name, email, message), then mails Kévin through Resend
  * with the visitor as reply-to. `website` is a honeypot a person never fills.
  */
 export async function POST(req: Request) {
@@ -64,8 +65,7 @@ export async function POST(req: Request) {
       from: FROM,
       to: TO,
       replyTo: msg.email,
-      subject: `Portfolio · ${msg.name}`,
-      text: `${msg.message}\n\n--\n${msg.name} <${msg.email}> · ${msg.locale}\nSent from the portfolio.`,
+      ...composeEmail(msg),
     });
     if (refused) {
       console.error("[contact] resend error", refused);

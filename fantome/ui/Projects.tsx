@@ -1,4 +1,5 @@
 import { Peek } from "./Peek";
+import { ScrollFill } from "./ScrollFill";
 
 import { PEEK_SIZES, optimized } from "../lib/images";
 
@@ -14,7 +15,7 @@ export function Projects({ content, t }: { content: SiteContent; t: Strings }) {
   return (
     <section id="projects" data-target="projects">
       <div className="wrap">
-        <h2>{t.h.projects}</h2>
+        <ScrollFill as="h2">{t.h.projects}</ScrollFill>
         <ul className="plist">
           {content.projects.map((p) => (
             <li key={p.key}>

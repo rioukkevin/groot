@@ -1,4 +1,5 @@
 import { Role } from "./Role";
+import { ScrollFill } from "./ScrollFill";
 
 import type { Strings } from "../i18n";
 import type { SiteContent } from "@/content";
@@ -8,14 +9,14 @@ export function Roles({ content, t }: { content: SiteContent; t: Strings }) {
   return (
     <section id="roles" data-target="roles">
       <div className="wrap">
-        <h2>{t.h.roles}</h2>
+        <ScrollFill as="h2">{t.h.roles}</ScrollFill>
         <div className="roles">
           {content.roles.map((r) => (
             <Role key={r.key} role={r} />
           ))}
         </div>
         <div id="education" data-target="education">
-          <h3>{t.h.education}</h3>
+          <ScrollFill as="h3">{t.h.education}</ScrollFill>
           <div className="edu">
             {content.education.map((e) => (
               <div key={e.what}>

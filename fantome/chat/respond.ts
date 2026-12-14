@@ -123,6 +123,8 @@ export function respond(u: Understanding, ctx: RespondCtx): Reply {
       return tour(tours.softSkills(ctx));
     case "get_rates":
       return tour(tours.rates(ctx));
+    case "play_game":
+      return tour(tours.play(ctx, u.game));
     case "language": {
       const wanted = askedLocale(ctx.question) ?? otherLocale(ctx.locale);
       if (wanted === ctx.locale) return line(ctx, say.already);

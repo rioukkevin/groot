@@ -1,5 +1,7 @@
 import Image from "next/image";
 
+import { ScrollFill } from "./ScrollFill";
+
 import { aboutParagraphs, nowLines } from "../lib/profile";
 
 import type { Strings } from "../i18n";
@@ -17,7 +19,7 @@ export function Profile({ content, t }: { content: SiteContent; t: Strings }) {
             <i aria-hidden="true" />
             <span className="t">{P.availability}</span>
           </p>
-          <h1>{P.name}</h1>
+          <ScrollFill as="h1">{P.name}</ScrollFill>
           <p className="tag">{P.tagline}</p>
           <div className="about">
             {aboutParagraphs(content).map((p) => (

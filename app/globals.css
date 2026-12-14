@@ -7,8 +7,11 @@
 @import "tailwindcss/utilities.css" layer(utilities);
 
 /* ── tokens ───────────────────────────────────────────────────────────────
-   Light/dark follow the device. One vivid colour, --ai, is reserved for the
-   AI: its cursor, its highlights, the chat bar while it drives. */
+   Light/dark follow the device. One vivid colour, the acid-lime accent, is
+   reserved for the AI: its cursor, its highlights, the chat bar while it drives.
+   --accent is a FILL (buttons, cursor, chips, active states) with --on-accent
+   text on it; lime on the light background is unreadable (1.2:1), so accent
+   drawn as text, thin lines or strokes on the page uses --accent-text. */
 :root {
   color-scheme: light dark;
   --bg: light-dark(#fbfbf9, #0e0e0d);
@@ -16,9 +19,19 @@
   --mute: light-dark(#6a6a66, #9c9a93);
   --line: light-dark(#e4e2dc, #272725);
   --soft: light-dark(#f2f1ec, #181817);
-  --ai: light-dark(#2340ff, #8193ff);
-  --ai-ink: light-dark(#fff, #0b0d1f);
-  --mark: light-dark(rgb(35 64 255 / 0.16), rgb(129 147 255 / 0.26));
+  --accent: #d4f53c;
+  --on-accent: #1a2000;
+  --accent-text: light-dark(#4a6b00, #d4f53c);
+  --ai: var(--accent);
+  --ai-ink: var(--on-accent);
+  --mark: light-dark(rgb(212 245 60 / 0.55), rgb(212 245 60 / 0.22));
+  /* Anything floating over the page: translucent, and blurs what is under it.
+     Write -webkit-backdrop-filter BEFORE backdrop-filter: the CSS minifier keeps
+     only the last of the two, and Chrome ignores the prefixed one. */
+  --glass: color-mix(in srgb, var(--bg) 72%, transparent);
+  --glass-blur: blur(16px) saturate(1.4);
+  /* One easing and one entrance for everything that appears (see "motion"). */
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
   --hd: 56px;
   --mk: 700ms;
   /* Height of the chat bar; the chat (phase 2) measures and overrides it. */
@@ -57,18 +70,58 @@ img { max-width: 100%; display: block; }
 /* ── header ───────────────────────────────────────────────────────────── */
 #top {
   position: fixed; inset: 0 0 auto; height: var(--hd); z-index: 30;
-  background: color-mix(in srgb, var(--bg) 88%, transparent);
-  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  background: var(--glass);
+  -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
   border-bottom: 1px solid var(--line);
 }
-#top .wrap { height: 100%; display: flex; align-items: center; gap: 16px; }
-.me { font-weight: 600; text-decoration: none; white-space: nowrap; letter-spacing: -0.01em; }
-#menu { display: flex; gap: 4px; margin-inline: auto; overflow-x: auto; scrollbar-width: none; position: relative; }
-#menu::-webkit-scrollbar { display: none; }
-#menu a { flex: none; text-decoration: none; padding: 8px 12px; border-radius: 999px; color: var(--mute); font-size: 15px; transition: color 0.2s, background 0.2s; }
+#top .wrap { height: 100%; display: flex; align-items: center; gap: 14px; }
+#top .wrap > * { animation: rv-down 0.5s var(--ease) backwards; }
+#top .wrap > :nth-child(2) { animation-delay: 60ms; }
+#top .wrap > :nth-child(3) { animation-delay: 120ms; }
+.me { font-weight: 600; text-decoration: none; white-space: nowrap; letter-spacing: -0.01em; overflow: hidden; text-overflow: ellipsis; }
+#lang { margin-left: auto; }
+
+/* The menu toggle: two bars that cross into an X while the drawer is open. */
+.mt { flex: none; display: inline-flex; align-items: center; gap: 10px; min-height: 36px; padding: 7px 14px 7px 12px; border: 1px solid var(--line); border-radius: 999px; background: none; font-size: 14px; transition: background 0.2s, border-color 0.2s; }
+.mt:is(:hover, .ai-hover) { background: var(--soft); }
+.mt[aria-expanded="true"] { border-color: var(--ink); }
+.burger { position: relative; width: 16px; height: 10px; }
+.burger i { position: absolute; left: 0; right: 0; height: 1.5px; border-radius: 2px; background: currentColor; transition: transform 0.32s var(--ease), top 0.32s var(--ease); }
+.burger i:first-child { top: 0; }
+.burger i:last-child { top: 8.5px; }
+.mt[aria-expanded="true"] .burger i { top: 4.25px; }
+.mt[aria-expanded="true"] .burger i:first-child { transform: rotate(45deg); }
+.mt[aria-expanded="true"] .burger i:last-child { transform: rotate(-45deg); }
+
+/* ── menu drawer ──────────────────────────────────────────────────────────
+   Under the header (which keeps the toggle on top), over the page, under the
+   chat bar. Timings match MENU_OPEN_MS / MENU_CLOSE_MS in fantome/ui/motion.ts:
+   open = sheet 320ms, items 40ms + 25ms × i, 260ms each (all settled by 450ms);
+   close = 280ms; MENU_OPEN_MS adds a frame or two of margin. Items keep clear of the header and the chat bar, where the
+   cursor does not reach. */
+#menu-drawer { position: fixed; inset: 0; z-index: 29; visibility: hidden; transition: visibility 0s 0.28s; }
+#menu-drawer.open { visibility: visible; transition: none; }
+.mveil {
+  position: absolute; inset: 0; background: rgb(10 10 10 / 0.18); opacity: 0; transition: opacity 0.28s;
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+}
+#menu-drawer.open .mveil { opacity: 1; transition-duration: 0.32s; }
+.msheet {
+  position: absolute; inset: 0 auto 0 0; width: min(380px, 86vw); overflow-y: auto; overscroll-behavior: contain;
+  padding: calc(var(--hd) + 24px) max(5vw, 16px) calc(var(--dock) + 32px);
+  background: var(--glass); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
+  border-right: 1px solid var(--line); box-shadow: 24px 0 60px rgb(0 0 0 / 0.08);
+  transform: translateX(-100%); transition: transform 0.28s cubic-bezier(0.4, 0, 0.6, 1);
+}
+#menu-drawer.open .msheet { transform: none; transition: transform 0.32s var(--ease); }
+#menu ol { list-style: none; margin: 0; padding: 0; display: grid; }
+#menu li { opacity: 0; transform: translateX(-14px); filter: blur(4px); transition: opacity 0.16s, transform 0.16s, filter 0.16s; }
+#menu-drawer.open #menu li { opacity: 1; transform: none; filter: none; transition: opacity 0.26s var(--ease), transform 0.26s var(--ease), filter 0.26s var(--ease); transition-delay: calc(40ms + var(--i, 0) * 25ms); }
+#menu a { display: flex; align-items: baseline; gap: 14px; padding: 10px 8px; border-radius: 8px; text-decoration: none; font-size: clamp(26px, 3.4vw, 34px); letter-spacing: -0.025em; font-weight: 500; line-height: 1.15; color: var(--mute); transition: color 0.2s, background 0.2s; }
+#menu a .meta { font-size: 12px; letter-spacing: 0; transform: translateY(-0.6em); }
 #menu a:is(:hover, .ai-hover) { color: var(--ink); background: var(--soft); }
 #menu a[aria-current="true"] { color: var(--ink); }
-#menu a[aria-current="true"]::after { content: ""; display: block; height: 1.5px; background: var(--ink); margin-top: 2px; border-radius: 2px; }
+#menu a[aria-current="true"] .meta { color: var(--accent-text); }
 #lang { flex: none; border: 1px solid var(--line); background: none; border-radius: 999px; padding: 7px 14px; min-height: 36px; font-size: 14px; text-decoration: none; display: inline-flex; align-items: center; gap: 4px; }
 #lang:is(:hover, .ai-hover) { background: var(--soft); }
 #lang b { font-weight: 600; }
@@ -85,11 +138,29 @@ h3 { font-size: 22px; letter-spacing: -0.01em; font-weight: 500; margin: 56px 0 
 /* Highlightable text: the cursor marks a .t like a highlighter. */
 .t { border-radius: 3px; padding-inline: 1px; margin-inline: -1px; }
 .t.hl {
-  background-image: linear-gradient(var(--mark), var(--mark)); background-repeat: no-repeat; background-size: 0% 100%;
+  background-image: linear-gradient(var(--mark), var(--mark)), linear-gradient(var(--accent-text), var(--accent-text));
+  background-repeat: no-repeat; background-position: 0 0, 0 100%; background-size: 0% 100%, 0% 2px;
   transition: background-size var(--mk) cubic-bezier(0.55, 0, 0.2, 1);
   -webkit-box-decoration-break: clone; box-decoration-break: clone;
 }
-.t.hl.on { background-size: 100% 100%; }
+.t.hl.on { background-size: 100% 100%, 100% 2px; }
+
+/* ── motion: entrances ────────────────────────────────────────────────────
+   Opacity, a small lift and a blur, never layout: the cursor measures the
+   final geometry. Everything has landed within ~600ms. The hero plays on load
+   (CSS only, so it never waits for JS); the rest is armed by fantome/ui/Reveal
+   (.rv hides a block still off screen, .in plays it, then both are removed). */
+@keyframes rv-in { from { opacity: 0; transform: translate3d(0, 12px, 0); filter: blur(6px); } }
+@keyframes rv-down { from { opacity: 0; transform: translate3d(0, -6px, 0); filter: blur(4px); } }
+.rv:not(.in) { opacity: 0; }
+.rv.in { animation: rv-in 0.34s var(--ease) var(--rv-d, 0ms) backwards; }
+.hero > div > *, .portrait { animation: rv-in 0.42s var(--ease) backwards; }
+.hero > div > :nth-child(2) { animation-delay: 45ms; }
+.hero > div > :nth-child(3) { animation-delay: 90ms; }
+.hero > div > :nth-child(4), .portrait { animation-delay: 135ms; }
+.hero > div > :nth-child(n + 5) { animation-delay: 180ms; }
+/* The name fills in by scroll (ScrollFill): it gets no entrance of its own. */
+.hero .fill-title { animation: none; }
 
 /* ── profile ──────────────────────────────────────────────────────────── */
 #profile { min-height: calc(100svh - var(--hd)); padding-top: clamp(28px, 6vh, 72px); padding-bottom: calc(var(--dock) + 40px); }
@@ -109,43 +180,9 @@ h3 { font-size: 22px; letter-spacing: -0.01em; font-weight: 500; margin: 56px 0 
 .howto { margin-top: 24px; font-size: 15px; color: var(--mute); max-width: 46ch; }
 .howto b { color: var(--ink); font-weight: 500; }
 
-/* ── method: human, need, AI, dev ─────────────────────────────────────── */
+/* ── method: the section itself is styled in fantome/ui/method.css ───── */
 .lede { font-size: clamp(19px, 2vw, 24px); line-height: 1.4; letter-spacing: -0.01em; max-width: 46ch; margin: -12px 0 clamp(36px, 6vw, 72px); }
-.loopviz { position: relative; }
-.stages { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(20px, 3vw, 40px); position: relative; }
-.rail { position: absolute; left: 12.5%; right: 12.5%; top: 9px; height: 2px; background: var(--line); }
-.rail::after { content: ""; position: absolute; inset: 0; background: var(--ai); transform-origin: left; transform: scaleX(0); transition: transform 1.6s cubic-bezier(0.6, 0, 0.2, 1); }
-.loopviz.in .rail::after { transform: none; }
-.rail .dot { position: absolute; top: -6px; left: 0; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; background: var(--ai); box-shadow: 0 0 0 6px var(--mark); opacity: 0; }
-.loopviz.in .rail .dot { animation: travel 9s cubic-bezier(0.6, 0, 0.3, 1) 1.6s infinite; }
-@keyframes travel {
-  0% { left: 0; opacity: 0; } 6% { opacity: 1; }
-  22% { left: 33.33%; } 28% { left: 33.33%; }
-  47% { left: 66.66%; } 53% { left: 66.66%; }
-  72% { left: 100%; opacity: 1; } 80% { left: 100%; opacity: 0; } 100% { left: 100%; opacity: 0; }
-}
-.st { position: relative; padding-top: 44px; text-align: center; }
-.st::before { content: ""; position: absolute; left: 50%; top: 2px; width: 16px; height: 16px; margin-left: -8px; border-radius: 50%; background: var(--bg); border: 2px solid var(--ink); transition: background 0.3s, border-color 0.3s, transform 0.3s; }
-.st:is(:hover, .ai-hover, .lit)::before { background: var(--ai); border-color: var(--ai); transform: scale(1.25); }
-.st .word { display: block; font-size: clamp(30px, 3.6vw, 48px); letter-spacing: -0.035em; font-weight: 500; line-height: 1; }
-.st:is(:hover, .ai-hover, .lit) .word { color: var(--ai); }
-.st h3 { margin: 12px 0 10px; font-size: 17px; font-weight: 500; font-family: var(--mono); color: var(--mute); letter-spacing: 0; }
-.st p { margin: 0 auto; max-width: 34ch; text-align: left; font-size: 15.5px; }
-.st .ex { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; align-items: center; }
-.st .ex button { border: 1px solid var(--line); background: none; border-radius: 999px; padding: 6px 12px; font-size: 14px; min-height: 36px; }
-.st .ex button:is(:hover, .ai-hover) { background: var(--soft); }
-.back { height: clamp(48px, 7vw, 90px); margin-top: 28px; }
-.back svg { width: 100%; height: 100%; display: block; overflow: visible; }
-.back path { fill: none; stroke: var(--ai); stroke-width: 1.5; stroke-dasharray: 4 6; opacity: 0.6; }
-.loopviz.in .back path { animation: flow 1.2s linear infinite; }
-@keyframes flow { to { stroke-dashoffset: -20; } }
 .ret { text-align: center; margin: -10px 0 0; font-size: clamp(18px, 1.8vw, 22px); letter-spacing: -0.01em; }
-@keyframes travelv {
-  0% { top: 0; opacity: 0; } 6% { opacity: 1; }
-  22% { top: 33.33%; } 28% { top: 33.33%; }
-  47% { top: 66.66%; } 53% { top: 66.66%; }
-  72% { top: 100%; opacity: 1; } 80% { top: 100%; opacity: 0; } 100% { top: 100%; opacity: 0; }
-}
 
 /* ── roles ────────────────────────────────────────────────────────────── */
 .roles { display: grid; border-top: 1px solid var(--ink); }
@@ -184,8 +221,16 @@ h3 { font-size: 22px; letter-spacing: -0.01em; font-weight: 500; margin: 56px 0 
 .pr:is(:hover, .ai-hover) .pn { transform: translateX(8px); }
 .pr .pw { color: var(--mute); font-size: 15px; }
 .pr .ps { text-align: right; }
-#peek { position: fixed; z-index: 25; left: 0; top: 0; width: 260px; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 6px; pointer-events: none; opacity: 0; transform: translate3d(-999px, 0, 0) scale(0.92); transition: opacity 0.2s, scale 0.2s; box-shadow: 0 18px 40px rgb(0 0 0 / 0.18); }
-#peek.on { opacity: 1; }
+/* The peek: the whole shot at its own aspect ratio (capped, never cropped) in a glass frame. */
+#peek {
+  position: fixed; z-index: 25; left: 0; top: 0; padding: 6px; border-radius: 10px; pointer-events: none;
+  background: var(--glass); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--line); box-shadow: 0 18px 40px rgb(0 0 0 / 0.18);
+  opacity: 0; scale: 0.94; filter: blur(4px); transform: translate3d(-999px, 0, 0);
+  transition: opacity 0.2s var(--ease), scale 0.25s var(--ease), filter 0.25s var(--ease);
+}
+#peek.on { opacity: 1; scale: 1; filter: none; }
+#peek img { width: auto; height: auto; max-width: 260px; max-height: 200px; border-radius: 6px; background: var(--soft); }
 
 /* ── stack ────────────────────────────────────────────────────────────── */
 .grid2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 80px); }
@@ -193,7 +238,7 @@ h3 { font-size: 22px; letter-spacing: -0.01em; font-weight: 500; margin: 56px 0 
 .rows { display: grid; border-top: 1px solid var(--ink); margin: 0; }
 .rows div { display: grid; grid-template-columns: 8.5em minmax(0, 1fr); gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line); }
 .rows dt { font-family: var(--mono); font-size: 13px; color: var(--mute); padding-top: 3px; }
-.rows .ai-row dt { color: var(--ai); }
+.rows .ai-row dt { color: var(--accent-text); }
 .rows dd { margin: 0; }
 
 /* ── contact ──────────────────────────────────────────────────────────── */
@@ -208,18 +253,12 @@ h3 { font-size: 22px; letter-spacing: -0.01em; font-weight: 500; margin: 56px 0 
 .cgrid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 80px); margin-top: 56px; }
 .cgrid h3 { margin-top: 0; }
 .cvlinks { margin-top: 0; }
-form.msg { display: grid; gap: 14px; }
-form.msg h3 { margin: 0; }
-form.msg label { display: grid; gap: 6px; font-size: 14px; color: var(--mute); }
-form.msg input, form.msg textarea { font-size: 16px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--ink); }
-form.msg textarea { min-height: 120px; resize: vertical; }
-.sent { margin: 0; padding: 14px 16px; border: 1px solid var(--line); border-radius: 8px; background: var(--soft); }
-.sent.err { border-color: var(--ink); }
+/* The contact form's styles live in fantome/ui/contact.css. */
 #rates[hidden] { display: none; }
 #rates { margin-top: 40px; animation: rise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1); }
 #rates summary { cursor: pointer; font-size: 20px; list-style: none; display: flex; gap: 10px; align-items: center; padding: 10px 0; }
 #rates summary::-webkit-details-marker { display: none; }
-#rates summary::before { content: "+"; font-family: var(--mono); color: var(--ai); }
+#rates summary::before { content: "+"; font-family: var(--mono); color: var(--accent-text); }
 #rates[open] summary::before { content: "−"; }
 #rates ul { margin: 8px 0 0; padding-left: 18px; display: grid; gap: 6px; }
 @keyframes rise { from { opacity: 0; transform: translateY(12px); } }
@@ -228,25 +267,49 @@ footer { padding: 40px 0 calc(var(--dock) + 40px); color: var(--mute); font-size
 /* ── project panel ────────────────────────────────────────────────────── */
 #drawer { position: fixed; inset: 0; z-index: 40; display: flex; justify-content: flex-end; visibility: hidden; pointer-events: none; transition: visibility 0s 0.55s; }
 #drawer.open { visibility: visible; pointer-events: auto; transition: none; }
-#drawer .veil { position: absolute; inset: 0; background: rgb(10 10 10 / 0.28); opacity: 0; transition: opacity 0.4s; }
+#drawer .veil {
+  position: absolute; inset: 0; background: rgb(10 10 10 / 0.22); opacity: 0; transition: opacity 0.4s;
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+}
 #drawer.open .veil { opacity: 1; }
 .dw {
   position: relative; width: min(880px, 100%); height: 100%; overflow-y: auto; overscroll-behavior: contain;
   background: var(--bg); border-left: 1px solid var(--line); transform: translateX(102%);
   transition: transform 0.55s cubic-bezier(0.2, 0.8, 0.2, 1);
-  padding: 0 clamp(16px, 4vw, 48px) calc(var(--dock) + 32px);
+  /* No bottom padding: "next project" runs to the bottom edge, under the chat bar. */
+  padding: 0 clamp(16px, 4vw, 48px);
 }
 #drawer.open .dw { transform: none; }
-.dwbar { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: 10px; padding: 14px 0; background: var(--bg); border-bottom: 1px solid var(--line); }
+.dwbar {
+  position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: 10px;
+  margin-inline: calc(-1 * clamp(16px, 4vw, 48px)); padding: 14px clamp(16px, 4vw, 48px);
+  background: var(--glass); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
+  border-bottom: 1px solid var(--line);
+}
 .dwbar .meta { margin-left: auto; }
 .dw h2 { margin: 36px 0 10px; }
-.dw > .meta { margin: 0; }
+.dwc > .meta { margin: 0; }
+/* The sheet's content enters in a stagger, on open and on every project change
+   (PanelHost keys it), after the sheet has started sliding: done by ~600ms. */
+.dwc > :not(.dwbar) { animation: rv-in 0.38s var(--ease) backwards; animation-delay: 60ms; }
+.dwc > :nth-child(3) { animation-delay: 90ms; }
+.dwc > :nth-child(4) { animation-delay: 120ms; }
+.dwc > :nth-child(5) { animation-delay: 150ms; }
+.dwc > :nth-child(6) { animation-delay: 180ms; }
+.dwc > :nth-child(n + 7) { animation-delay: 210ms; }
 .what { font-size: clamp(20px, 2.2vw, 26px); line-height: 1.3; letter-spacing: -0.015em; margin: 18px 0 28px; max-width: 34ch; }
 .gal { margin: 0 calc(-1 * clamp(16px, 4vw, 48px)) 28px; }
 .track { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 0 clamp(16px, 4vw, 48px); scrollbar-width: thin; overscroll-behavior-x: contain; }
 .track:focus-visible { outline-offset: -2px; }
-.track figure { margin: 0; flex: none; height: min(52vh, 440px); scroll-snap-align: center; }
-.track img { height: 100%; width: auto; max-width: none; border-radius: 6px; background: var(--soft); border: 1px solid var(--line); }
+/* Each shot whole, at its own aspect ratio: capped in height and to the visible
+   width of the track, never cropped. */
+.track { align-items: center; }
+.track figure { margin: 0; flex: none; scroll-snap-align: center; }
+.track img {
+  width: auto; height: auto; max-height: min(52vh, 440px);
+  max-width: min(784px, calc(100vw - 2 * clamp(16px, 4vw, 48px)));
+  border-radius: 6px; background: var(--soft); border: 1px solid var(--line);
+}
 .gctl { display: flex; align-items: center; gap: 10px; padding: 12px clamp(16px, 4vw, 48px) 0; }
 .gctl .btn { min-width: 44px; justify-content: center; padding: 10px 14px; }
 .body p { max-width: 64ch; margin: 0 0 14px; }
@@ -254,26 +317,41 @@ footer { padding: 40px 0 calc(var(--dock) + 40px); color: var(--mute); font-size
 .bul { margin: 22px 0; padding-left: 20px; display: grid; gap: 6px; max-width: 64ch; }
 .chips2 { display: flex; flex-wrap: wrap; gap: 6px; margin: 22px 0; }
 .chips2 span { font-size: 13px; font-family: var(--mono); padding: 4px 10px; border: 1px solid var(--line); border-radius: 999px; }
-.dwnext { margin-top: 36px; display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+/* "Next project": full width, from its top-left label down to the bottom edge of
+   the screen, under the floating chat bar. */
+.dwnext {
+  all: unset; box-sizing: border-box; cursor: pointer; display: flex; flex-direction: column; align-items: flex-start; gap: 6px;
+  width: calc(100% + 2 * clamp(16px, 4vw, 48px)); margin: 40px calc(-1 * clamp(16px, 4vw, 48px)) 0;
+  padding: 22px clamp(16px, 4vw, 48px) calc(var(--dock) + max(14px, env(safe-area-inset-bottom)) + 28px);
+  text-align: left; background: var(--accent); color: var(--on-accent);
+  transition: background 0.25s;
+}
+.dwnext:is(:hover, .ai-hover) { background: color-mix(in srgb, var(--accent) 86%, var(--on-accent)); }
+.dwnext:focus-visible { outline: 2px solid var(--ink); outline-offset: -4px; }
+.dwnext .meta { color: inherit; opacity: 0.7; }
+.dwnext .nx-name { font-size: clamp(30px, 4.4vw, 48px); line-height: 1.05; letter-spacing: -0.03em; font-weight: 500; }
+.dwnext .nx-name span { display: inline-block; transition: transform 0.35s var(--ease); }
+.dwnext:is(:hover, .ai-hover) .nx-name span { transform: translateX(8px); }
+.dwnext .nx-what { font-size: 15px; opacity: 0.8; max-width: 52ch; }
 
 /* ── chat bar (PHASE 2 fills data-slot="chat"; this is its frame) ────── */
 #dock {
   position: fixed; z-index: 50; left: 50%; bottom: max(14px, env(safe-area-inset-bottom)); transform: translateX(-50%);
   width: min(780px, calc(100% - 24px));
-  background: color-mix(in srgb, var(--bg) 94%, transparent); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  background: var(--glass); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
   border: 1px solid var(--line); border-radius: 18px;
   box-shadow: 0 20px 50px rgb(0 0 0 / 0.1), 0 2px 6px rgb(0 0 0 / 0.05);
   padding: 12px; transition: border-color 0.3s, box-shadow 0.3s;
 }
-#dock.piloting { border-color: var(--ai); box-shadow: 0 0 0 3px var(--mark), 0 20px 50px rgb(0 0 0 / 0.12); }
+#dock.piloting { border-color: var(--accent-text); box-shadow: 0 0 0 3px var(--mark), 0 20px 50px rgb(0 0 0 / 0.12); }
 .drow { display: flex; align-items: center; gap: 10px; padding: 0 4px 10px; }
 .loop { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--mute); font-family: var(--mono); overflow: hidden; white-space: nowrap; }
 .loop-step { display: contents; }
 .loop span { transition: color 0.3s; }
 .loop i { width: 14px; height: 1px; background: var(--line); flex: none; position: relative; overflow: hidden; }
-.loop i::after { content: ""; position: absolute; inset: 0; background: var(--ai); transform: scaleX(0); transform-origin: left; transition: transform 0.4s; }
+.loop i::after { content: ""; position: absolute; inset: 0; background: var(--accent-text); transform: scaleX(0); transform-origin: left; transition: transform 0.4s; }
 .loop [data-on] { color: var(--ink); }
-.loop [data-now] { color: var(--ai); }
+.loop [data-now] { color: var(--accent-text); }
 .loop i[data-on]::after { transform: none; }
 .ask { display: flex; gap: 8px; margin: 0; }
 .ask .q { flex: 1; font-size: 16px; padding: 12px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); color: var(--ink); min-height: 48px; }
@@ -283,18 +361,6 @@ footer { padding: 40px 0 calc(var(--dock) + 40px); color: var(--mute); font-size
 
 /* ── responsive ───────────────────────────────────────────────────────── */
 @media (max-width: 860px) {
-  .stages { grid-template-columns: minmax(0, 1fr); gap: 36px; padding-left: 36px; }
-  .rail { left: 8px; right: auto; top: 10px; bottom: 10px; width: 2px; height: auto; }
-  .rail::after { transform-origin: top; transform: scaleY(0); }
-  .loopviz.in .rail .dot { animation-name: travelv; }
-  .rail .dot { left: 1px; top: 0; }
-  .st { padding-top: 0; text-align: left; }
-  .st::before { left: -36px; top: 8px; margin-left: 0; }
-  .st p { margin: 0; }
-  .st .ex { justify-content: flex-start; }
-  .back { display: none; }
-  .ret { text-align: left; margin-top: 28px; padding-left: 36px; }
-
   .hero { grid-template-columns: minmax(0, 1fr); gap: 20px; }
   .portrait { order: -1; width: auto; max-width: none; margin: 0; display: flex; align-items: flex-end; gap: 16px; }
   .portrait img { width: 112px; flex: none; aspect-ratio: 1; object-position: 50% 22%; }
@@ -315,13 +381,12 @@ footer { padding: 40px 0 calc(var(--dock) + 40px); color: var(--mute); font-size
   #peek { display: none; }
 }
 @media (max-width: 560px) {
-  .me { display: none; }
-  #menu { margin-inline: 0; }
-  #menu a { padding: 8px 10px; }
+  .mt-l { display: none; }
+  .mt { padding-inline: 11px; }
   .loop { gap: 8px; }
   .loop i { display: none; }
   #dock { border-radius: 16px; padding: 10px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { transition-duration: 0s !important; animation-duration: 0s !important; }
+  *, *::before, *::after { transition-duration: 0s !important; transition-delay: 0s !important; animation-duration: 0s !important; animation-delay: 0s !important; }
 }

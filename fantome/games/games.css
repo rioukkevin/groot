@@ -1,0 +1,142 @@
+/* Mini-games (fantome/games). Scoped to #games; the page's tokens only.
+   The AI's colour is the accent: --g-ai for strokes and text (readable on
+   the page in both themes), --g-ai-fill for filled pieces. */
+#games {
+  --g-ai: var(--accent-text, var(--ai));
+  --g-ai-fill: var(--accent, var(--ai));
+  --g-ease: var(--ease, cubic-bezier(0.2, 0.8, 0.2, 1));
+}
+
+/* ── controls: game tabs and level, segmented ────────────────────────── */
+#games .gbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; margin-bottom: clamp(28px, 4vw, 44px); }
+#games .seg { display: inline-flex; align-items: center; gap: 2px; padding: 3px; margin: 0; border: 1px solid var(--line); border-radius: 999px; background: var(--bg); max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+#games .seg::-webkit-scrollbar { display: none; }
+#games .seg button,
+#games .seg label span {
+  display: inline-flex; align-items: center; flex: none; min-height: 36px; padding: 0 14px; border: 0; border-radius: 999px;
+  background: none; color: var(--mute); font-size: 15px; white-space: nowrap; cursor: pointer; transition: color 0.2s, background 0.2s;
+}
+#games .seg button:is(:hover, .ai-hover),
+#games .seg label:hover span { color: var(--ink); background: var(--soft); }
+#games .seg button[aria-selected="true"],
+#games .seg input:checked + span { color: var(--bg); background: var(--ink); }
+#games .seg button:focus-visible { outline-offset: 1px; }
+#games .level legend { float: left; padding: 0 8px 0 11px; }
+#games .level label { position: relative; display: inline-flex; }
+#games .level input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+#games .level input:focus-visible + span { outline: 2px solid var(--ink); outline-offset: 1px; }
+
+/* ── stage: board on the left, score and turn on the right ───────────── */
+#games .gpanel { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 19rem); gap: clamp(28px, 5vw, 80px); align-items: start; }
+#games .gpanel[hidden] { display: none; }
+#games .gplay { position: relative; display: flex; justify-content: center; padding-block: clamp(24px, 4vw, 44px); border-top: 1px solid var(--ink); }
+#games [aria-disabled="true"] { cursor: default; }
+#games .gplay.ai-turn [aria-disabled="true"] { cursor: progress; }
+
+#games .gside { display: grid; gap: 14px; align-content: start; }
+#games .gscore { display: flex; gap: 32px; margin: 0; padding-top: 14px; border-top: 1px solid var(--ink); }
+#games .gscore dt { font-family: var(--mono); font-size: 13px; color: var(--mute); }
+#games .gscore dd { margin: 0; font-size: clamp(44px, 5vw, 64px); line-height: 1; letter-spacing: -0.04em; font-weight: 500; font-variant-numeric: tabular-nums; animation: g-bump 0.5s var(--g-ease); }
+#games .gscore .ai dd { color: var(--g-ai); }
+#games .gstatus { display: flex; align-items: center; gap: 10px; margin: 6px 0 0; font-size: 18px; letter-spacing: -0.01em; min-height: 1.6em; }
+#games .gstatus i { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--ink); box-shadow: 0 0 0 4px var(--soft); }
+#games .gstatus.ai i { background: var(--g-ai-fill); box-shadow: 0 0 0 1px var(--g-ai), 0 0 0 5px var(--mark); animation: g-pulse 1.1s ease-in-out infinite; }
+#games .gstatus.over i { background: var(--mute); }
+#games .gstarter { margin: -8px 0 4px; }
+#games .grule { margin: 0; font-size: 15.5px; max-width: 42ch; }
+#games .gside .meta { margin: 0; }
+#games .gside .btn { justify-self: start; margin-top: 6px; }
+
+/* End of a game: a blurred veil over the board, once the winning line is drawn. */
+#games .gover {
+  position: absolute; inset: 0; z-index: 2; display: grid; place-content: center; justify-items: center; gap: 16px;
+  background: color-mix(in srgb, var(--bg) 58%, transparent); -webkit-backdrop-filter: blur(5px) saturate(1.4); backdrop-filter: blur(5px) saturate(1.4);
+  opacity: 0; animation: g-fade 0.5s var(--g-ease) 1s forwards;
+}
+#games .gover p { margin: 0; font-size: clamp(28px, 3.4vw, 40px); line-height: 1.05; letter-spacing: -0.03em; font-weight: 500; }
+#games .gover.ai p { color: var(--g-ai); }
+
+/* ── tic-tac-toe ─────────────────────────────────────────────────────── */
+#games .ttt { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(3, minmax(0, 1fr)); width: min(100%, 340px, 40svh); aspect-ratio: 1; }
+#games .ttt .cell { all: unset; box-sizing: border-box; display: grid; place-items: center; cursor: pointer; border-color: var(--ink); border-style: solid; border-width: 0; transition: background 0.2s; }
+#games .ttt .cell:nth-child(3n + 1), #games .ttt .cell:nth-child(3n + 2) { border-right-width: 1px; }
+#games .ttt .cell:nth-child(-n + 6) { border-bottom-width: 1px; }
+#games .ttt .cell:not([aria-disabled="true"]):hover { background: var(--soft); }
+#games .ttt .cell.ai-hover { background: var(--mark); }
+#games .ttt .cell:focus-visible { outline: 2px solid var(--ink); outline-offset: -5px; border-radius: 0; }
+#games .mk { width: 64%; height: 64%; overflow: visible; }
+#games .mk :is(circle, path) { fill: none; stroke-width: 7; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; animation: g-draw 0.38s cubic-bezier(0.6, 0, 0.2, 1) forwards; }
+#games .cell.you .mk :is(circle, path) { stroke: var(--ink); }
+#games .cell.ai .mk :is(circle, path) { stroke: var(--g-ai); }
+
+/* Winning line (tic-tac-toe and connect four). */
+#games .winline { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+#games .winline line { stroke-width: 6px; vector-effect: non-scaling-stroke; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; animation: g-draw 0.6s cubic-bezier(0.6, 0, 0.2, 1) 0.25s forwards; }
+#games .winline.you line { stroke: var(--ink); }
+#games .winline.ai line { stroke: var(--g-ai); }
+
+/* ── connect four ────────────────────────────────────────────────────── */
+#games .c4 {
+  --g: clamp(4px, 1.2vw, 8px);
+  position: relative; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: var(--g);
+  width: min(100%, 460px, 54svh); padding: var(--g); border: 1px solid var(--line); border-radius: 14px; background: var(--soft);
+}
+#games .c4 .winline { inset: var(--g); width: calc(100% - 2 * var(--g)); height: calc(100% - 2 * var(--g)); }
+#games .c4 .col { all: unset; box-sizing: border-box; display: grid; gap: var(--g); cursor: pointer; border-radius: 999px; transition: background 0.2s; }
+#games .c4 .col:not([aria-disabled="true"]):hover { background: color-mix(in srgb, var(--ink) 6%, transparent); }
+#games .c4 .col.ai-hover { background: var(--mark); }
+#games .c4 .col:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+#games .c4 .slot { position: relative; aspect-ratio: 1; border-radius: 50%; background: var(--bg); box-shadow: inset 0 0 0 1px var(--line), inset 0 1px 3px rgb(0 0 0 / 0.1); }
+#games .c4 .col:not([aria-disabled="true"]):is(:hover, :focus-visible) .next { box-shadow: inset 0 0 0 2px var(--ink); }
+#games .c4 .col.ai-hover .next { box-shadow: inset 0 0 0 2px var(--g-ai); }
+#games .c4 .piece { position: absolute; inset: 0; border-radius: 50%; animation: g-drop calc(280ms + var(--r) * 50ms) both; }
+#games .c4 .piece.you { background: var(--ink); }
+#games .c4 .piece.ai { background: var(--g-ai-fill); box-shadow: inset 0 0 0 1.5px var(--g-ai); }
+#games .c4 .piece.win::after { content: ""; position: absolute; inset: 32%; border-radius: 50%; background: var(--bg); animation: g-fade 0.3s 0.5s both; }
+
+/* ── nim ─────────────────────────────────────────────────────────────── */
+#games .nim { display: grid; gap: clamp(10px, 2vw, 18px); justify-items: center; width: 100%; }
+#games .nrow { display: flex; justify-content: center; gap: clamp(6px, 2.2vw, 16px); }
+#games .nim .m { all: unset; box-sizing: border-box; position: relative; display: block; width: 24px; height: 66px; cursor: pointer; border-radius: 6px; transition: transform 0.22s var(--g-ease); }
+#games .nim .m::before { content: ""; position: absolute; left: 50%; bottom: 4px; width: 4px; height: 48px; margin-left: -2px; border-radius: 2px; background: var(--mute); transition: background 0.2s; }
+#games .nim .m::after { content: ""; position: absolute; left: 50%; top: 6px; width: 10px; height: 13px; margin-left: -5px; border-radius: 50% 50% 45% 45%; background: var(--ink); transition: background 0.2s; }
+/* A match takes every match to its right: lift the whole group. */
+#games .nim .m:not([aria-disabled="true"]):is(:hover, :focus-visible),
+#games .nim .m:not([aria-disabled="true"]):is(:hover, :focus-visible) ~ .m:not(.gone) { transform: translateY(-8px); }
+#games .nim .m:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+#games .nim .m.ai-hover, #games .nim .m.ai-hover ~ .m:not(.gone) { transform: translateY(-8px); }
+#games .nim .m.ai-hover::after, #games .nim .m.ai-hover ~ .m:not(.gone)::after { background: var(--g-ai); }
+#games .nim .m.ai-hover::before, #games .nim .m.ai-hover ~ .m:not(.gone)::before { background: var(--g-ai); }
+#games .nim .m.gone { pointer-events: none; animation: g-away 0.55s cubic-bezier(0.5, 0, 0.6, 1) forwards; }
+#games .nim .m.gone.ai::before, #games .nim .m.gone.ai::after { background: var(--g-ai); }
+
+/* ── motion ──────────────────────────────────────────────────────────── */
+@keyframes g-draw { to { stroke-dashoffset: 0; } }
+@keyframes g-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes g-bump { from { transform: translateY(6px); opacity: 0.2; } }
+@keyframes g-pulse { 50% { transform: scale(0.7); } }
+@keyframes g-away { 0% { opacity: 1; } 100% { opacity: 0; transform: translateY(-22px) rotate(14deg); } }
+/* From one slot above the board down to its row, with a small bounce. */
+@keyframes g-drop {
+  0% { transform: translateY(calc(-1 * (var(--r) + 1) * (100% + var(--g)))); animation-timing-function: cubic-bezier(0.55, 0, 1, 0.45); }
+  74% { transform: translateY(0); animation-timing-function: cubic-bezier(0, 0.55, 0.45, 1); }
+  86% { transform: translateY(-9%); animation-timing-function: cubic-bezier(0.55, 0, 1, 0.45); }
+  100% { transform: translateY(0); }
+}
+
+/* ── responsive ──────────────────────────────────────────────────────── */
+@media (max-width: 860px) {
+  /* One column; score and whose turn come above the board, the rule below. */
+  #games .gpanel { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  #games .gside { display: contents; }
+  #games .gscore { order: -3; }
+  #games .gstatus { order: -2; margin: 0; }
+  #games .gplay { order: -1; border-top: 0; padding-block: 10px 18px; }
+  #games .gstarter { margin: 0; }
+}
+@media (max-width: 560px) {
+  #games .gbar { flex-direction: column; align-items: stretch; }
+  #games .seg { align-self: flex-start; }
+  #games .level legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  #games .seg button, #games .seg label span { padding: 0 12px; }
+}

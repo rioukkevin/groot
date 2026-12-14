@@ -56,6 +56,9 @@ const GOLDEN: [Locale, string, string][] = [
   ["fr", "quelles technos maîtrises-tu ?", "stack"],
   ["fr", "quels sont tes tarifs ?", "rates"],
   ["fr", "in english please", "lang-toggle"],
+  ["fr", "on peut jouer ?", "games-tab-tictactoe"],
+  ["fr", "on peut jouer au morpion ?", "games-tab-tictactoe"],
+  ["fr", "une partie de puissance 4 ?", "games-tab-connect4"],
   ["en", "Who is Kévin?", "profile"],
   ["en", "Is he available?", "availability"],
   ["en", "What's his approach?", "method-stage-0"],
@@ -71,6 +74,9 @@ const GOLDEN: [Locale, string, string][] = [
   ["en", "his soft skills", "soft-skills"],
   ["en", "what are your rates?", "rates"],
   ["en", "en français", "lang-toggle"],
+  ["en", "can we play a game?", "games-tab-tictactoe"],
+  ["en", "let's play connect four", "games-tab-connect4"],
+  ["en", "a game of nim?", "games-tab-nim"],
 ];
 
 /** Replies that must stay a line: the cursor never moves. */

@@ -9,12 +9,15 @@
  *   scroll direction (on touch: the circle shows a dot sliding the same way).
  * - Humans always win: Esc, wheel, touch, a key or a click outside the chat
  *   cancels the run, which then parks above the chat bar.
+ * - A tapering trail follows the motion (trail.ts).
  * - Reduced motion or instant speed: no travel, no trail, no ripple.
+ * - Other modules drive it through api.ts, never through this class.
  *
  * Client only; create it in an effect and `dispose()` it in the cleanup.
  */
 import { bandOf, isChrome, scrollerOf } from "./dom";
 import { distance } from "./plan";
+import { Trail } from "./trail";
 
 export class Cancelled extends Error {}
 
@@ -33,9 +36,18 @@ export interface Hooks {
   onEnd(byUser: boolean): void;
 }
 
+export interface RunOptions {
+  /** No pilot banner and no "you took back" line: the chat's hooks are not called. */
+  quiet?: boolean;
+  /** Fly back above the chat bar when done (default). False: rest, dimmed, where it is. */
+  park?: boolean;
+}
+
 interface Run {
   cancelled: boolean;
   parking: boolean;
+  quiet: boolean;
+  park: boolean;
 }
 
 const inOut = (p: number) => (p < 0.5 ? 4 * p * p * p : 1 - (-2 * p + 2) ** 3 / 2);
@@ -54,8 +66,8 @@ export class Engine {
   speed = 1;
   private run: Run | null = null;
   private pos = { x: -100, y: -100 };
-  private trailLen = 0;
-  private trailFade: ReturnType<typeof setTimeout> | undefined;
+  private trail: Trail;
+  private subs = new Set<() => void>();
   private reduce = matchMedia("(prefers-reduced-motion: reduce)");
   private coarse = matchMedia("(pointer: coarse)");
   private off: (() => void)[] = [];
@@ -63,11 +75,16 @@ export class Engine {
   constructor(
     private ghost: HTMLElement,
     private pill: HTMLElement,
-    private trail: SVGPathElement,
+    trailCanvas: HTMLCanvasElement,
     private labels: Labels,
     private hooks: Hooks,
   ) {
-    const setCoarse = () => ghost.classList.toggle("coarse", this.coarse.matches);
+    this.trail = new Trail(trailCanvas);
+    const setCoarse = () => {
+      ghost.classList.toggle("coarse", this.coarse.matches);
+      // The circle is a fingertip: a wider trail than the arrow's.
+      this.trail.width = this.coarse.matches ? 3 : 1.5;
+    };
     setCoarse();
     this.listen(this.coarse, "change", setCoarse);
 
@@ -93,7 +110,7 @@ export class Engine {
       if (NAV_KEYS.has(k.key) && !inField) takeBack(k);
     }, true);
     this.listen(window, "resize", () => {
-      if (!this.run) this.place(this.parkPoint());
+      if (!this.run) this.teleport(this.parkPoint());
     });
   }
 
@@ -106,7 +123,18 @@ export class Engine {
     this.cancel(false);
     this.off.forEach((f) => f());
     this.off = [];
-    clearTimeout(this.trailFade);
+    this.trail.dispose();
+    this.subs.clear();
+  }
+
+  /** Called whenever `busy` may have changed. Returns the unsubscribe. */
+  subscribe(fn: () => void): () => void {
+    this.subs.add(fn);
+    return () => this.subs.delete(fn);
+  }
+
+  private changed() {
+    this.subs.forEach((f) => f());
   }
 
   get busy(): boolean {
@@ -121,20 +149,35 @@ export class Engine {
     return this.instant ? 0 : ms / this.speed;
   }
 
-  private place({ x, y }: { x: number; y: number }) {
+  /** Moves the cursor; the trail follows unless it is a jump. */
+  private place({ x, y }: { x: number; y: number }, trace = true) {
+    const from = this.pos;
     this.pos = { x, y };
     this.ghost.style.transform = `translate3d(${x}px,${y}px,0)`;
+    if (!trace || this.instant || from.x < 0) this.trail.clear();
+    // The head sits on the arrow's tip, or the circle's centre on touch.
+    else this.trail.push(this.coarse.matches ? x : x + 2, this.coarse.matches ? y : y + 2);
+  }
+
+  private teleport(p: { x: number; y: number }) {
+    this.place(p, false);
   }
 
   /** Runs a choreography. Resolves true when it finished, false when cancelled. */
-  async start(fn: (g: Gestures) => Promise<void>): Promise<boolean> {
-    if (this.run) this.run.cancelled = true; // a new question replaces the old tour silently
-    const r: Run = { cancelled: false, parking: false };
+  async start(fn: (g: Gestures) => Promise<void>, opts: RunOptions = {}): Promise<boolean> {
+    const prev = this.run;
+    if (prev) {
+      prev.cancelled = true; // a new question replaces the old tour silently
+      // A quiet run taking over a chat tour: the chat still has to hear the tour is over.
+      if (!prev.quiet && opts.quiet) this.hooks.onEnd(false);
+    }
+    const r: Run = { cancelled: false, parking: false, quiet: !!opts.quiet, park: opts.park !== false };
     this.run = r;
     this.clearHover();
     this.ghost.classList.add("show");
     this.ghost.classList.remove("idle");
-    this.hooks.onStart();
+    if (!r.quiet) this.hooks.onStart();
+    this.changed();
     try {
       await fn(new Gestures(this, r));
       return true;
@@ -144,7 +187,7 @@ export class Engine {
     } finally {
       if (this.run === r) {
         this.run = null;
-        this.end(false);
+        this.end(r, false);
       }
     }
   }
@@ -155,15 +198,23 @@ export class Engine {
     if (!r) return;
     r.cancelled = true;
     this.run = null;
-    if (!r.parking) this.end(byUser);
+    if (!r.parking) this.end(r, byUser);
+    else this.changed();
   }
 
-  private end(byUser: boolean) {
+  private end(r: Run, byUser: boolean) {
     this.ghost.classList.remove("down", "wheel");
     this.clearHover();
-    this.fadeTrail();
-    this.hooks.onEnd(byUser);
-    void this.park();
+    if (!r.quiet) this.hooks.onEnd(byUser);
+    if (r.park) void this.park();
+    else this.rest();
+    this.changed();
+  }
+
+  /** Dimmed where it is: the controls are the visitor's. */
+  private rest() {
+    this.pill.textContent = this.labels.idle;
+    this.ghost.classList.add("show", "idle");
   }
 
   private clearHover() {
@@ -177,14 +228,14 @@ export class Engine {
 
   /** Rests above the chat bar, dimmed: the controls are the visitor's. */
   async park() {
-    this.pill.textContent = this.labels.idle;
-    this.ghost.classList.add("show", "idle");
+    if (this.busy) return;
+    this.rest();
     const p = this.parkPoint();
     if (this.instant || this.pos.x < 0) {
-      this.place(p);
+      this.teleport(p);
       return;
     }
-    const r: Run = { cancelled: false, parking: true };
+    const r: Run = { cancelled: false, parking: true, quiet: true, park: false };
     this.run = r;
     try {
       await new Gestures(this, r).moveTo(p.x, p.y);
@@ -216,8 +267,8 @@ export class Engine {
   }
 
   /** @internal */
-  sleep(ms: number, ok: () => boolean): Promise<void> {
-    const d = this.dur(ms);
+  sleep(ms: number, ok: () => boolean, real = false): Promise<void> {
+    const d = real ? ms : this.dur(ms);
     return new Promise((res, rej) => setTimeout(() => (ok() ? res() : rej(new Cancelled())), d));
   }
 
@@ -252,34 +303,14 @@ export class Engine {
     return this.pos;
   }
 
-  /** @internal */
+  /** @internal Glide step: the trail follows. */
   setAt(p: { x: number; y: number }) {
     this.place(p);
   }
 
-  /** @internal */
-  drawTrail(d: string) {
-    if (this.instant) return;
-    clearTimeout(this.trailFade);
-    this.trail.style.transition = "none";
-    this.trail.style.opacity = "";
-    this.trail.setAttribute("d", d);
-    this.trailLen = this.trail.getTotalLength();
-    this.trail.style.strokeDasharray = `${this.trailLen}`;
-    this.trail.style.strokeDashoffset = `${this.trailLen}`;
-  }
-
-  /** @internal */
-  traceTrail(e: number) {
-    if (this.trailLen) this.trail.style.strokeDashoffset = `${this.trailLen * (1 - e)}`;
-  }
-
-  /** @internal */
-  fadeTrail() {
-    this.trail.style.transition = "";
-    this.trail.style.opacity = "0";
-    this.trailLen = 0;
-    this.trailFade = setTimeout(() => this.trail.setAttribute("d", ""), 600);
+  /** @internal Jump: no trail. */
+  jumpTo(p: { x: number; y: number }) {
+    this.teleport(p);
   }
 
   /** @internal */
@@ -320,6 +351,11 @@ export class Gestures {
     await this.e.sleep(ms, this.ok);
   }
 
+  /** Wait for the page's own animation: the cursor's speed does not shorten it. */
+  async pause(ms: number) {
+    await this.e.sleep(ms, this.ok, true);
+  }
+
   /** Glide to a point along a wrist-like curve that slows before the target. */
   async moveTo(x: number, y: number) {
     this.check();
@@ -329,7 +365,7 @@ export class Gestures {
     const d = Math.hypot(dx, dy);
     if (d < 2) return;
     if (this.e.instant || x0 < 0) {
-      this.e.setAt({ x, y });
+      this.e.jumpTo({ x, y });
       return;
     }
     const T = (360 + 150 * Math.log2(1 + d / 50)) / this.e.speed;
@@ -343,7 +379,6 @@ export class Gestures {
     const ov = Math.min(9, d * 0.025);
     const tx = x + (dx / d) * ov;
     const ty = y + (dy / d) * ov;
-    this.e.drawTrail(`M${x0},${y0} C${c1.x},${c1.y} ${c2.x},${c2.y} ${tx},${ty}`);
     const wob = Math.random() * 6;
     await this.e.tween(
       T,
@@ -351,7 +386,6 @@ export class Gestures {
         const k = reach(p);
         const j = Math.sin(p * Math.PI) * Math.sin(p * 13 + wob) * 1.4;
         this.e.setAt({ x: bez(k, x0, c1.x, c2.x, tx) + nx * j, y: bez(k, y0, c1.y, c2.y, ty) + ny * j });
-        this.e.traceTrail(k);
       },
       this.ok,
     );
@@ -363,7 +397,6 @@ export class Gestures {
       },
       this.ok,
     );
-    this.e.fadeTrail();
   }
 
   /** A human point on the element: near its left, inside its visible part. */
@@ -446,7 +479,7 @@ export class Gestures {
         else window.scrollTo(0, y);
       }
     }
-    this.e.setAt(this.pointOn(el));
+    this.e.jumpTo(this.pointOn(el));
   }
 
   async hover(el: Element, ms = 380) {

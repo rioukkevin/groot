@@ -4,10 +4,11 @@
  * (say, trace, phase). Client only.
  */
 import { find, textOf } from "./dom";
-import { plan, type Goal, type Ref, type Step } from "./plan";
-import { snapshot } from "./snapshot";
+import { plan, ref, type Goal, type Ref, type Step } from "./plan";
+import { menuOpen, snapshot } from "./snapshot";
 
 import { REVEAL_RATES_EVENT } from "../events";
+import { MENU_CLOSE_MS } from "../ui/motion";
 
 import type { Gestures } from "./engine";
 import type { Script } from "./tours";
@@ -27,7 +28,8 @@ async function step(g: Gestures, s: Step, stage: Stage, quiet: boolean) {
     if (!quiet && (s.via === "here" || s.via === "near")) stage.trace(stage.routes[s.via]);
     return;
   }
-  if (s.op === "wait") return g.wait(s.ms);
+  if (s.op === "wait") return s.real ? g.pause(s.ms) : g.wait(s.ms);
+  if (s.op === "close-menu") return closeMenu(g);
   if (s.op === "settle") return g.settle();
   if (s.op === "reveal-rates") {
     window.dispatchEvent(new Event(REVEAL_RATES_EVENT));
@@ -38,16 +40,36 @@ async function step(g: Gestures, s: Step, stage: Stage, quiet: boolean) {
   if (s.op === "move") return g.move(el);
   if (s.op === "scroll") return g.scroll(el);
   if (s.op === "jump") return g.jump(el);
-  if (s.ref.target.startsWith("nav-")) stage.trace(el.textContent ?? "");
+  // The drawer numbers its items ("07Contact"): the crumb keeps the name.
+  if (s.ref.target.startsWith("nav-")) stage.trace((el.textContent ?? "").replace(/^\d+\s*/, ""));
   return g.click(el);
+}
+
+/** The drawer is still open (the click did not close it, or the visitor opened it): close it with its toggle. */
+async function closeMenu(g: Gestures) {
+  const toggle = find(ref("menu-toggle"));
+  if (!toggle || !menuOpen()) return;
+  await g.move(toggle);
+  await g.click(toggle);
+  await g.pause(MENU_CLOSE_MS);
 }
 
 /** Plan the route to a goal from the page as it is now, and walk it. `quiet`: no route caption. */
 export async function reach(g: Gestures, goal: Goal, stage: Stage, quiet = false) {
+  // A section this page does not have (yet): skip it rather than open the menu for nothing.
+  if (goal.kind === "page" && !find(ref(goal.ref.target))) return;
   const steps = plan(goal, snapshot(goal, { instant: g.instant, projects: stage.projects }));
-  for (const s of steps) {
-    g.check();
-    await step(g, s, stage, quiet);
+  let opened = false;
+  try {
+    for (const s of steps) {
+      g.check();
+      await step(g, s, stage, quiet);
+      if (s.op === "click" && s.ref.target === "menu-toggle") opened = true;
+    }
+  } catch (e) {
+    // Taken back mid-route: a drawer the cursor opened would leave the page locked.
+    if (opened && menuOpen()) find(ref("menu-toggle"))?.click();
+    throw e;
   }
 }
 

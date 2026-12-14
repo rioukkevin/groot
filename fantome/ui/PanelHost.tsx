@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 
 import { Gallery } from "./Gallery";
-import { prefersReducedMotion } from "./motion";
+import { lockScroll, prefersReducedMotion } from "./motion";
 import { ProjectPanel } from "./ProjectPanel";
 
 import type { PanelProject } from "./ProjectPanel";
@@ -28,6 +28,8 @@ export function PanelHost({
   const [openKey, setOpenKey] = useState<string | null>(null);
   // The last project shown stays rendered while the panel slides out.
   const [shownKey, setShownKey] = useState<string | null>(null);
+  // Bumped on every open, so the content re-runs its entrance even for the same project.
+  const [entrance, setEntrance] = useState(0);
   const opener = useRef<HTMLElement | null>(null);
   const sheet = useRef<HTMLElement>(null);
 
@@ -35,6 +37,7 @@ export function PanelHost({
     if (from?.closest("#drawer") == null) opener.current = from;
     setOpenKey(key);
     setShownKey(key);
+    setEntrance((n) => n + 1);
   }, []);
 
   const close = useCallback(() => setOpenKey(null), []);
@@ -73,8 +76,7 @@ export function PanelHost({
   // Open: lock the page, reset the sheet, focus "close". Esc closes.
   useEffect(() => {
     if (!openKey) return;
-    const root = document.documentElement;
-    root.style.overflow = "hidden";
+    const unlock = lockScroll();
     sheet.current?.scrollTo({ top: 0 });
     sheet.current?.querySelector<HTMLElement>("[data-target=panel-close]")?.focus({ preventScroll: true });
     const onKey = (e: KeyboardEvent) => {
@@ -82,7 +84,7 @@ export function PanelHost({
     };
     document.addEventListener("keydown", onKey);
     return () => {
-      root.style.overflow = "";
+      unlock();
       document.removeEventListener("keydown", onKey);
     };
   }, [openKey, close]);
@@ -109,6 +111,7 @@ export function PanelHost({
         >
           {shown && next && (
             <ProjectPanel
+              key={`${shown.key}-${entrance}`}
               locale={locale}
               project={shown}
               position={`${index + 1} / ${projects.length}`}

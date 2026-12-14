@@ -55,8 +55,9 @@ export function ProjectPanel({
   const t = strings(locale);
   const meta = [p.year === "—" ? "" : p.year, p.status].filter(Boolean).join(" · ");
 
+  // Keyed by project in PanelHost, so a new project re-runs the staggered entrance (.dwc in globals.css).
   return (
-    <>
+    <div className="dwc">
       <div className="dwbar">
         <button className="btn" type="button" data-target="panel-close" onClick={onClose}>
           ← {t.close}
@@ -105,11 +106,14 @@ export function ProjectPanel({
           )}
         </div>
       )}
-      <div className="dwnext">
-        <button className="btn" type="button" data-project={next.key} data-target="panel-next">
-          {t.nextProject} : {next.name} →
-        </button>
-      </div>
-    </>
+      {/* Full width, down to the bottom of the screen, under the chat bar; label top-left. */}
+      <button className="dwnext" type="button" data-project={next.key} data-target="panel-next">
+        <span className="meta">{t.nextProject}</span>
+        <span className="nx-name">
+          {next.name} <span aria-hidden="true">→</span>
+        </span>
+        <span className="nx-what">{next.what}</span>
+      </button>
+    </div>
   );
 }

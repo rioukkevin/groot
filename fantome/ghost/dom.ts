@@ -17,8 +17,8 @@ export const textOf = (el: HTMLElement): HTMLElement | null => (el.matches(".t")
 /** The vertical scroller an element lives in (the project panel), or null for the page. */
 export const scrollerOf = (el: Element): HTMLElement | null => el.closest<HTMLElement>("[data-sy]");
 
-/** Fixed chrome: never scrolled to. */
-export const isChrome = (el: Element): boolean => !!el.closest("#top, #dock, #pilot");
+/** Fixed chrome (header, menu drawer, chat): never scrolled to. */
+export const isChrome = (el: Element): boolean => !!el.closest("#top, #menu-drawer, #dock, #pilot");
 
 /** Below the header, above the chat bar. */
 export function pageBand(): Span {

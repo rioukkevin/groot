@@ -1,6 +1,7 @@
 import { ContactForm } from "./ContactForm";
 import { CopyEmail } from "./CopyEmail";
 import { Rates } from "./Rates";
+import { ScrollFill } from "./ScrollFill";
 
 import { socialLinks } from "../lib/profile";
 
@@ -17,7 +18,7 @@ export function Contact({ locale, content, t }: { locale: Locale; content: SiteC
   return (
     <section id="contact" data-target="contact">
       <div className="wrap">
-        <h2>{t.h.contact}</h2>
+        <ScrollFill as="h2">{t.h.contact}</ScrollFill>
         <CopyEmail locale={locale} email={email} />
         <div className="links">
           {socialLinks(content).map((l) => (
@@ -29,7 +30,7 @@ export function Contact({ locale, content, t }: { locale: Locale; content: SiteC
         <p className="meta">{looseText(content.profile.sections_md.contact)}</p>
         <div className="cgrid">
           <div>
-            <h3>{t.h.cv}</h3>
+            <ScrollFill as="h3">{t.h.cv}</ScrollFill>
             <div className="links cvlinks" data-target="cv">
               {cvs.map(({ k, href, label }) => (
                 <a
@@ -45,10 +46,10 @@ export function Contact({ locale, content, t }: { locale: Locale; content: SiteC
                 </a>
               ))}
             </div>
-            <Rates title={t.h.rates} rates={rates(content)} />
           </div>
-          <ContactForm locale={locale} email={email} />
+          <Rates title={t.h.rates} rates={rates(content)} />
         </div>
+        <ContactForm locale={locale} email={email} />
       </div>
     </section>
   );

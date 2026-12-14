@@ -10,11 +10,13 @@
  */
 import { PANEL_WHAT, ref, type Goal, type Ref, type SectionId } from "./plan";
 
+import { gameStrings } from "../games/strings";
 import { socialLinks } from "../lib/profile";
 
 import type { Strings } from "../i18n";
 import type { Role, SiteContent } from "@/content";
 import type { Locale } from "@/shared/content/locale";
+import type { Game } from "@/shared/llm/slots";
 
 import { email as emailOf } from "@/shared/content/derive";
 
@@ -253,6 +255,37 @@ export function rates({ t }: TourCtx): Script {
   ];
 }
 
+/**
+ * The games section, for the guided tour: shown, never played (the board
+ * ignores clicks that are not the AI's own move).
+ */
+export function games({ t }: TourCtx): Script {
+  return [
+    page("games-tab-tictactoe", "games"),
+    { do: "trace", text: t.nav.games },
+    { do: "phase", n: 3 },
+    { do: "hover", ref: ref("games-tab-tictactoe"), ms: 300 },
+    { do: "hover", ref: ref("game-board"), ms: 600 },
+  ];
+}
+
+/** "Can we play?": the games, and the one named, if any, opened by its tab. The first move is the visitor's. */
+export function play(ctx: TourCtx, game?: Game): Script {
+  const { t, locale } = ctx;
+  if (!game) return [{ do: "say", text: t.chat.say.games }, ...games(ctx)];
+  const tab = `games-tab-${game}`;
+  const name = gameStrings(locale).games[game];
+  return [
+    { do: "say", text: t.chat.say.game(name) },
+    page(tab, "games"),
+    { do: "trace", text: t.nav.games },
+    { do: "trace", text: name },
+    { do: "phase", n: 3 },
+    { do: "click", ref: ref(tab) },
+    { do: "hover", ref: ref("game-board"), ms: 500 },
+  ];
+}
+
 /** Click FR/EN; the page changes language (the next page says so). */
 export function language(): Script {
   return [page("lang-toggle", "header"), { do: "click", ref: ref("lang-toggle") }];
@@ -270,6 +303,8 @@ export function guided(ctx: TourCtx): Script {
     ...role(ctx, withRole.key).filter((a) => a.do !== "say"),
     { do: "wait", ms: 500 },
     ...photos(ctx, withPhotos.key).filter((a) => a.do !== "say"),
+    { do: "wait", ms: 400 },
+    ...games(ctx),
     // Shown, not clicked: the tour does not write to the visitor's clipboard unasked.
     ...email(ctx).map((a): Action => (a.do === "click" ? { do: "hover", ref: a.ref, ms: 500 } : a)).filter((a) => a.do !== "say"),
     { do: "say", text: t.chat.say.tourEnd },

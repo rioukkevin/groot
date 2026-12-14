@@ -1,33 +1,95 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
+
+import { ringAt } from "./methodRing";
+import { prefersReducedMotion } from "./motion";
 
 /**
- * The method's rail: it draws once a quarter of it is on screen, then the dot
- * starts travelling (CSS; reduced motion shows the end state at once).
+ * Drives the method ring from the page's scroll. `f` runs from 0 (first stage
+ * at mid-screen) to 3 (last stage) and 4 (the back line): the solid arc draws
+ * up to the stage being read, the dotted arc closes the circle at the back
+ * line, and every `[data-i]` of the stage in front gets `.on`. When the AI
+ * cursor lights, hovers or marks a stage, that stage comes in front.
+ * Reduced motion: the ring is drawn whole, only the stage in front changes.
  */
 export function MethodLoop({ children }: { children: React.ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
-  const [inView, setInView] = useState(false);
 
   useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const io = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((e) => e.isIntersecting)) {
-          setInView(true);
-          io.disconnect();
-        }
-      },
-      { threshold: 0.25 },
-    );
-    io.observe(el);
-    return () => io.disconnect();
+    const root = ref.current;
+    if (!root) return;
+    const $ = <T extends Element>(s: string) => root.querySelector<T>(s);
+    const steps = [...root.querySelectorAll<HTMLElement>(".orb-steps > li")];
+    const ret = $<HTMLElement>(".ret");
+    const arc = $<SVGElement>(".orb-arc");
+    const mask = $<SVGElement>(".orb-maskarc");
+    const runner = $<SVGElement>(".orb-runner");
+    const dial = $<HTMLElement>(".orb-dial");
+    const nodes = [...root.querySelectorAll<SVGElement>("[data-node]")];
+    const indexed = [...root.querySelectorAll<Element>("[data-i]")];
+    let active = -1;
+
+    const front = (i: number) => {
+      if (i === active) return;
+      active = i;
+      for (const el of indexed) el.classList.toggle("on", el.getAttribute("data-i") === String(i));
+    };
+
+    const draw = () => {
+      const anchors = [...steps, ret].map((el) => {
+        const r = el?.getBoundingClientRect();
+        return r ? r.top + r.height / 2 : 0;
+      });
+      const vc = innerHeight * 0.5;
+      const last = anchors.length - 1;
+      let f = vc >= anchors[last] ? last : 0;
+      for (let k = 0; k < last; k++) if (vc >= anchors[k] && vc < anchors[k + 1]) f = k + (vc - anchors[k]) / (anchors[k + 1] - anchors[k]);
+
+      front(Math.min(steps.length - 1, Math.round(f)));
+      const shown = prefersReducedMotion() ? last : f;
+      arc?.style.setProperty("stroke-dasharray", `${25 * Math.min(shown, 3)} 200`);
+      mask?.style.setProperty("stroke-dasharray", `0 75 ${25 * Math.max(0, shown - 3)} 200`);
+      const p = ringAt(shown);
+      runner?.setAttribute("cx", p.x.toFixed(2));
+      runner?.setAttribute("cy", p.y.toFixed(2));
+      nodes.forEach((n, i) => n.classList.toggle("on", shown >= i - 0.02));
+      dial?.classList.toggle("done", shown > 3.6);
+    };
+
+    let raf = 0;
+    const queue = () => {
+      if (!raf) raf = requestAnimationFrame(() => ((raf = 0), draw()));
+    };
+    draw();
+    addEventListener("scroll", queue, { passive: true });
+    addEventListener("resize", queue);
+
+    // The AI cursor's gestures bring the stage it is on to the front.
+    // Only a gesture class just added counts: our own `.on` toggles must not
+    // bounce between stages that all stay `.lit`.
+    const GESTURES = ["lit", "ai-hover", "hl"];
+    const mo = new MutationObserver((list) => {
+      for (const m of list) {
+        const t = m.target as HTMLElement;
+        const before = ` ${m.oldValue ?? ""} `;
+        if (!GESTURES.some((c) => t.classList.contains(c) && !before.includes(` ${c} `))) continue;
+        const st = t.closest<HTMLElement>(".orb-steps > li");
+        if (st) front(Number(st.dataset.i));
+      }
+    });
+    mo.observe(root, { subtree: true, attributes: true, attributeFilter: ["class"], attributeOldValue: true });
+
+    return () => {
+      removeEventListener("scroll", queue);
+      removeEventListener("resize", queue);
+      cancelAnimationFrame(raf);
+      mo.disconnect();
+    };
   }, []);
 
   return (
-    <div ref={ref} className={inView ? "loopviz in" : "loopviz"}>
+    <div ref={ref} className="orb-body">
       {children}
     </div>
   );
