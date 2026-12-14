@@ -46,7 +46,7 @@
     "Electron",
     "Expo"
    ],
-   "year": "2026",
+   "year": "2026-2027",
    "status": "in trial",
    "links": [
     {
@@ -96,7 +96,7 @@
     "E-commerce",
     "Web"
    ],
-   "year": "2026",
+   "year": "2025-2026",
    "status": "published",
    "links": [
     {
@@ -148,7 +148,7 @@
     "Qwen",
     "Remotion"
    ],
-   "year": "2026",
+   "year": "2026-2027",
    "status": "in beta testing",
    "links": [],
    "what": "A tool for a Twitch streamer: from a VOD link, a local AI finds the best moments and prepares their vertical edit.",
@@ -216,7 +216,7 @@
    "stack": [
     "Everything"
    ],
-   "year": "2021",
+   "year": "2020-2027",
    "status": "published",
    "links": [
     {
@@ -285,7 +285,7 @@
     "Node.js",
     "GraphQL"
    ],
-   "year": "2024",
+   "year": "2023-2024",
    "status": "delivered",
    "links": [],
    "what": "A web application that helps manage buildings from the data of Technis's sensor floors.",
@@ -373,7 +373,7 @@
     "Chrome extension",
     "JavaScript"
    ],
-   "year": "",
+   "year": "2022",
    "status": "published",
    "links": [
     {
@@ -442,7 +442,7 @@
     "Web",
     "multi-device sync"
    ],
-   "year": "",
+   "year": "2024",
    "status": "published",
    "links": [],
    "what": "A synced entry counter for the Outrans association's 15-year event.",
