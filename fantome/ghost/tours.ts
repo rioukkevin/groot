@@ -1,6 +1,6 @@
 /**
  * Tours: one choreography per intent, written as data. A tour states goals
- * ("reach the Technis role, section Shipped") and gestures (mark, hover,
+ * ("reach the Technis role, section Delivered") and gestures (mark, hover,
  * click); the planner (plan.ts) picks the path to each goal and the player
  * (player.ts) performs it. Pure: content in, script out — so the golden test
  * can read a tour's first goal without a browser.
@@ -53,7 +53,7 @@ const page = (target: string, section: SectionId | "header", sel?: string): Acti
 
 /** The section of a role worth showing first: what was shipped or solved. */
 export function pickSection(role: Role): number {
-  const i = role.sections.findIndex((s) => /^(Livré|Shipped|Résolu|Solved|Construit|Built)$/.test(s.label ?? ""));
+  const i = role.sections.findIndex((s) => /^(Livré|Delivered|Résolu|Solved|Construit|Built)$/.test(s.label ?? ""));
   return i >= 0 ? i : Math.min(1, role.sections.length - 1);
 }
 
