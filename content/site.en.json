@@ -716,6 +716,9 @@
   {
    "group": "testing",
    "items": [
+    "Bun Tests",
+    "Vitest",
+    "Jest",
     "AI-automated tests"
    ]
   }

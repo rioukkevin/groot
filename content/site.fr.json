@@ -730,6 +730,9 @@
   {
    "group": "tests",
    "items": [
+    "Tests Bun",
+    "Vitest",
+    "Jest",
     "Tests automatisés par l'IA"
    ]
   }
