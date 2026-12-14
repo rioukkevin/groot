@@ -392,10 +392,11 @@
    "technologies": [
     "Next.js 16",
     "React 19",
+    "Vite",
     "Postgres/Drizzle",
     "Better Auth",
     "Polar",
-    "Vite",
+    "Shopify",
     "Twitch API",
     "Python",
     "llama.cpp",
@@ -404,13 +405,7 @@
     "MCP",
     "WebRTC",
     "Electron",
-    "Expo",
-    "E-commerce",
-    "Web",
-    "Gantt MCP",
-    "Freemium",
-    "Mac native app and web",
-    "Everything"
+    "Expo"
    ],
    "sections": [
     {
@@ -473,8 +468,8 @@
     "diagevol"
    ],
    "technologies": [
-    "Web",
-    "design & build"
+    "GraphQL",
+    "Apollo Federation"
    ],
    "sections": [
     {
@@ -509,8 +504,7 @@
     "outrans-counter"
    ],
    "technologies": [
-    "Web",
-    "multi-device sync"
+    "Vue 2"
    ],
    "sections": [
     {
@@ -541,8 +535,9 @@
     "britch"
    ],
    "technologies": [
-    "Chrome extension",
-    "JavaScript"
+    "Vue",
+    "JavaScript",
+    "Chrome Extensions API"
    ],
    "sections": [
     {
