@@ -59,7 +59,7 @@
     "Pandora is my assistant the way a human secretary would be: I hand her anything, she remembers it, files it and analyses it. When her memory lacks something, she searches the web on her own.",
     "Everything runs at home. An always-on Mac is the host, reached from a second Mac, an iPhone, an iPad and an Apple Watch over Tailscale. Speech recognition, the language models and her voice are all local: nothing leaves for a cloud.",
     "We talk like two people: either one can interrupt, and she may speak first on a subject in progress. She suggests, she never acts on her own.",
-    "The hard parts: picking up and recognising speech at a distance, 3 to 5 metres from the microphone, and a home-made keyword detection that wakes her when she is called."
+    "The hard parts: picking up and recognising speech at a distance, 3 to 5 metres from the microphone, and a home-made keyword detection that works despite background noise."
    ],
    "bullets": [
     "Core: one Python process - conversation, brain, memory, scheduled tasks",

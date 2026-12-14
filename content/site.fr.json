@@ -59,7 +59,7 @@
     "Pandora est mon assistante comme le serait une secrétaire : je lui donne tout et n'importe quoi, elle mémorise, classe et analyse. Quand sa mémoire ne suffit pas, elle cherche sur le web d'elle-même.",
     "Tout tourne à la maison. Un Mac toujours allumé sert d'hôte, joint depuis un second Mac, un iPhone, un iPad et une Apple Watch via Tailscale. La reconnaissance vocale, les modèles de langage et sa voix sont tous locaux : rien ne part vers un cloud.",
     "Nous parlons comme deux personnes : chacun peut interrompre l'autre, et elle peut prendre la parole sur un sujet en cours. Elle propose, elle n'agit jamais seule.",
-    "Les difficultés : capter et reconnaître la voix à longue distance, de 3 à 5 mètres du micro, et faire une détection de mot-clé maison qui la réveille quand on l'appelle."
+    "Les difficultés : capter et reconnaître la voix à longue distance, de 3 à 5 mètres du micro, et faire une détection de mot-clé maison qui fonctionne malgré les bruits parasites."
    ],
    "bullets": [
     "Cœur : un seul processus Python - conversation, cerveau, mémoire, tâches planifiées",
