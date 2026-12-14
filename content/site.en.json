@@ -291,9 +291,18 @@
    "year": "2023-2024",
    "status": "delivered",
    "links": [],
-   "what": "A web application that helps manage buildings from the data of Technis's sensor floors.",
-   "paragraphs": [],
-   "bullets": [],
+   "what": "A web application that turns a building's sensor data into ways for its owners to cut costs.",
+   "paragraphs": [
+    "The goal: make sense of the data collected by a building's many sensors, Technis's own as well as third-party ones, and turn it into insights that help owners optimise their costs.",
+    "For example, a meeting room that sits empty 95% of the time can be rented out to make better use of the space. Air quality data can reveal too many people gathered in the same place.",
+    "I contributed to the project's first redesign, which set out to bring all of the users' tools together in one place."
+   ],
+   "bullets": [
+    "Data from Technis sensors and from third-party sensors",
+    "Space occupancy, to spot the areas that are underused",
+    "Air quality, to detect overcrowded areas",
+    "Redesign: all of the users' tools brought together in one place"
+   ],
    "images": [
     "/projects/smart-flooring/Logo.jpg",
     "/projects/smart-flooring/Banner.jpg"

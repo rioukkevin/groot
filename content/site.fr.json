@@ -291,9 +291,18 @@
    "year": "2023-2024",
    "status": "livré",
    "links": [],
-   "what": "Une application web d'aide à la gestion des bâtiments, d'après les données des sols à capteurs de Technis.",
-   "paragraphs": [],
-   "bullets": [],
+   "what": "Une application web qui transforme les données des capteurs d'un bâtiment en pistes d'économies pour ses propriétaires.",
+   "paragraphs": [
+    "L'objectif : interpréter les données relevées par les différents capteurs d'un bâtiment, ceux de Technis comme ceux d'autres prestataires, pour en tirer des insights qui aident les propriétaires à optimiser leurs coûts.",
+    "Par exemple, une salle de réunion vide 95 % du temps peut être mise en location pour mieux rentabiliser l'espace. Les données de qualité de l'air, elles, peuvent révéler une concentration trop forte de personnes au même endroit.",
+    "J'ai contribué à la première refonte du projet, qui avait pour but de centraliser tous les outils des utilisateurs au même endroit."
+   ],
+   "bullets": [
+    "Données des capteurs Technis et de capteurs de prestataires",
+    "Taux d'occupation des espaces, pour repérer ceux qui sont sous-utilisés",
+    "Qualité de l'air, pour détecter les zones trop fréquentées",
+    "Refonte : tous les outils des utilisateurs réunis au même endroit"
+   ],
    "images": [
     "/projects/smart-flooring/Logo.jpg",
     "/projects/smart-flooring/Banner.jpg"
