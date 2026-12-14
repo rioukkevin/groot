@@ -26,7 +26,7 @@ const words = (s: string): string[] => norm(s).split(" ").filter(Boolean);
  *  one's name: "commit", "counter", "mcp" (a technology before a project). */
 const GENERIC = new Set([
   "project", "projet", "site", "web", "app", "extension", "version",
-  "commit", "counter", "mcp", "twitch", "portfolio",
+  "commit", "counter", "mcp", "twitch", "portfolio", "interface", "analysis",
 ]);
 
 // ── projects ──────────────────────────────────────────────────────────────
@@ -51,6 +51,10 @@ const PROJECT_ALIAS: Record<string, string> = {
   chrome: "britch",
   outrans: "outrans-counter",
   compteur: "outrans-counter",
+  ffa: "athle-equipements",
+  athletisme: "athle-equipements",
+  montage: "montagemagic",
+  flooring: "smart-flooring",
 };
 
 /**

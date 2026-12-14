@@ -248,6 +248,50 @@
    ]
   },
   {
+   "key": "athle-equipements",
+   "name": "Athlé Equipements",
+   "color": "#e85d8a",
+   "stack": [],
+   "year": "2026",
+   "status": "in progress",
+   "links": [],
+   "what": "Cataloguing the French Athletics Federation's sports facilities, for AI-assisted decision making.",
+   "paragraphs": [],
+   "bullets": [],
+   "images": []
+  },
+  {
+   "key": "montagemagic",
+   "name": "MontageMagic",
+   "color": "#2ec4d6",
+   "stack": [],
+   "year": "",
+   "status": "in progress",
+   "links": [],
+   "what": "Description coming soon.",
+   "paragraphs": [],
+   "bullets": [],
+   "images": []
+  },
+  {
+   "key": "smart-flooring",
+   "name": "Smart Flooring Analysis interface",
+   "color": "#d9a066",
+   "stack": [
+    "TypeScript",
+    "React",
+    "Node.js",
+    "GraphQL"
+   ],
+   "year": "2024",
+   "status": "shipped",
+   "links": [],
+   "what": "A web application that helps manage buildings from the data of Technis's sensor floors.",
+   "paragraphs": [],
+   "bullets": [],
+   "images": []
+  },
+  {
    "key": "vscode-commit",
    "name": "VSCode Git Commit",
    "color": "#ce4638",
@@ -387,12 +431,14 @@
     "muscintime",
     "gantt-mcp",
     "aliases",
-    "portfolio"
+    "portfolio",
+    "athle-equipements",
+    "montagemagic"
    ],
    "technologies": [
     "Next.js 16",
     "React 19",
-    "Vite",
+    "Bun",
     "Postgres/Drizzle",
     "Better Auth",
     "Polar",
@@ -401,10 +447,10 @@
     "Python",
     "llama.cpp",
     "whisper.cpp",
-    "Kokoro",
     "MCP",
     "WebRTC",
     "Electron",
+    "Tauri",
     "Expo"
    ],
    "sections": [
@@ -429,11 +475,17 @@
    "when": "2022 - 2024",
    "where": "Paris",
    "projects": [
-    "vscode-commit"
+    "smart-flooring"
    ],
    "technologies": [
     "TypeScript",
-    "VSCode API"
+    "Node.js",
+    "React",
+    "GraphQL",
+    "MongoDB",
+    "PostgreSQL",
+    "GCP",
+    "Vercel"
    ],
    "sections": [
     {
@@ -468,8 +520,17 @@
     "diagevol"
    ],
    "technologies": [
+    "TypeScript",
+    "Node.js",
+    "React",
     "GraphQL",
-    "Apollo Federation"
+    "Apollo Federation",
+    "MongoDB",
+    "Scaleway",
+    "Kubernetes",
+    "Helm",
+    "Docker",
+    "Next.js"
    ],
    "sections": [
     {
@@ -500,11 +561,11 @@
    "company": "Brioche Pasquier",
    "when": "2019 - 2020",
    "where": "Les Cerqueux",
-   "projects": [
-    "outrans-counter"
-   ],
+   "projects": [],
    "technologies": [
-    "Vue 2"
+    "Vue 2",
+    "C#",
+    "Microsoft Server"
    ],
    "sections": [
     {
@@ -531,13 +592,11 @@
    "company": "Triskalia",
    "when": "2018 - 2019",
    "where": "Landerneau",
-   "projects": [
-    "britch"
-   ],
+   "projects": [],
    "technologies": [
     "Vue",
     "JavaScript",
-    "Chrome Extensions API"
+    "PHP"
    ],
    "sections": [
     {
@@ -574,7 +633,8 @@
      "label": "Scope",
      "text": "IT technician, on apprenticeship. The first one."
     }
-   ]
+   ],
+   "projects": []
   }
  ],
  "education": [
@@ -729,10 +789,19 @@
     "p": "Before the tech, there are people: the ones who will use the tool, pay for it and maintain it. I take the time to understand their day, their constraints and their words.",
     "ex": [
      {
+      "role": "pasquier"
+     },
+     {
+      "role": "alpha8"
+     },
+     {
       "role": "technis"
      },
      {
-      "role": "pasquier"
+      "project": "muscintime"
+     },
+     {
+      "project": "athle-equipements"
      }
     ]
    },
@@ -745,7 +814,13 @@
       "project": "muscintime"
      },
      {
-      "project": "gantt-mcp"
+      "project": "athle-equipements"
+     },
+     {
+      "role": "technis"
+     },
+     {
+      "role": "alpha8"
      }
     ]
    },
@@ -758,7 +833,22 @@
       "project": "pandora"
      },
      {
+      "project": "overlitch"
+     },
+     {
       "project": "portfolio"
+     },
+     {
+      "project": "athle-equipements"
+     },
+     {
+      "project": "muscintime"
+     },
+     {
+      "project": "gantt-mcp"
+     },
+     {
+      "project": "montagemagic"
      }
     ]
    },
@@ -771,7 +861,40 @@
       "project": "overlitch"
      },
      {
-      "role": "alpha8"
+      "project": "pandora"
+     },
+     {
+      "project": "muscintime"
+     },
+     {
+      "project": "gantt-mcp"
+     },
+     {
+      "project": "aliases"
+     },
+     {
+      "project": "portfolio"
+     },
+     {
+      "project": "athle-equipements"
+     },
+     {
+      "project": "montagemagic"
+     },
+     {
+      "project": "smart-flooring"
+     },
+     {
+      "project": "vscode-commit"
+     },
+     {
+      "project": "diagevol"
+     },
+     {
+      "project": "britch"
+     },
+     {
+      "project": "outrans-counter"
      }
     ]
    }

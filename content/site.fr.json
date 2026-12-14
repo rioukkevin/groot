@@ -6,7 +6,7 @@
   "availability": "À la recherche d'un CDI, dès janvier 2027.",
   "sections_md": {
    "about": "Je m'appelle Kévin, développeur à l'origine, désormais le lien entre l'humain, le besoin, le développement et l'IA. J'utilise mon expertise en développement pour trouver les meilleures solutions aux problèmes.\n\nAprès plus de 9 ans d'expérience dans plusieurs domaines (le public, une coopérative agricole, un industriel agroalimentaire, une société suisse de capteurs, un SaaS pour les consultants, et en freelance une marque de beauté et de santé féminine ainsi que la Fédération française d'athlétisme), le métier a changé progressivement et m'a permis de me concentrer sur la conception, l'étude et l'architecture. Désormais assisté par l'IA, mon temps n'est plus consacré à écrire du code, mais à trouver la solution qui répond à toutes les contraintes pour résoudre les problèmes rencontrés. J'ai travaillé sur tous les aspects du développement : du recueil du besoin chez Brioche Pasquier, Technis, Muscintime ou la FFA, à la mise en production et la maintenance dans toutes mes expériences, en passant par le design et l'architecture.\n\nJe travaille avec l'IA comme avec un bon junior : elle écrit beaucoup, je relis tout, et je reste responsable de ce qui part en production.",
-   "now": "```diff\n  ## Disponibilité\n  \n- Fermé aux missions jusqu'en 2027.\n+ À la recherche d'un CDI, dès janvier 2027.\n+ Fullstack web & mobile · un mot via le formulaire ci-dessous.\n  \n  ## En ce moment\n+ Je construis Pandora · mon JARVIS personnel, entièrement local.\n+ Fédération française d'athlétisme · référencer les équipements sportifs pour l'aide à la décision assistée par IA.\n```",
+   "now": "```diff\n  ## Disponibilité\n  \n- Fermé aux missions jusqu'en 2027.\n+ À la recherche d'un CDI, dès janvier 2027.\n+ Fullstack web & mobile · un mot via le formulaire ci-dessous.\n  \n  ## En ce moment\n+ Je construis Pandora · mon JARVIS personnel, entièrement local.\n+ Athlé Equipements pour la Fédération française d'athlétisme · référencer les équipements sportifs pour l'aide à la décision assistée par IA.\n```",
    "rates": "- **développement** · 600 € / jour · fullstack, web et mobile\n- **management** · 500 € / jour · encadrement d'équipe ou de projet\n- **conseil** · 1 000 € / jour · architecture et direction technique\n- **forfait** · quand le périmètre est assez clair pour être honnête",
    "contact": "- **email** · riou.kkevin@gmail.com\n- **github** · github.com/rioukkevin\n- **linkedin** · in/rioukevin\n\nParis, France · CET · français, anglais"
   }
@@ -248,6 +248,50 @@
    ]
   },
   {
+   "key": "athle-equipements",
+   "name": "Athlé Equipements",
+   "color": "#e85d8a",
+   "stack": [],
+   "year": "2026",
+   "status": "en cours",
+   "links": [],
+   "what": "Référencer les équipements sportifs de la Fédération française d'athlétisme, pour l'aide à la décision assistée par IA.",
+   "paragraphs": [],
+   "bullets": [],
+   "images": []
+  },
+  {
+   "key": "montagemagic",
+   "name": "MontageMagic",
+   "color": "#2ec4d6",
+   "stack": [],
+   "year": "",
+   "status": "en cours",
+   "links": [],
+   "what": "Description à venir.",
+   "paragraphs": [],
+   "bullets": [],
+   "images": []
+  },
+  {
+   "key": "smart-flooring",
+   "name": "Smart Flooring Analysis interface",
+   "color": "#d9a066",
+   "stack": [
+    "TypeScript",
+    "React",
+    "Node.js",
+    "GraphQL"
+   ],
+   "year": "2024",
+   "status": "livré",
+   "links": [],
+   "what": "Une application web d'aide à la gestion des bâtiments, d'après les données des sols à capteurs de Technis.",
+   "paragraphs": [],
+   "bullets": [],
+   "images": []
+  },
+  {
    "key": "vscode-commit",
    "name": "VSCode Git Commit",
    "color": "#ce4638",
@@ -387,12 +431,14 @@
     "muscintime",
     "gantt-mcp",
     "aliases",
-    "portfolio"
+    "portfolio",
+    "athle-equipements",
+    "montagemagic"
    ],
    "technologies": [
     "Next.js 16",
     "React 19",
-    "Vite",
+    "Bun",
     "Postgres/Drizzle",
     "Better Auth",
     "Polar",
@@ -401,16 +447,20 @@
     "Python",
     "llama.cpp",
     "whisper.cpp",
-    "Kokoro",
     "MCP",
     "WebRTC",
     "Electron",
+    "Tauri",
     "Expo"
    ],
    "sections": [
     {
      "label": "Périmètre",
-     "text": "Fondation de Nareli. Toute l'activité freelance fullstack passe par elle : cadrage, architecture, livraison, et l'appel de support qui suit."
+     "text": "Fondation de Nareli. Toute l'activité freelance passe par elle : cadrage, architecture, livraison, et l'appel de support qui suit."
+    },
+    {
+     "label": "Contexte",
+     "text": "Seul ou avec des équipes de prestataires, ou des développeurs directement intégrés au projet, je maintiens la communication entre les différentes parties et je prends la responsabilité de parties externes si nécessaire, pour fluidifier le travail."
     },
     {
      "label": "Historique",
@@ -429,11 +479,17 @@
    "when": "2022 - 2024",
    "where": "Paris",
    "projects": [
-    "vscode-commit"
+    "smart-flooring"
    ],
    "technologies": [
     "TypeScript",
-    "VSCode API"
+    "Node.js",
+    "React",
+    "GraphQL",
+    "MongoDB",
+    "PostgreSQL",
+    "GCP",
+    "Vercel"
    ],
    "sections": [
     {
@@ -442,19 +498,19 @@
     },
     {
      "label": "Périmètre",
-     "text": "Les applications web qui présentent le résultat de ces données, et l'architecture derrière, pour une équipe d'expérimentation."
+     "text": "Une application web d'aide à la gestion des bâtiments d'après les données des capteurs, et la mise en place d'une équipe nommée « Expérience », qui a pour but d'éprouver les besoins avant de les intégrer au logiciel principal."
     },
     {
      "label": "Encadrement",
-     "text": "Une équipe de développeurs pendant trois mois à l'échelle internationale, et un projet mené de bout en bout : idée, production, support, planning, et les personnes dessus."
+     "text": "Une équipe technique à l'échelle internationale, et une prise de responsabilité sur des parties du logiciel principal."
     },
     {
      "label": "Livré",
-     "text": "Participation au projet des Jeux Olympiques à son démarrage, pendant que l'entreprise recrutait une équipe dédiée."
+     "text": "De nouvelles fonctionnalités et une refonte du logiciel principal. Une participation au projet des Jeux Olympiques en tant que lead à son démarrage, pendant que l'entreprise recrutait une équipe dédiée. Une équipe multi-pôles créée pour éprouver les besoins en amont."
     },
     {
      "label": "Laissé",
-     "text": "Une habitude de documentation dans l'équipe web, et de meilleures pratiques front que celles trouvées en arrivant."
+     "text": "Une habitude plus forte de documentation, des pratiques frontend, et une organisation pour éprouver les besoins."
     }
    ]
   },
@@ -468,8 +524,17 @@
     "diagevol"
    ],
    "technologies": [
+    "TypeScript",
+    "Node.js",
+    "React",
     "GraphQL",
-    "Apollo Federation"
+    "Apollo Federation",
+    "MongoDB",
+    "Scaleway",
+    "Kubernetes",
+    "Helm",
+    "Docker",
+    "Next.js"
    ],
    "sections": [
     {
@@ -482,7 +547,7 @@
     },
     {
      "label": "Encadrement",
-     "text": "Une équipe sur le générateur de rapports personnalisables, la partie la plus complexe du produit."
+     "text": "Une équipe sur le générateur de rapports personnalisables, une des parties les plus complexes du produit."
     },
     {
      "label": "Résolu",
@@ -490,7 +555,7 @@
     },
     {
      "label": "Aussi",
-     "text": "Conception de l'interface de l'application, et conseil aux fondateurs sur la direction à prendre."
+     "text": "Conception de l'interface, et livraison du module de rapports personnalisables."
     }
    ]
   },
@@ -500,11 +565,11 @@
    "company": "Brioche Pasquier",
    "when": "2019 - 2020",
    "where": "Les Cerqueux",
-   "projects": [
-    "outrans-counter"
-   ],
+   "projects": [],
    "technologies": [
-    "Vue 2"
+    "Vue 2",
+    "C#",
+    "Microsoft Server"
    ],
    "sections": [
     {
@@ -517,7 +582,7 @@
     },
     {
      "label": "Livré",
-     "text": "Des composants modulaires et réutilisables à partir desquels les équipes assemblaient leurs applications, ce qui a réduit le temps de développement des projets internes."
+     "text": "Des composants modulaires et réutilisables à partir desquels les équipes assemblaient leurs applications, ce qui a réduit drastiquement le temps de développement des projets internes."
     },
     {
      "label": "Transmis",
@@ -531,13 +596,11 @@
    "company": "Triskalia",
    "when": "2018 - 2019",
    "where": "Landerneau",
-   "projects": [
-    "britch"
-   ],
+   "projects": [],
    "technologies": [
     "Vue",
     "JavaScript",
-    "Chrome Extensions API"
+    "PHP"
    ],
    "sections": [
     {
@@ -546,11 +609,11 @@
     },
     {
      "label": "Périmètre",
-     "text": "Le front pour le web et le mobile, et l'architecture des applications Vue."
+     "text": "Le front pour le web et le mobile, et l'architecture des applications avec Vue."
     },
     {
      "label": "Encadrement",
-     "text": "Le passage à Vue comme framework front principal, avec l'équipe."
+     "text": "Le passage du HTML/CSS/JS natif à Vue : l'adoption du premier framework web au sein de l'entreprise."
     },
     {
      "label": "Construit",
@@ -572,9 +635,20 @@
     },
     {
      "label": "Périmètre",
-     "text": "Technicien informatique, en alternance. La première."
+     "text": "Technicien informatique, en alternance. La première expérience, avec pour objectif de découvrir les éléments autour du développement."
+    },
+    {
+     "label": "Missions",
+     "text": "Du réseau au développement :",
+     "items": [
+      "Brassage réseau",
+      "Recueil du besoin",
+      "Support informatique",
+      "Développement"
+     ]
     }
-   ]
+   ],
+   "projects": []
   }
  ],
  "education": [
@@ -721,7 +795,7 @@
  },
  "method": {
   "title": "Des gens au code, et retour",
-  "lede": "Un projet commence par quelqu'un qui a un problème, et se termine quand cette personne s'en sert. Entre les deux : un besoin à clarifier, l'IA pour aller plus vite, et du code à livrer. Voici comment je relie les quatre.",
+  "lede": "Un projet commence par quelqu'un qui a un problème, et se termine quand cette personne s'en sert. Entre les deux : un besoin à clarifier, l'IA pour aller plus vite, et du code à livrer, mais surtout, trouver le meilleur moyen de résoudre ce problème. Voici comment je relie les quatre.",
   "stages": [
    {
     "word": "Humain",
@@ -729,10 +803,19 @@
     "p": "Avant la technique, il y a des personnes : celles qui utiliseront l'outil, celles qui le financent, celles qui le maintiendront. Je prends le temps de comprendre leur quotidien, leurs contraintes et leurs mots.",
     "ex": [
      {
+      "role": "pasquier"
+     },
+     {
+      "role": "alpha8"
+     },
+     {
       "role": "technis"
      },
      {
-      "role": "pasquier"
+      "project": "muscintime"
+     },
+     {
+      "project": "athle-equipements"
      }
     ]
    },
@@ -745,7 +828,13 @@
       "project": "muscintime"
      },
      {
-      "project": "gantt-mcp"
+      "project": "athle-equipements"
+     },
+     {
+      "role": "technis"
+     },
+     {
+      "role": "alpha8"
      }
     ]
    },
@@ -758,7 +847,22 @@
       "project": "pandora"
      },
      {
+      "project": "overlitch"
+     },
+     {
       "project": "portfolio"
+     },
+     {
+      "project": "athle-equipements"
+     },
+     {
+      "project": "muscintime"
+     },
+     {
+      "project": "gantt-mcp"
+     },
+     {
+      "project": "montagemagic"
      }
     ]
    },
@@ -771,11 +875,44 @@
       "project": "overlitch"
      },
      {
-      "role": "alpha8"
+      "project": "pandora"
+     },
+     {
+      "project": "muscintime"
+     },
+     {
+      "project": "gantt-mcp"
+     },
+     {
+      "project": "aliases"
+     },
+     {
+      "project": "portfolio"
+     },
+     {
+      "project": "athle-equipements"
+     },
+     {
+      "project": "montagemagic"
+     },
+     {
+      "project": "smart-flooring"
+     },
+     {
+      "project": "vscode-commit"
+     },
+     {
+      "project": "diagevol"
+     },
+     {
+      "project": "britch"
+     },
+     {
+      "project": "outrans-counter"
      }
     ]
    }
   ],
-  "back": "… puis retour à l’humain : livrer, écouter ce qui coince, recommencer."
+  "back": "… puis retour à l’humain : livrer, écouter ce qui coince, améliorer."
  }
 }
