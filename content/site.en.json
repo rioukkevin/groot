@@ -281,7 +281,7 @@
   {
    "key": "smart-flooring",
    "name": "Smart Flooring Analysis interface",
-   "color": "#d9a066",
+   "color": "#c4fd01",
    "stack": [
     "TypeScript",
     "React",
@@ -294,7 +294,10 @@
    "what": "A web application that helps manage buildings from the data of Technis's sensor floors.",
    "paragraphs": [],
    "bullets": [],
-   "images": []
+   "images": [
+    "/projects/smart-flooring/Logo.jpg",
+    "/projects/smart-flooring/Banner.jpg"
+   ]
   },
   {
    "key": "gantt-mcp",
