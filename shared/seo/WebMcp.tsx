@@ -4,7 +4,7 @@ import { useEffect } from "react";
 
 import { TOOLS } from "@/lib/mcp-tools";
 
-import type { ShellContentData } from "@/shared/content/shell-content";
+import type { SiteContent } from "@/content";
 
 /**
  * Registers the site's tools with an in-page agent, when the browser has one.
@@ -27,7 +27,7 @@ interface ModelContext {
   provideContext?: (ctx: { tools: unknown[] }) => void;
 }
 
-export function WebMcp({ content }: { content: ShellContentData }) {
+export function WebMcp({ content }: { content: SiteContent }) {
   useEffect(() => {
     const nav = navigator as Navigator & { modelContext?: ModelContext };
     const mc = nav.modelContext;

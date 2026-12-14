@@ -1,11 +1,6 @@
 /**
- * Locale plumbing for the shell.
- *
- * English is the source of record and French is layered over it: any string
- * the French layer does not carry falls through to the English one, so a
- * half-translated site reads rather than showing gaps. This mirrors Payload's
- * `fallback: true`, so when the shell is wired to the CMS the behaviour is the
- * same one, not a second version of it.
+ * Locale plumbing: the two languages the site is written in, and how a bare
+ * visit picks one (see proxy.ts).
  */
 
 export const LOCALES = ["en", "fr"] as const;

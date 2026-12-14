@@ -1,4 +1,13 @@
-import type { ShellContentData } from "@/shared/content/shell-content";
+import {
+  contactChannels,
+  linkMd,
+  looseText,
+  nowLines,
+  plainText,
+  rates,
+} from "@/shared/content/derive";
+
+import type { Project, Role, SiteContent } from "@/content";
 
 /**
  * The tools this site exposes to an agent, defined once.
@@ -20,13 +29,42 @@ export interface ToolDef {
     properties: Record<string, { type: string; description: string }>;
     required?: string[];
   };
-  run: (args: Record<string, unknown>, c: ShellContentData) => unknown;
+  run: (args: Record<string, unknown>, c: SiteContent) => unknown;
 }
 
 const str = (v: unknown) => (typeof v === "string" ? v.toLowerCase() : "");
 /** Lowercase without diacritics, so a search matches in either spelling. */
 const fold = (s: string) => s.toLowerCase().normalize("NFD").replace(/\p{Mn}/gu, "");
 const escapeRe = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+const projectSummary = (p: Project) => ({
+  key: p.key,
+  name: p.name,
+  summary: p.what,
+  stack: p.stack,
+  year: p.year,
+  status: p.status,
+});
+
+const projectFull = (p: Project) => ({
+  ...projectSummary(p),
+  links: p.links.map(linkMd),
+  paragraphs: p.paragraphs,
+  bullets: p.bullets,
+  images: p.images,
+});
+
+const roleFull = (r: Role) => ({
+  key: r.key,
+  when: r.when,
+  role: r.title,
+  company: r.company,
+  where: r.where,
+  sections: r.sections,
+});
+
+/** Every sentence a role says, for search. */
+const roleText = (r: Role) => r.sections.flatMap((s) => [s.label ?? "", s.text, ...(s.items ?? [])]);
 
 export const TOOLS: ToolDef[] = [
   {
@@ -35,12 +73,13 @@ export const TOOLS: ToolDef[] = [
       "Who Kévin Riou is: name, current role, location, languages, and a short biography.",
     inputSchema: { type: "object", properties: {} },
     run: (_a, c) => ({
-      name: c.name,
-      title: c.tagline,
-      about: c.about,
-      location: "Paris, France",
+      name: c.profile.name,
+      title: c.profile.tagline,
+      about: plainText(c.profile.sections_md.about),
+      location: c.profile.location,
       languages: ["français", "english"],
-      availability: c.nowHeadline,
+      availability: c.profile.availability,
+      portrait: c.portrait,
     }),
   },
   {
@@ -49,8 +88,8 @@ export const TOOLS: ToolDef[] = [
       "Whether Kévin is available for work, from when, and what he is working on now.",
     inputSchema: { type: "object", properties: {} },
     run: (_a, c) => ({
-      headline: c.nowHeadline,
-      detail: c.nowRows.filter((r) => r.text).map((r) => r.text),
+      headline: c.profile.availability,
+      detail: nowLines(c),
     }),
   },
   {
@@ -58,15 +97,7 @@ export const TOOLS: ToolDef[] = [
     description:
       "Every project, with its stack, year and status. Use get_project for the full write-up of one.",
     inputSchema: { type: "object", properties: {} },
-    run: (_a, c) =>
-      Object.values(c.projects).map((p) => ({
-        key: p.key,
-        name: p.name,
-        summary: p.what,
-        stack: p.stack,
-        year: p.year,
-        status: p.status,
-      })),
+    run: (_a, c) => c.projects.map(projectSummary),
   },
   {
     name: "get_project",
@@ -81,17 +112,12 @@ export const TOOLS: ToolDef[] = [
     run: (a, c) => {
       const q = str(a.key);
       const p =
-        Object.values(c.projects).find((x) => x.key.toLowerCase() === q) ??
-        Object.values(c.projects).find(
+        c.projects.find((x) => x.key.toLowerCase() === q) ??
+        c.projects.find(
           (x) => x.key.toLowerCase().includes(q) || x.name.toLowerCase().includes(q),
         );
-      if (!p) {
-        return {
-          error: "No such project.",
-          known: Object.keys(c.projects),
-        };
-      }
-      return { ...p, detail: p.detail };
+      if (!p) return { error: "No such project.", known: c.projects.map((x) => x.key) };
+      return projectFull(p);
     },
   },
   {
@@ -99,14 +125,7 @@ export const TOOLS: ToolDef[] = [
     description:
       "Employment and freelance history: each role, when, where, and what it involved.",
     inputSchema: { type: "object", properties: {} },
-    run: (_a, c) =>
-      c.roles.map((r) => ({
-        key: r.key,
-        when: r.when,
-        role: r.what,
-        where: r.where,
-        detail: r.detail,
-      })),
+    run: (_a, c) => c.roles.map(roleFull),
   },
   {
     name: "get_role",
@@ -123,10 +142,10 @@ export const TOOLS: ToolDef[] = [
       const r =
         c.roles.find((x) => x.key.toLowerCase() === q) ??
         c.roles.find(
-          (x) => x.key.toLowerCase().includes(q) || x.where.toLowerCase().includes(q),
+          (x) => x.key.toLowerCase().includes(q) || x.company.toLowerCase().includes(q),
         );
       if (!r) return { error: "No such role.", known: c.roles.map((x) => x.key) };
-      return { key: r.key, when: r.when, role: r.what, where: r.where, detail: r.detail };
+      return roleFull(r);
     },
   },
   {
@@ -135,8 +154,8 @@ export const TOOLS: ToolDef[] = [
       "Technical stack and soft skills, grouped. Use this before claiming Kévin does or does not know a technology.",
     inputSchema: { type: "object", properties: {} },
     run: (_a, c) => ({
-      stack: Object.fromEntries(c.stack.map(([g, , i]) => [g, i])),
-      soft: Object.fromEntries(c.softSkills.map(([g, , i]) => [g, i])),
+      stack: Object.fromEntries(c.stack.map((g) => [g.group, g.items])),
+      soft: Object.fromEntries(c.softSkills.map((g) => [g.group, g.items])),
       education: c.education,
     }),
   },
@@ -144,16 +163,17 @@ export const TOOLS: ToolDef[] = [
     name: "get_rates",
     description: "Day rates and how work is priced.",
     inputSchema: { type: "object", properties: {} },
-    run: (_a, c) => c.rates.map(([label, value]) => ({ label, value })),
+    run: (_a, c) => rates(c),
   },
   {
     name: "get_contact",
     description:
-      "How to reach Kévin. Prefer giving the email; the contact form is at /contact in the site's terminal.",
+      "How to reach Kévin. Prefer giving the email; the page also has a contact form and both CVs as PDF.",
     inputSchema: { type: "object", properties: {} },
     run: (_a, c) => ({
-      channels: c.contact.map(([label, value]) => ({ label, value })),
-      note: c.contactFooter,
+      channels: contactChannels(c),
+      note: looseText(c.profile.sections_md.contact),
+      cv: c.cv,
     }),
   },
   {
@@ -173,16 +193,17 @@ export const TOOLS: ToolDef[] = [
       const re = new RegExp(`(^|[^\\p{L}\\p{N}])${escapeRe(q)}(?![\\p{L}\\p{N}])`, "iu");
       const hit = (s: string) => re.test(fold(s));
       return {
-        projects: Object.values(c.projects)
-          .filter(
-            (p) => hit(p.name) || hit(p.what) || hit(p.stack) || p.detail.some(hit),
+        projects: c.projects
+          .filter((p) =>
+            [p.name, p.what, ...p.stack, ...p.paragraphs, ...p.bullets].some(hit),
           )
           .map((p) => ({ key: p.key, name: p.name, summary: p.what })),
         roles: c.roles
-          .filter((r) => hit(r.what) || hit(r.where) || r.detail.some(hit))
-          .map((r) => ({ key: r.key, role: r.what, when: r.when })),
-        skills: [...c.stack, ...c.softSkills]
-          .flatMap(([g, , items]) => items.filter(hit).map((i) => `${g}: ${i}`)),
+          .filter((r) => [r.title, r.company, r.where, ...roleText(r)].some(hit))
+          .map((r) => ({ key: r.key, role: r.title, company: r.company, when: r.when })),
+        skills: [...c.stack, ...c.softSkills].flatMap((g) =>
+          g.items.filter(hit).map((i) => `${g.group}: ${i}`),
+        ),
       };
     },
   },

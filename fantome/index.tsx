@@ -1,0 +1,53 @@
+import { Geist, Geist_Mono } from "next/font/google";
+
+import { strings } from "./i18n";
+import { GALLERY_SIZES, optimized } from "./lib/images";
+import { ChatSlot } from "./ui/ChatSlot";
+import { Contact } from "./ui/Contact";
+import { Footer } from "./ui/Footer";
+import { Header } from "./ui/Header";
+import { Method } from "./ui/Method";
+import { PanelHost } from "./ui/PanelHost";
+import { Profile } from "./ui/Profile";
+import { Projects } from "./ui/Projects";
+import { Roles } from "./ui/Roles";
+import { Stack } from "./ui/Stack";
+
+import type { SiteContent } from "@/content";
+import type { Locale } from "@/shared/content/locale";
+
+const sans = Geist({ subsets: ["latin"], variable: "--font-geist", display: "swap" });
+const mono = Geist_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-geist-mono", display: "swap" });
+
+/**
+ * Fantôme: the portfolio as one calm editorial page. Every section is
+ * server-rendered; the client islands are the menu, the project panel and
+ * gallery, the method animation, copy, the form and the rates.
+ * Elements the AI cursor drives carry `data-target` (see README.md).
+ */
+export function Fantome({ locale, content }: { locale: Locale; content: SiteContent }) {
+  const t = strings(locale);
+  const projects = content.projects.map((p) => ({
+    ...p,
+    shots: p.images.map((src) => optimized(src, 1920, GALLERY_SIZES)),
+  }));
+
+  return (
+    <div className={`fantome ${sans.variable} ${mono.variable}`}>
+      <PanelHost locale={locale} projects={projects}>
+        <Header locale={locale} name={content.profile.name} />
+        <main>
+          <Profile content={content} t={t} />
+          <Method content={content} t={t} />
+          <Roles content={content} t={t} />
+          <Projects content={content} t={t} />
+          <Stack content={content} t={t} />
+          <Contact locale={locale} content={content} t={t} />
+        </main>
+        <Footer content={content} />
+      </PanelHost>
+      {/* PHASE 2: the chat (fantome/chat/) replaces this slot. */}
+      <ChatSlot t={t} />
+    </div>
+  );
+}

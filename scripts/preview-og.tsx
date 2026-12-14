@@ -1,5 +1,5 @@
 /**
- * Renders the share card with sample copy, without the CMS, to look at it:
+ * Renders the share card with sample copy, to look at it:
  *
  *   bun scripts/preview-og.tsx [out.png]
  */
@@ -12,11 +12,11 @@ const out = process.argv[2] ?? "og-preview.png";
 const res = renderCard(
   {
     name: "Kévin Riou",
-    tagline: "fullstack web & mobile, freelance",
+    tagline: "fullstack web & mobile, en recherche de CDI",
     location: "Paris, France",
-    prefix: "shell portfolio",
-    banner: "Disponible pour de nouvelles missions à partir de mi-septembre",
-    placeholder: "posez une question, ou tapez /help",
+    prefix: "portfolio",
+    banner: "À la recherche d'un CDI, dès maintenant.",
+    placeholder: "posez une question",
     host: "nare.li",
   },
   await loadCardAssets(),

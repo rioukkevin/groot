@@ -1,0 +1,721 @@
+{
+ "profile": {
+  "name": "Kévin Riou",
+  "tagline": "fullstack web & mobile, open to a permanent role",
+  "location": "Paris, France",
+  "availability": "Looking for a permanent role (CDI), starting now.",
+  "sections_md": {
+   "about": "I'm Kévin — fullstack web and mobile developer in Paris, looking for a permanent role. I run Nareli.\n\nNine years in — a cooperative, a food manufacturer, a SaaS, a Swiss sensor company, and now the teams that hire Nareli — the job has stayed the same: be the one person who owns the architecture, the interface, the deploy, and the call when it breaks. Lately that meant rebuilding Muscintime's Shopify store for its new brand, and shipping tools of my own: Gantt MCP, which plans a project from a conversation, and Localhost Aliases, which gives every dev server a name.\n\nI work with AI the way I'd work with a strong junior: it writes a lot, I review everything, and I stay accountable for what ships.",
+   "now": "```diff\n  ## Availability\n  \n- Closed to new missions until 2027.\n+ Looking for a permanent role (CDI), starting now.\n+ Fullstack web & mobile · say hi through the form below.\n  \n  ## Now\n+ Building Lili · a personal assistant, fully self-hosted.\n+ Published Overlitch · a store of overlays for Twitch streamers.\n```",
+   "rates": "- **development** · €600 / day · fullstack, web and mobile\n- **management** · €500 / day · leading a team or a project\n- **consulting** · €1 000 / day · architecture and technical direction\n- **fixed price** · when the scope is clear enough to be honest",
+   "contact": "- **email** · kevin@nare.li\n- **github** · github.com/rioukkevin\n- **linkedin** · in/kevinatooof\n\nParis, France · CET · français, english"
+  }
+ },
+ "projects": [
+  {
+   "key": "overlitch",
+   "name": "Overlitch",
+   "stack": [
+    "Next.js 16",
+    "React 19",
+    "Postgres/Drizzle",
+    "Better Auth",
+    "Polar",
+    "Vite",
+    "Twitch API"
+   ],
+   "year": "2026",
+   "status": "live",
+   "links": [
+    {
+     "label": "overlitch.com",
+     "url": "https://overlitch.com"
+    }
+   ],
+   "what": "A store of Twitch stream overlays: pay once, keep a lifetime license, paste one URL into OBS.",
+   "paragraphs": [
+    "Overlitch sells overlays for Twitch streamers: alerts, scenes, live boards. One payment gives a lifetime license with updates included, and no monthly fee.",
+    "An overlay is a single browser source in OBS. The URL holds only the license key: the overlay fetches a short-lived Twitch session and the buyer's customization from the site, then talks to Twitch directly, with BTTV, FFZ and 7TV for emotes. Switch scenes and the overlay follows; an edit in the dashboard reaches OBS within a minute, with no new URL to paste.",
+    "Before paying, the store's playground fires test events at the real overlay - subs, gifted subs, bits, raids - and lets you change its colors.",
+    "The catalog opens with more than twenty packs, each with its own universe: steampunk, origami, voxel, comic, and the rest."
+   ],
+   "bullets": [
+    "Store, customer dashboard and admin in one Next.js 16 app, in English and French",
+    "Postgres with Drizzle, Better Auth with magic links",
+    "Polar for payments, Etsy as a second sales channel",
+    "Each overlay is its own Vite bundle, built on a shared kit",
+    "Signed license keys, encrypted Twitch tokens"
+   ],
+   "images": [
+    "/projects/overlitch/Thumbnail.jpg",
+    "/projects/overlitch/Screen1.jpg",
+    "/projects/overlitch/Screen2.jpg",
+    "/projects/overlitch/Screen3.jpg"
+   ]
+  },
+  {
+   "key": "lili",
+   "name": "Lili",
+   "stack": [
+    "Python",
+    "llama.cpp",
+    "whisper.cpp",
+    "Kokoro",
+    "MCP",
+    "WebRTC",
+    "Electron",
+    "Expo"
+   ],
+   "year": "2026",
+   "status": "ongoing",
+   "links": [],
+   "what": "A personal voice assistant that runs entirely on my own hardware. No cloud inference.",
+   "paragraphs": [
+    "Lili is my assistant the way a human secretary would be: I hand her anything, she remembers it, files it and analyses it. When her memory lacks something, she searches the web on her own.",
+    "Everything runs at home. An always-on Mac is the host, reached from a second Mac, an iPhone, an iPad and an Apple Watch over Tailscale. Speech recognition, the language models and her voice are all local: nothing leaves for a cloud.",
+    "We talk like two people: either one can interrupt, and she may speak first on a subject in progress. She suggests, she never acts on her own.",
+    "Still in progress: the architecture and the design are settled, the core and the apps run on my development Mac, and the move to the host comes next."
+   ],
+   "bullets": [
+    "Core: one Python process - conversation, brain, memory, scheduled tasks",
+    "Voice: whisper.cpp, Silero VAD, Smart Turn and Kokoro, over WebRTC",
+    "Brain: llama.cpp, a small model always loaded, a larger one on demand",
+    "Memory: SQLite full-text search, and a self-hosted SearXNG for the web",
+    "Tools: each one a plain MCP server, added by its address",
+    "Interfaces: Electron on the Mac, Expo with Swift targets on iPhone, iPad and Watch"
+   ],
+   "images": [
+    "/projects/lili/Thumbnail.jpg",
+    "/projects/lili/Screen1.jpg",
+    "/projects/lili/Screen2.jpg",
+    "/projects/lili/Screen3.jpg"
+   ]
+  },
+  {
+   "key": "muscintime",
+   "name": "Muscintime",
+   "stack": [
+    "E-commerce",
+    "Web"
+   ],
+   "year": "2026",
+   "status": "live",
+   "links": [
+    {
+     "label": "Muscintime",
+     "url": "https://muscintime.fr"
+    }
+   ],
+   "what": "A brand rework for Muscintime called for a new Shopify website.",
+   "paragraphs": [
+    "After working in 2025 on a modular theme for Muscintime, to fix performance issues and give the CRO agency its autonomy, Muscintime needed a brand rework.",
+    "Nine months of work made that rework real: the website was entirely reviewed and the whole user experience reworked, so hundreds of thousands of visitors can buy the ~300 new products under the new brand.",
+    "On this project I was the technical reference for the Shopify side, and helped the CRO agency move onto the new version of the website and prepare the launch.",
+    "On 1 September 2026 the new website went live, ready to take thousands of orders.",
+    "The major technical challenge was making all of the following work together:\n- Shopify limitations\n- Modularity of the website\n- Performances\n- All connected apps redesign",
+    "Every part of this project ran into technical limits, and I had to find workarounds or solutions that were not documented anywhere. A lot of reverse engineering went into understanding how the different constraints actually work."
+   ],
+   "bullets": [],
+   "images": [
+    "/projects/muscintime/Thumbnail.jpg",
+    "/projects/muscintime/Screen1.jpg",
+    "/projects/muscintime/Screen2.jpg",
+    "/projects/muscintime/Screen3.jpg",
+    "/projects/muscintime/Screen4.jpg",
+    "/projects/muscintime/Screen5.jpg",
+    "/projects/muscintime/Screen6.jpg",
+    "/projects/muscintime/Screen7.jpg",
+    "/projects/muscintime/Screen8.jpg",
+    "/projects/muscintime/Screen9.jpg",
+    "/projects/muscintime/Screen10.jpg",
+    "/projects/muscintime/Screen11.jpg",
+    "/projects/muscintime/Screen12.jpg",
+    "/projects/muscintime/Screen13.jpg",
+    "/projects/muscintime/Screen14.jpg",
+    "/projects/muscintime/Screen15.jpg",
+    "/projects/muscintime/Screen16.jpg",
+    "/projects/muscintime/Screen17.jpg",
+    "/projects/muscintime/Screen18.jpg"
+   ]
+  },
+  {
+   "key": "gantt-mcp",
+   "name": "Gantt MCP",
+   "stack": [
+    "Gantt MCP",
+    "Freemium"
+   ],
+   "year": "2026",
+   "status": "live",
+   "links": [
+    {
+     "label": "gantt.nare.li",
+     "url": "https://gantt.nare.li/"
+    }
+   ],
+   "what": "An MCP service that spares you the pain of building Gantt charts by hand, and wins back the time.",
+   "paragraphs": [
+    "My analysis is that building Gantt charts today is a pain, while most companies already have an AI subscription in hand. Gantt MCP makes that subscription and project planning work together.",
+    "Connect it to Claude, ChatGPT, Codex, Cursor or any MCP client, describe the project in plain language, and it schedules every task across your team - dependencies, working calendars, resource capacity, critical path - then hands back a shareable chart URL and a PNG you can drop straight into a deck.",
+    "All of these capabilities, combined with the AI's reasoning and the extra information gathered from your task management apps and internal tools, help you build the most reliable Gantt for your projects.",
+    "Free for small and medium projects; collaborating on Gantts needs one small subscription, which will represent less than **0.01%** of your project cost."
+   ],
+   "bullets": [
+    "Dependency Scheduling",
+    "Working Calendars",
+    "Resources and specialties",
+    "Levelling and warnings",
+    "Group and WBS rollup",
+    "Critical Path and milestones",
+    "Progress and baselines",
+    "Any unit",
+    "SVG, PNG and CSV exports"
+   ],
+   "images": [
+    "/projects/gantt-mcp/Thumbnail.jpg",
+    "/projects/gantt-mcp/Screen1.jpg",
+    "/projects/gantt-mcp/Screen2.jpg"
+   ]
+  },
+  {
+   "key": "aliases",
+   "name": "Localhost Aliases",
+   "stack": [
+    "Mac native app and web"
+   ],
+   "year": "2026",
+   "status": "shipped",
+   "links": [
+    {
+     "label": "Website",
+     "url": "https://aliases.nare.li"
+    }
+   ],
+   "what": "A Mac app that gives every local dev server a memorable address, like http://groot.test, instead of a port number.",
+   "paragraphs": [
+    "Localhost Aliases keeps a small root agent on the machine and maps hostnames to 127.0.0.1 ports, so a project answers at a name you can remember and share across its tooling rather than at :3001 today and :3002 tomorrow.",
+    "Aliases are created from a native app, a CLI, or an MCP server, which means an AI coding agent working in a repo can name the dev server it just started. A project can carry its own alias in a small JSON file, so the mapping travels with the code.",
+    "While the app is running, adding or removing an alias needs no admin prompt; the one-time setup is the only moment macOS asks. Project aliases are plain http on purpose: a local development address has nothing to protect and nothing to certify.",
+    "Shipped in 2026 as part of the Nareli tooling, and used daily on every project here, this one included."
+   ],
+   "bullets": [],
+   "images": [
+    "/projects/aliases/Thumbnail.jpg",
+    "/projects/aliases/Screen1.jpg"
+   ]
+  },
+  {
+   "key": "portfolio",
+   "name": "Portfolio",
+   "stack": [
+    "Everything"
+   ],
+   "year": "2021",
+   "status": "live",
+   "links": [
+    {
+     "label": "Nareli",
+     "url": "https://nare.li"
+    }
+   ],
+   "what": "Since 2015 I have built many versions of this portfolio, each one to experiment with a technology.",
+   "paragraphs": [
+    "Version 1:\n- Full HTML/CSS \n- With the goal of replacing JavaScript interaction handling with CSS",
+    "Version 2:\n- NodeJS\n- Server-side rendering with a templating library",
+    "Version 3: \n- Experimenting with the Laravel framework",
+    "Version 4:\n- React",
+    "Version 5:\n- Animations\n- Invisible page transition",
+    "Version 6:\n- Skills oriented\n- Mobile oriented",
+    "Version 7: \n- 3D design\n- Particle animations\n- Using AI to generate assets on demand",
+    "Version 8:\n- Procedural generation\n- AI sub-agents and AI automations",
+    "Current:\n- Centralising my legal entities\n- Evolving with AI\n- Claude-style design"
+   ],
+   "bullets": [],
+   "images": [
+    "/projects/portfolio/Screen1_0.jpg",
+    "/projects/portfolio/Screen1_1.jpg",
+    "/projects/portfolio/Screen1_2.jpg",
+    "/projects/portfolio/Screen2_0.jpg",
+    "/projects/portfolio/Screen2_1.jpg",
+    "/projects/portfolio/Screen2_2.jpg",
+    "/projects/portfolio/Screen2_3.jpg"
+   ]
+  },
+  {
+   "key": "vscode-commit",
+   "name": "VSCode Git Commit",
+   "stack": [
+    "TypeScript",
+    "VSCode API"
+   ],
+   "year": "2022",
+   "status": "on hold",
+   "links": [
+    {
+     "label": "Marketplace",
+     "url": null
+    },
+    {
+     "label": "Documentation",
+     "url": null
+    },
+    {
+     "label": "UI settings generator",
+     "url": null
+    }
+   ],
+   "what": "A VSCode extension that templates commit messages in the editor.",
+   "paragraphs": [
+    "An extension that standardises Git commit messages from inside VSCode: an interface that generates structured, consistent messages, so a project's history stays readable.",
+    "The idea came out of company work, where every developer wrote commit messages their own way and the history became hard to follow. A uniform frame makes the convention the path of least resistance rather than a document nobody opens.",
+    "Over 40 stars on GitHub and more than 20 000 downloads. The numbers say it found the developers who had the same problem.",
+    "After the first release I added a dedicated site: a configuration generator with a real interface, and a web version of the documentation.",
+    "Development is on hold, deliberately. The successor extends the same idea across multiple editors from a single, more flexible configuration file."
+   ],
+   "bullets": [],
+   "images": [
+    "/projects/vscode-commit/Thumbnail.jpg",
+    "/projects/vscode-commit/Screen1.jpg",
+    "/projects/vscode-commit/Screen2.jpg",
+    "/projects/vscode-commit/Demo.gif"
+   ]
+  },
+  {
+   "key": "diagevol",
+   "name": "Diagevol",
+   "stack": [
+    "Web",
+    "design & build"
+   ],
+   "year": "2021",
+   "status": "shipped",
+   "links": [
+    {
+     "label": "Website",
+     "url": "https://diagevol.fr"
+    }
+   ],
+   "what": "The showcase site for Alpha8's SaaS product, DiagEvol.",
+   "paragraphs": [
+    "Built during full-time work at Alpha8: the showcase site diagevol.fr, taken from partial mockups through to production.",
+    "Diagevol is Alpha8's questionnaire and diagnostics SaaS. The site had to make its features legible — custom questionnaires, automatic analysis of responses, generated professional reports — and show how it changes the way a company collects and reads its own data.",
+    "I produced the graphics and built most of the site alone, against a tight deadline, which meant prioritising the modules that carried the business case and letting the rest wait."
+   ],
+   "bullets": [],
+   "images": [
+    "/projects/diagevol/Thumbnail.jpg",
+    "/projects/diagevol/Screen1.jpg",
+    "/projects/diagevol/Screen2.jpg",
+    "/projects/diagevol/Screen3.jpg",
+    "/projects/diagevol/Screen4.jpg",
+    "/projects/diagevol/Screen5.jpg"
+   ]
+  },
+  {
+   "key": "britch",
+   "name": "Britch",
+   "stack": [
+    "Chrome extension",
+    "JavaScript"
+   ],
+   "year": "—",
+   "status": "live",
+   "links": [
+    {
+     "label": "Chrome Web Store",
+     "url": null
+    }
+   ],
+   "what": "A Chrome extension adding a brightness and contrast gauge to Twitch.",
+   "paragraphs": [
+    "Britch gives Twitch viewers precise control over the brightness and contrast of a live stream, so the picture can be tuned to the screen it is actually being watched on.",
+    "It started from a complaint heard often: viewers could not clearly make out what was happening on screen.",
+    "Twitch's video is frequently darker than what the streamer sent, which hurts most on horror games and dark scenes. Every viewer's display is different too, so the adjustment has to be per-person rather than global."
+   ],
+   "bullets": [],
+   "images": [
+    "/projects/britch/Thumbnail.jpg",
+    "/projects/britch/Screen1.jpg",
+    "/projects/britch/Screen2.jpg"
+   ]
+  },
+  {
+   "key": "outrans-counter",
+   "name": "Outrans Counter",
+   "stack": [
+    "Web",
+    "multi-device sync"
+   ],
+   "year": "—",
+   "status": "shipped",
+   "links": [],
+   "what": "A synced entry counter for the Outrans association's 15-year event.",
+   "paragraphs": [
+    "A mobile web app built for the Outrans association's fifteenth anniversary. Capacity was limited, so volunteers needed a counter synchronised across several devices to manage entries precisely.",
+    "Access is gated with hashed codes — light, but enough that only the volunteers running the door can reach the data.",
+    "Beyond counting, custom scripts generate detailed statistics, giving the association a picture of how the event actually ran and something to plan the next one against."
+   ],
+   "bullets": [],
+   "images": [
+    "/projects/outrans-counter/Thumbnail.jpg",
+    "/projects/outrans-counter/Screen1.jpg",
+    "/projects/outrans-counter/Screen2.jpg",
+    "/projects/outrans-counter/Screen3.jpg"
+   ]
+  }
+ ],
+ "roles": [
+  {
+   "key": "nareli",
+   "title": "CEO",
+   "company": "Nareli",
+   "when": "2024 — now",
+   "where": "Paris / remote",
+   "sections": [
+    {
+     "label": "Scope",
+     "text": "Founded Nareli. All freelance fullstack work runs through it — scoping, architecture, delivery, and the support call after."
+    },
+    {
+     "label": "History",
+     "text": "Traded as ooof.dev from August 2024; the practice became Nareli in October 2025. Same work, one name."
+    },
+    {
+     "label": "Doing",
+     "text": "Fullstack and mobile builds for teams that need one person to own the whole thing."
+    }
+   ]
+  },
+  {
+   "key": "technis",
+   "title": "Fullstack developer",
+   "company": "Technis",
+   "when": "2022 — 2024",
+   "where": "Paris",
+   "sections": [
+    {
+     "label": "Company",
+     "text": "Swiss smart-flooring company: sensor floors that track movement across sport, healthcare and retail spaces."
+    },
+    {
+     "label": "Scope",
+     "text": "Web applications presenting the results of that data, plus the architecture behind them for an experiment team."
+    },
+    {
+     "label": "Led",
+     "text": "A developer team for three months at international level, and one project end to end — idea, production, support, timeline, and the people on it."
+    },
+    {
+     "label": "Shipped",
+     "text": "Worked the Olympics project at its start, while the company recruited a dedicated team for it."
+    },
+    {
+     "label": "Left",
+     "text": "A documentation habit in the web team, and better frontend practice than I found."
+    }
+   ]
+  },
+  {
+   "key": "freelance",
+   "title": "Freelance web developer",
+   "company": "",
+   "when": "2020 — 2022",
+   "where": "France",
+   "sections": [
+    {
+     "label": "Scope",
+     "text": "Independent web development, run alongside the Alpha8 contract for most of its length."
+    },
+    {
+     "label": "Doing",
+     "text": "Fullstack builds for whoever needed one, under my own name before ooof.dev existed."
+    }
+   ]
+  },
+  {
+   "key": "alpha8",
+   "title": "Fullstack developer",
+   "company": "Alpha8",
+   "when": "2020 — 2022",
+   "where": "Denée",
+   "sections": [
+    {
+     "label": "Company",
+     "text": "An all-in-one SaaS in the shape of Google Workspace, aimed at consultants."
+    },
+    {
+     "label": "Scope",
+     "text": "Fullstack on part of the platform, then the architecture for scaling it. Two years, two contracts, same work."
+    },
+    {
+     "label": "Led",
+     "text": "A team building the customizable report generator — the most complex section of the product."
+    },
+    {
+     "label": "Solved",
+     "text": "Made the systems talk to each other with Apollo federation, and built a dev environment people would actually use."
+    },
+    {
+     "label": "Also",
+     "text": "Designed the application's UI, and advised the founders on where the company should go."
+    }
+   ]
+  },
+  {
+   "key": "pasquier",
+   "title": "R&D assistant",
+   "company": "Brioche Pasquier",
+   "when": "2019 — 2020",
+   "where": "Les Cerqueux",
+   "sections": [
+    {
+     "label": "Company",
+     "text": "French food manufacturer with an IT department running its own R&D on internal tooling."
+    },
+    {
+     "label": "Built",
+     "text": "A UI kit in Vue 2, designed around how internal users actually worked, and the ecosystem around it."
+    },
+    {
+     "label": "Shipped",
+     "text": "Modular reusable components teams assembled software from, cutting build time on internal projects."
+    },
+    {
+     "label": "Taught",
+     "text": "Trained the department's developers on the ecosystem and wrote the documentation for every choice in it."
+    }
+   ]
+  },
+  {
+   "key": "triskalia",
+   "title": "Web developer",
+   "company": "Triskalia",
+   "when": "2018 — 2019",
+   "where": "Landerneau",
+   "sections": [
+    {
+     "label": "Company",
+     "text": "Major French agricultural cooperative, now Eureden, in the middle of a digital transformation."
+    },
+    {
+     "label": "Scope",
+     "text": "Frontend for web and mobile, and the architecture for Vue-based applications."
+    },
+    {
+     "label": "Led",
+     "text": "The move to Vue as the primary frontend framework, with the team."
+    },
+    {
+     "label": "Built",
+     "text": "An accounting management app, a parcel-tracking web app farmers used to follow their land, and a complex timeline view written in plain JavaScript for the old systems."
+    }
+   ]
+  },
+  {
+   "key": "cdg29",
+   "title": "IT technician",
+   "company": "CDG29",
+   "when": "2017 — 2018",
+   "where": "Quimper",
+   "sections": [
+    {
+     "label": "Where",
+     "text": "Centre de Gestion de la Fonction Publique Territoriale du Finistère."
+    },
+    {
+     "label": "Scope",
+     "text": "IT technician, on apprenticeship. The first one."
+    }
+   ]
+  }
+ ],
+ "education": [
+  {
+   "when": "2019 — 2021",
+   "what": "MBA · Expert en Système d'information",
+   "where": "MyDigitalSchool Angers"
+  },
+  {
+   "when": "2018 — 2019",
+   "what": "Licence pro · Web technologies",
+   "where": "Université de Rennes I"
+  },
+  {
+   "when": "2016 — 2018",
+   "what": "DUT Informatique",
+   "where": "Université de Rennes I Lannion"
+  }
+ ],
+ "stack": [
+  {
+   "group": "languages",
+   "items": [
+    "TypeScript",
+    "JavaScript"
+   ]
+  },
+  {
+   "group": "frontend",
+   "items": [
+    "React",
+    "Next.js",
+    "Tailwind",
+    "CSS-in-JS",
+    "Vue",
+    "Nuxt"
+   ]
+  },
+  {
+   "group": "backend",
+   "items": [
+    "Node",
+    "NestJS",
+    "Koa",
+    "GraphQL",
+    "REST",
+    "Socket.io"
+   ]
+  },
+  {
+   "group": "mobile",
+   "items": [
+    "React Native",
+    "Expo"
+   ]
+  },
+  {
+   "group": "data",
+   "items": [
+    "PostgreSQL",
+    "MongoDB",
+    "Firebase",
+    "Redis"
+   ]
+  },
+  {
+   "group": "ai",
+   "items": [
+    "AI-assisted",
+    "Reviewing",
+    "Querying",
+    "Automations",
+    "Embeddings"
+   ]
+  },
+  {
+   "group": "infra",
+   "items": [
+    "Docker",
+    "Kubernetes",
+    "Helm",
+    "Vercel",
+    "Netlify",
+    "OVHcloud"
+   ]
+  },
+  {
+   "group": "testing",
+   "items": [
+    "Bun Tests",
+    "Vitest",
+    "Jest"
+   ]
+  }
+ ],
+ "softSkills": [
+  {
+   "group": "leading",
+   "items": [
+    "Project ownership",
+    "Technical direction",
+    "Team management",
+    "Hiring input"
+   ]
+  },
+  {
+   "group": "working with people",
+   "items": [
+    "Mentoring",
+    "Teaching",
+    "Empathy",
+    "Communication",
+    "Saying no to scope creep"
+   ]
+  },
+  {
+   "group": "how I work",
+   "items": [
+    "Taking a step back",
+    "Suggesting improvements at balanced cost",
+    "Autonomy",
+    "Constant review while in development"
+   ]
+  }
+ ],
+ "resume_txt": "KÉVIN RIOU — FULLSTACK WEB & MOBILE DEVELOPER\nParis, France · kevin@nare.li · github.com/rioukkevin · in/kevinatooof\n\nEXPERIENCE\n2024—now   CEO · Nareli (ooof.dev until Oct 2025) · Paris / remote\n2022—2024  Fullstack developer · Technis · Paris\n2020—2022  Freelance web developer · France\n2020—2022  Fullstack developer · Alpha8 · Denée\n2019—2020  R&D assistant · Brioche Pasquier · Les Cerqueux\n2018—2019  Web developer · Triskalia (Eureden) · Landerneau\n2017—2018  IT technician · CDG29 · Quimper\n\nEDUCATION\n2019—2021  MBA Expert en Système d'information · MyDigitalSchool Angers\n2018—2019  Licence pro Web technologies · Université de Rennes I\n2016—2018  DUT Informatique · Université de Rennes I\n\nSTACK\nTypeScript, React/Next.js, Vue/Nuxt, Node/NestJS, GraphQL, React Native,\nPostgreSQL, MongoDB, Docker, Kubernetes\n\nAVAILABILITY\nLooking for a permanent role (CDI), starting now.\n",
+ "locale": "en",
+ "portrait": "/me.jpg",
+ "cv": {
+  "fr": "/cv/Kevin-RIOU-CV-fr.pdf",
+  "en": "/cv/Kevin-RIOU-CV-en.pdf"
+ },
+ "method": {
+  "title": "From people to code, and back",
+  "lede": "A project starts with someone who has a problem, and ends when that person uses the result. In between: a need to clarify, AI to move faster, and code to ship. Here is how I connect the four.",
+  "stages": [
+   {
+    "word": "Human",
+    "h": "Listen first",
+    "p": "Before the tech, there are people: the ones who will use the tool, pay for it and maintain it. I take the time to understand their day, their constraints and their words.",
+    "ex": [
+     {
+      "role": "technis"
+     },
+     {
+      "role": "pasquier"
+     }
+    ]
+   },
+   {
+    "word": "Need",
+    "h": "Name the real problem",
+    "p": "A request isn't always the need. I rephrase, break it down, estimate, and turn down scope creep. A clear need makes everything else simpler.",
+    "ex": [
+     {
+      "project": "muscintime"
+     },
+     {
+      "project": "gantt-mcp"
+     }
+    ]
+   },
+   {
+    "word": "AI",
+    "h": "Move faster, keep the judgment",
+    "p": "AI writes a lot; I review everything and stay accountable for what ships. I use it to code and to review, and I also build products with it.",
+    "ex": [
+     {
+      "project": "lili"
+     },
+     {
+      "project": "portfolio"
+     }
+    ]
+   },
+   {
+    "word": "Development",
+    "h": "Carry the whole path",
+    "p": "Architecture, interface, deployment, support: I carry the whole thing, web and mobile. Code should stay readable for the next person who opens it.",
+    "ex": [
+     {
+      "project": "overlitch"
+     },
+     {
+      "role": "alpha8"
+     }
+    ]
+   }
+  ],
+  "back": "…then back to people: ship, listen to what gets in the way, start again."
+ }
+}

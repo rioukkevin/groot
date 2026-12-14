@@ -6,8 +6,8 @@ import type { Locale } from "@/shared/content/locale";
 /**
  * Runs the intent classifier — whichever tier is on duty.
  *
- * The light model here is the one trained by `ml/train.py`: 200 KB per
- * language, fetched with the page, nine intents. Once `model-tiers.ts` has the
+ * The light model here is the one trained by `ml/train.py`: about 240 KB per
+ * language, fetched with the page, thirteen intents. Once `model-tiers.ts` has the
  * full model in memory, `classify()` uses that instead; the caller sees the
  * same shape either way, plus which tier answered so the transcript can say.
  *
@@ -23,7 +23,7 @@ import type { Locale } from "@/shared/content/locale";
  * predictions without ever throwing.
  */
 
-interface IntentModel {
+export interface IntentModel {
   version: number;
   buckets: number;
   ngram: [number, number];
@@ -144,6 +144,12 @@ export async function classify(
   const model = await load(locale);
   if (!model) return null;
   return classifyLight(question, model);
+}
+
+/** Hands the light model over directly, without a fetch — for tests and for
+ *  any caller that already holds the JSON. */
+export function setLightModel(locale: Locale, model: IntentModel): void {
+  cache.set(locale, Promise.resolve(model));
 }
 
 /** Warms the light model so the first question does not pay for the fetch. */

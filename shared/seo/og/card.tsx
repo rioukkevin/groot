@@ -3,8 +3,7 @@ import { ImageResponse } from "next/og";
 /**
  * The share card, drawn from plain strings.
  *
- * Kept apart from the route so it can be rendered without the CMS: the route
- * reads the content and hands it over, and a script can hand over sample text
+ * Kept apart from the route: the route reads the content and hands it over, and a script can hand over sample text
  * to look at the card in a viewer. Everything the renderer needs — the two
  * font faces and the buddy portrait — comes in as bytes, read by the caller.
  */

@@ -1,47 +1,34 @@
-import { getShellContent } from "@/shared/content/cms";
+import { firstParagraph } from "@/shared/content/derive";
 import { SITE_URL } from "@/shared/seo/seo";
 
+import type { SiteContent } from "@/content";
 import type { Locale } from "@/shared/content/locale";
 import type { Metadata } from "next";
 
 /**
- * The page head, built from the CMS, for whichever page asks.
- *
- * Every page on the site describes the same person with the same content, so
- * the title, the description and the keywords are computed once here. What
- * differs is only *where* the page lives: `path` is everything after the
- * locale — "" for the switcher, "/terminal" for an experience — and it is
- * what the canonical, the alternates and the Open Graph URL point at, so no
- * two pages claim the same address.
+ * The page head, from the static content. There is one page per locale, so
+ * the canonical is the locale root and the alternates are the other one.
  */
-export async function pageMetadata(
-  locale: Locale,
-  path = "",
-): Promise<Metadata> {
-  const c = await getShellContent(locale);
-  const title = `${c.name} — ${c.tagline}`;
-  const description = c.about.split("\n")[0];
+export function pageMetadata(c: SiteContent, locale: Locale): Metadata {
+  const title = `${c.profile.name} — ${c.profile.tagline}`;
+  const description = firstParagraph(c.profile.sections_md.about);
 
   return {
     title,
     description,
     metadataBase: new URL(SITE_URL),
     alternates: {
-      canonical: `/${locale}${path}`,
-      languages: {
-        en: `/en${path}`,
-        fr: `/fr${path}`,
-        "x-default": `/en${path}`,
-      },
+      canonical: `/${locale}`,
+      languages: { en: "/en", fr: "/fr", "x-default": "/en" },
     },
     openGraph: {
       type: "profile",
       locale: locale === "fr" ? "fr_FR" : "en_GB",
       alternateLocale: locale === "fr" ? "en_GB" : "fr_FR",
-      url: `${SITE_URL}/${locale}${path}`,
+      url: `${SITE_URL}/${locale}`,
       title,
       description,
-      siteName: c.name,
+      siteName: c.profile.name,
     },
     twitter: { card: "summary_large_image", title, description },
     robots: {
@@ -50,8 +37,8 @@ export async function pageMetadata(
       googleBot: { index: true, follow: true, "max-snippet": -1 },
     },
     keywords: [
-      ...Object.values(c.projects).map((p) => p.name),
-      ...c.stack.flatMap(([, , items]) => items),
+      ...c.projects.map((p) => p.name),
+      ...c.stack.flatMap((g) => g.items),
     ].slice(0, 24),
   };
 }

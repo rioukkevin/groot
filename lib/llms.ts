@@ -1,50 +1,62 @@
+import { contactChannels, firstParagraph, linkMd, looseText, rates } from "@/shared/content/derive";
+import { isLocale } from "@/shared/content/locale";
 import { SITE_URL } from "@/shared/seo/seo";
-import { LANG_LABEL, resumesFor } from "@/shared/content/resume";
 
-import type { ShellContentData } from "@/shared/content/shell-content";
+import type { SiteContent } from "@/content";
 import type { Locale } from "@/shared/content/locale";
 
 /**
- * The site as markdown, for language models.
- *
- * A terminal is a hostile read for a crawler and worse for a model: the content
- * arrives as a transcript, interleaved with UI. This is the same CMS content in
- * the shape a model handles best — headed sections, short lines, no chrome.
+ * The site as markdown, for language models: the same static content in the
+ * shape a model handles best — headed sections, short lines, no chrome.
+ * `full` keeps every paragraph; otherwise each item is cut to a line.
  */
-export function llmsTxt(c: ShellContentData, locale: Locale, full: boolean) {
+export function llmsTxt(c: SiteContent, locale: Locale, full: boolean) {
   const L = (s: string) => s.replace(/\s+/g, " ").trim();
+  const short = (s: string) => (full ? L(s) : L(s).slice(0, 160));
+  const { profile } = c;
+  const other: Locale = locale === "en" ? "fr" : "en";
+
   const out: string[] = [
-    `# ${c.name}`,
+    `# ${profile.name}`,
     "",
-    `> ${L(c.tagline)}. ${L(c.about.split("\n")[0])}`,
+    `> ${L(profile.tagline)}. ${firstParagraph(profile.sections_md.about)}`,
     "",
     `- Language of this file: ${locale}`,
-    `- Other language: ${SITE_URL}/${locale === "en" ? "fr" : "en"}`,
-    `- Availability: ${c.nowHeadline}`,
+    `- This page: ${SITE_URL}/${locale}`,
+    `- Other language: ${SITE_URL}/${other}`,
+    `- Location: ${profile.location}`,
+    `- Availability: ${profile.availability}`,
     "",
   ];
 
   out.push("## Contact", "");
-  for (const [label, value] of c.contact) out.push(`- ${label}: ${value}`);
-  for (const f of resumesFor(locale)) out.push(`- CV (PDF, ${LANG_LABEL[f.lang]}): ${SITE_URL}${f.href}`);
-  if (c.contactFooter) out.push("", c.contactFooter);
+  for (const ch of contactChannels(c)) out.push(`- ${ch.label}: ${ch.value}`);
+  out.push(`- CV (PDF, ${locale}): ${SITE_URL}${c.cv[locale]}`);
+  out.push(`- CV (PDF, ${other}): ${SITE_URL}${c.cv[other]}`);
+  out.push(`- Contact form: ${SITE_URL}/${locale}#contact`);
+  const note = looseText(profile.sections_md.contact);
+  if (note) out.push("", note);
   out.push("");
 
   out.push("## Experience", "");
   for (const r of c.roles) {
-    out.push(`### ${r.what} — ${r.where} (${r.when})`, "");
-    for (const d of r.detail) out.push(full ? `- ${L(d)}` : `- ${L(d).slice(0, 160)}`);
+    out.push(`### ${r.title} — ${r.company}${r.where ? `, ${r.where}` : ""} (${r.when})`, "");
+    for (const s of r.sections) {
+      out.push(`- ${s.label ? `${s.label}: ` : ""}${short(s.text)}`);
+      if (full) for (const i of s.items ?? []) out.push(`  - ${L(i)}`);
+    }
     out.push("");
   }
 
   out.push("## Projects", "");
-  for (const p of Object.values(c.projects)) {
-    out.push(`### ${p.name}`, "", `${L(p.what)}`, "", `- Stack: ${p.stack}`,
+  for (const p of c.projects) {
+    out.push(`### ${p.name}`, "", L(p.what), "", `- Stack: ${p.stack.join(", ")}`,
       `- Year: ${p.year}`, `- Status: ${p.status}`);
-    if (p.links.length) out.push(`- Links: ${p.links.join(", ")}`);
+    if (p.links.length) out.push(`- Links: ${p.links.map(linkMd).join(", ")}`);
     if (full) {
       out.push("");
-      for (const d of p.detail) out.push(L(d), "");
+      for (const para of p.paragraphs) out.push(L(para), "");
+      for (const b of p.bullets) out.push(`- ${L(b)}`);
     }
     out.push("");
   }
@@ -54,14 +66,13 @@ export function llmsTxt(c: ShellContentData, locale: Locale, full: boolean) {
   out.push("");
 
   out.push("## Skills", "");
-  for (const [group, , items] of [...c.stack, ...c.softSkills]) {
-    out.push(`- ${group}: ${items.join(", ")}`);
-  }
+  for (const g of [...c.stack, ...c.softSkills]) out.push(`- ${g.group}: ${g.items.join(", ")}`);
   out.push("");
 
-  if (c.rates.length) {
+  const r = rates(c);
+  if (r.length) {
     out.push("## Rates", "");
-    for (const [label, value] of c.rates) out.push(`- ${label}: ${value}`);
+    for (const x of r) out.push(`- ${x.label}: ${x.value}`);
     out.push("");
   }
 
@@ -72,4 +83,12 @@ export function llmsTxt(c: ShellContentData, locale: Locale, full: boolean) {
     "");
 
   return out.join("\n");
+}
+
+/** The locale a plain-text request asks for: `?lang=`, then Accept-Language. */
+export function requestedLocale(req: Request): Locale {
+  const asked = new URL(req.url).searchParams.get("lang");
+  if (isLocale(asked)) return asked;
+  const header = req.headers.get("accept-language") ?? "";
+  return header.toLowerCase().startsWith("fr") ? "fr" : "en";
 }

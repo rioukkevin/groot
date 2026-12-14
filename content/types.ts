@@ -1,0 +1,96 @@
+/**
+ * The shape of everything the site says about Kévin, one object per locale.
+ *
+ * The data lives beside this file as `site.<locale>.json`, exported once from
+ * the former CMS and edited by hand from now on. French and English share the
+ * same keys and the same order, so a key found in one locale exists in the
+ * other.
+ */
+
+export interface Link {
+  label: string;
+  /** Null when the thing exists but has no public address yet. */
+  url: string | null;
+}
+
+export interface Project {
+  key: string;
+  name: string;
+  stack: string[];
+  /** A year, or "—" when undated. */
+  year: string;
+  status: string;
+  links: Link[];
+  /** One-line summary. */
+  what: string;
+  paragraphs: string[];
+  bullets: string[];
+  /** Public paths, thumbnail first. */
+  images: string[];
+}
+
+export interface RoleSection {
+  /** "Périmètre", "Livré"…; null for an unlabelled paragraph. */
+  label: string | null;
+  text: string;
+  items?: string[];
+}
+
+export interface Role {
+  key: string;
+  title: string;
+  company: string;
+  when: string;
+  where: string;
+  sections: RoleSection[];
+}
+
+export interface Study {
+  when: string;
+  what: string;
+  where: string;
+}
+
+export interface Group {
+  group: string;
+  items: string[];
+}
+
+export interface MethodStage {
+  /** Humain / Besoin / IA / Développement. */
+  word: string;
+  h: string;
+  p: string;
+  /** Real examples: a project key or a role key. */
+  ex: ({ project: string } | { role: string })[];
+}
+
+export interface Method {
+  title: string;
+  lede: string;
+  stages: MethodStage[];
+  back: string;
+}
+
+export interface Profile {
+  name: string;
+  tagline: string;
+  location: string;
+  availability: string;
+  /** Markdown blocks. `now` is a diff block; `rates` is shown only when asked. */
+  sections_md: { about: string; now: string; rates: string; contact: string };
+}
+
+export interface SiteContent {
+  locale: "fr" | "en";
+  profile: Profile;
+  method: Method;
+  projects: Project[];
+  roles: Role[];
+  education: Study[];
+  stack: Group[];
+  softSkills: Group[];
+  resume_txt: string;
+  portrait: string;
+  cv: { fr: string; en: string };
+}

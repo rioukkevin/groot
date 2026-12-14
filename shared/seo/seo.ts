@@ -1,4 +1,6 @@
-import type { ShellContentData } from "@/shared/content/shell-content";
+import { contactChannels, email, firstParagraph } from "@/shared/content/derive";
+
+import type { SiteContent } from "@/content";
 import type { Locale } from "@/shared/content/locale";
 
 /** Canonical origin. Vercel sets the deployment URL; fall back to the domain. */
@@ -14,27 +16,18 @@ export const SITE_URL = (
  *
  * Person is the entity search engines and assistants resolve a name against;
  * ProfilePage tells them this page *is* that person's profile rather than a
- * page mentioning them. Both are generated from the CMS, so they cannot drift
- * from what the site says.
- *
- * `path` is everything after the locale, so the ProfilePage names the page it
- * is actually embedded in rather than the locale root.
+ * page mentioning them. Both are generated from the static content, so they
+ * cannot drift from what the page says.
  */
-export function personJsonLd(
-  content: ShellContentData,
-  locale: Locale,
-  path = "",
-) {
-  const email = content.contact.find(([, v]) => v.includes("@"))?.[1];
-  const sameAs = content.contact
-    .map(([, v]) => v)
-    .filter((v) => v.includes("."))
-    .filter((v) => !v.includes("@"))
+export function personJsonLd(c: SiteContent, locale: Locale) {
+  const { profile } = c;
+  const about = firstParagraph(profile.sections_md.about);
+  const mail = email(c);
+  const city = profile.location.split(",")[0].trim();
+  const sameAs = contactChannels(c)
+    .map((ch) => ch.value)
+    .filter((v) => v.includes(".") && !v.includes("@"))
     .map((v) => (v.startsWith("http") ? v : `https://${v}`));
-
-  const knows = [...content.stack, ...content.softSkills].flatMap(
-    ([, , items]) => items,
-  );
 
   return {
     "@context": "https://schema.org",
@@ -42,39 +35,30 @@ export function personJsonLd(
       {
         "@type": "Person",
         "@id": `${SITE_URL}/#person`,
-        name: content.name,
-        description: content.about,
-        jobTitle: content.tagline,
-        email: email ? `mailto:${email}` : undefined,
+        name: profile.name,
+        description: about,
+        jobTitle: profile.tagline,
+        email: mail ? `mailto:${mail}` : undefined,
         url: SITE_URL,
+        image: `${SITE_URL}${c.portrait}`,
         sameAs,
-        knowsAbout: knows,
+        knowsAbout: [...c.stack, ...c.softSkills].flatMap((g) => g.items),
         knowsLanguage: ["fr", "en"],
-        address: {
-          "@type": "PostalAddress",
-          addressLocality: content.location.split(",")[0].trim(),
-          addressCountry: "FR",
-        },
-        alumniOf: content.education.map((e) => ({
-          "@type": "EducationalOrganization",
-          name: e.where,
-        })),
+        address: { "@type": "PostalAddress", addressLocality: city, addressCountry: "FR" },
+        alumniOf: c.education.map((e) => ({ "@type": "EducationalOrganization", name: e.where })),
         hasOccupation: {
           "@type": "Occupation",
-          name: content.tagline,
-          occupationLocation: {
-            "@type": "City",
-            name: content.location.split(",")[0].trim(),
-          },
+          name: profile.tagline,
+          occupationLocation: { "@type": "City", name: city },
         },
       },
       {
         "@type": "ProfilePage",
-        "@id": `${SITE_URL}/${locale}${path}#page`,
-        url: `${SITE_URL}/${locale}${path}`,
+        "@id": `${SITE_URL}/${locale}#page`,
+        url: `${SITE_URL}/${locale}`,
         inLanguage: locale,
-        name: `${content.name} — ${content.tagline}`,
-        description: content.about,
+        name: `${profile.name} — ${profile.tagline}`,
+        description: about,
         mainEntity: { "@id": `${SITE_URL}/#person` },
         isPartOf: { "@id": `${SITE_URL}/#website` },
       },
@@ -82,16 +66,17 @@ export function personJsonLd(
         "@type": "WebSite",
         "@id": `${SITE_URL}/#website`,
         url: SITE_URL,
-        name: `${content.name} — portfolio`,
+        name: `${profile.name} — portfolio`,
         inLanguage: ["en", "fr"],
         publisher: { "@id": `${SITE_URL}/#person` },
       },
-      ...Object.values(content.projects).map((p) => ({
+      ...c.projects.map((p) => ({
         "@type": "CreativeWork",
         name: p.name,
         description: p.what,
-        about: p.stack,
+        keywords: p.stack.join(", "),
         dateCreated: /^\d{4}/.test(p.year) ? p.year.slice(0, 4) : undefined,
+        image: p.images[0] ? `${SITE_URL}${p.images[0]}` : undefined,
         creator: { "@id": `${SITE_URL}/#person` },
         inLanguage: locale,
       })),

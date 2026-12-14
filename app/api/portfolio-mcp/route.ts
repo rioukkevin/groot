@@ -1,5 +1,5 @@
+import { getContent } from "@/content";
 import { TOOLS, toolByName, toolManifest } from "@/lib/mcp-tools";
-import { getShellContent } from "@/shared/content/cms";
 import { isLocale } from "@/shared/content/locale";
 
 import type { Locale } from "@/shared/content/locale";
@@ -10,10 +10,6 @@ import type { Locale } from "@/shared/content/locale";
  * JSON-RPC 2.0 over HTTP POST, which is the transport an agent can reach
  * without a session. Read-only by construction: `TOOLS` has no mutating entry,
  * so there is nothing to authorise and no state to protect.
- *
- * This is separate from Payload's MCP plugin at /api/mcp, which exposes the
- * CMS itself behind an API key. This one answers questions about Kévin to
- * anyone asking, and lives at /api/portfolio-mcp so the two never collide.
  */
 
 const VERSION = "2024-11-05";
@@ -67,8 +63,7 @@ export async function POST(req: Request) {
       ? (asked as Locale)
       : "en";
 
-    const content = await getShellContent(locale);
-    const result = tool.run(args, content);
+    const result = tool.run(args, getContent(locale));
     return rpc(id, {
       content: [{ type: "text", text: JSON.stringify(result, null, 2) }],
       isError: false,

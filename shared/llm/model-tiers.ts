@@ -87,6 +87,19 @@ export const getServerTierSnapshot = (): TierSnapshot => SERVER_SNAPSHOT;
 /** The full model for a locale, or null while the light one is still on duty. */
 export const fullModel = (locale: Locale): ChatModel | null => models[locale] ?? null;
 
+/** Puts a parsed full model on duty without the download, or takes it off
+ *  duty with null — for tests, which have the file on disk and no window to
+ *  wait on. */
+export function setFullModel(locale: Locale, model: ChatModel | null): void {
+  if (model) {
+    models[locale] = model;
+    set(locale, { status: "ready", header: model.header });
+  } else {
+    delete models[locale];
+    set(locale, idle());
+  }
+}
+
 /** Which tier will answer the next question in this locale. */
 export const tierOf = (locale: Locale): "light" | "full" =>
   models[locale] ? "full" : "light";

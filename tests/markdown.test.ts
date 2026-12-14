@@ -4,7 +4,6 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { Markdown } from "@/shared/markdown/Markdown";
 import { InlineMarkdown } from "@/shared/markdown/InlineMarkdown";
 import { parseBlocks, parseInline, plain, wrapInline } from "@/shared/markdown/parse";
-import { toLines } from "@/experiences/terminal/lib/markdown";
 
 const inline = (s: string) => parseInline(s);
 
@@ -100,18 +99,6 @@ describe("wrapping for the character grid", () => {
     // "ab cd ef" is eight visible characters: it fits in eight, wraps at seven.
     expect(wrapInline("**ab** ==cd== ~~ef~~", 8)).toEqual(["**ab** ==cd== ~~ef~~"]);
     expect(wrapInline("**ab** ==cd== ~~ef~~", 7)).toEqual(["**ab** ==cd==", "~~ef~~"]);
-  });
-  test("lays a document out as glyph-keyed lines", () => {
-    const lines = toLines("# T\n\n- a\n  - b\n\n1. c\n\n> q\n\n---\n\np", 40);
-    expect(lines[0].k).toBe("# ");
-    expect(lines[0].style).toBe("h1");
-    expect(lines[1].style).toBe("rule");
-    expect(lines.find((l) => l.text === "a")?.k).toBe("• ");
-    expect(lines.find((l) => l.text === "b")?.k).toBe("  ◦ ");
-    expect(lines.find((l) => l.text === "c")?.k).toBe(" 1. ");
-    expect(lines.find((l) => l.text === "q")?.style).toBe("quote");
-    expect(lines.filter((l) => l.style === "rule").length).toBe(2);
-    expect(lines.find((l) => l.text === "p")?.md).toBe(true);
   });
 });
 

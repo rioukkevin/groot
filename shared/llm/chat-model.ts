@@ -3,9 +3,9 @@
  * `ml/train_chat.py`, one per language, 6.7 MB each.
  *
  * It arrives after the page has loaded and quietly replaces the light model
- * for every question that follows. Twenty-nine intents rather than nine: the
- * conversational turns (hello, thanks, tell me more, do you speak French) and
- * every command, trained on tens of thousands of noised variants so a typo, a
+ * for every question that follows. Twenty-eight intents rather than thirteen:
+ * the conversational turns (hello, thanks, tell me more, do you speak French)
+ * and every section of the page, trained on tens of thousands of noised variants so a typo, a
  * lead-in or a question in the other language still lands.
  *
  * Like the light model it decides and never writes. The words come from the
@@ -16,7 +16,7 @@
  *   int8 table, buckets × dim · float32 head: w1, b1, w2, b2
  *
  * `features()` must match `ml/chat_features.py` bucket for bucket; the check
- * is `ml/parity_chat.mjs`, and `ml/eval_chat.mts` runs the whole model here
+ * is `ml/parity_chat.mts`, and `ml/eval_chat.mts` runs the whole model here
  * against the trainer's own predictions.
  */
 
