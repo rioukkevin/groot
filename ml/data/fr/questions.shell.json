@@ -28,7 +28,7 @@
   {"q": "tu peux faire quoi exactement ?", "intent": "help"},
   {"q": "quelles commandes je peux taper ?", "intent": "help"},
   {"q": "je suis complètement perdu", "intent": "help"},
-  {"q": "bonjour ! je suis recruteuse, je découvre le site, par où je commence ?", "intent": "help"},
+  {"q": "bonjour ! je suis recruteuse, je découvre le site, par où je commence ?", "intent": "get_tour"},
   {"q": "c'est quoi les commandes dispo", "intent": "help"},
   {"q": "y a une liste des commandes quelque part ?", "intent": "help"},
   {"q": "comment on se sert de ce terminal ?", "intent": "help"},

@@ -219,6 +219,7 @@ OUT_OF_SCOPE_EN = [
     "what is the news", "give me directions", "set an alarm",
     "how do I lose weight", "what is your opinion on politics",
     "buy me something", "call my mother", "what happened yesterday",
+    "where did macron study", "is the president available", "what does elon musk do",
     "weather in paris", "best pizza in naples", "capital of france",
     "best restaurant in paris", "how far is lyon from paris",
     "help", "hello", "hi", "thanks", "ok", "yes", "no", "why", "sure",
@@ -237,6 +238,7 @@ OUT_OF_SCOPE_FR = [
     "quelles sont les nouvelles", "donne moi l itineraire", "mets un reveil",
     "comment maigrir", "ton avis sur la politique", "achete moi quelque chose",
     "appelle ma mere", "il s est passe quoi hier",
+    "ou a etudie macron", "le president est dispo", "que fait elon musk",
     "quel temps fait-il a paris", "meilleure pizza de naples", "capitale de la france",
     "meilleur restaurant de paris", "lyon c est loin de paris",
     "aide", "bonjour", "salut", "merci", "ok", "oui", "non", "pourquoi",
@@ -282,7 +284,8 @@ def gibberish(seed: int, count: int) -> list:
 
 def _extend(table, extra):
     for intent, lines in extra.items():
-        table[intent] = table[intent] + [l for l in lines if l not in table[intent]]
+        have = table.get(intent, [])
+        table[intent] = have + [l for l in lines if l not in have]
 
 
 _extend(EN, {
@@ -322,6 +325,43 @@ _extend(EN, {"get_approach": ["ta méthode", "comment tu travailles"], "get_avai
              "get_resume": ["ton cv"], "get_profile": ["qui es-tu"]})
 _extend(FR, {"get_approach": ["how do you work", "your method"], "get_availability": ["are you available", "available?"],
              "get_resume": ["your cv"], "get_profile": ["who are you"]})
+
+
+# ── round three: visitors who talk about Kévin, and the guided tour ───────
+# Recruiters ask about him in the third person as often as they ask him.
+
+_extend(EN, {
+    "get_profile": ["who is he", "what does he do", "where is he based", "tell me about him", "who is kevin"],
+    "get_availability": ["is he available", "is he free", "when can he start", "is he open to a cdi", "is he looking for a job"],
+    "get_rates": ["what does he charge", "his salary expectations", "how much does he cost"],
+    "get_contact": ["how do I contact him", "how can I reach him", "his linkedin"],
+    "list_roles": ["where has he worked", "his experience", "his career", "has he managed a team"],
+    "get_role": ["what did he do at {company}", "his role at {company}", "his job at {company}"],
+    "list_projects": ["what has he built", "his projects", "show me his work"],
+    "get_project": ["tell me about his project {project}", "how did he build {project}", "his latest project"],
+    "get_skills": ["what's his stack", "does he know {tech}", "his skills"],
+    "get_education": ["where did he study", "his degree", "his education"],
+    "get_resume": ["his cv", "can I have his cv", "his resume"],
+    "get_approach": ["how does he work", "his method", "his process", "how does he use ai", "his approach"],
+    "get_tour": ["give me the tour", "show me around", "where should I start", "guided tour", "show me everything",
+                 "take me on a tour", "walk me through the site", "where do I begin", "can you guide me", "tour please"],
+})
+_extend(FR, {
+    "get_profile": ["qui est-il", "il fait quoi", "il est basé où", "parle-moi de lui", "c'est qui kevin"],
+    "get_availability": ["il est dispo", "est-il disponible", "il peut commencer quand", "il cherche un cdi", "il est libre"],
+    "get_rates": ["il coûte combien", "ses prétentions salariales", "ses tarifs"],
+    "get_contact": ["comment le contacter", "comment le joindre", "son linkedin"],
+    "list_roles": ["où a-t-il travaillé", "son parcours", "son expérience", "a-t-il déjà managé une équipe"],
+    "get_role": ["qu'a-t-il fait chez {company}", "son rôle chez {company}", "son poste chez {company}"],
+    "list_projects": ["qu'a-t-il construit", "ses projets", "montre ses réalisations"],
+    "get_project": ["parle-moi de son projet {project}", "comment a-t-il fait {project}", "son dernier projet"],
+    "get_skills": ["c'est quoi sa stack", "il connaît {tech}", "ses compétences"],
+    "get_education": ["où a-t-il étudié", "sa formation", "son diplôme"],
+    "get_resume": ["son cv", "je peux avoir son cv", "le cv de kevin"],
+    "get_approach": ["comment travaille-t-il", "sa méthode", "sa démarche", "comment il utilise l'ia", "son approche"],
+    "get_tour": ["fais-moi visiter", "fais-moi faire le tour", "par où commencer", "visite guidée", "montre-moi tout",
+                 "fais-moi la visite", "montre-moi le site", "je commence par où", "tu peux me guider", "visite stp"],
+})
 
 EN["unknown"] = OUT_OF_SCOPE_EN + gibberish(11, 90)
 FR["unknown"] = OUT_OF_SCOPE_FR + gibberish(22, 90)

@@ -20,7 +20,7 @@ interface Row {
 const INTENTS = new Set([
   "get_profile", "get_availability", "get_rates", "get_contact", "get_email",
   "list_roles", "get_role", "list_projects", "get_project", "get_skills",
-  "get_soft_skills", "get_education", "get_photos", "get_resume", "get_approach",
+  "get_soft_skills", "get_education", "get_photos", "get_resume", "get_approach", "get_tour",
   "set_theme", "help",
   "greeting", "thanks", "goodbye", "how_are_you", "about_site",
   "compliment", "affirm", "deny", "more", "language", "unknown",

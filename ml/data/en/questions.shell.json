@@ -29,7 +29,7 @@
   {"q": "first time here, what am I supposed to do", "intent": "help"},
   {"q": "gimme the cheat sheet", "intent": "help"},
   {"q": "which questions do you actually answer", "intent": "help"},
-  {"q": "can you give me a quick tour", "intent": "help"},
+  {"q": "can you give me a quick tour", "intent": "get_tour"},
   {"q": "how do I select an item in one of those lists", "intent": "help"},
   {"q": "which keys do I use here", "intent": "help"},
   {"q": "ok I typed three things and got nothing useful, what works?", "intent": "help"},

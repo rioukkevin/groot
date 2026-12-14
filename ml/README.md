@@ -18,8 +18,8 @@ list intent to the single one.
 
 | tier  | file                          | size    | intents | when it answers                         |
 | ----- | ----------------------------- | ------- | ------- | --------------------------------------- |
-| light | `public/models/intent-{lang}.json`   | 252 KB  | 13      | from the first keystroke                |
-| full  | `public/models/chat-{lang}.<hash>.bin` | 6.70 MB | 28      | once the page has loaded and gone quiet |
+| light | `public/models/intent-{lang}.json`   | 255 KB  | 14      | from the first keystroke                |
+| full  | `public/models/chat-{lang}.<hash>.bin` | 6.70 MB | 29      | once the page has loaded and gone quiet |
 
 ```bash
 bun run ml:train          # light tier · ~75s · python3, no dependencies
@@ -39,23 +39,21 @@ text-message spellings and the other language mixed in, fits in 6.7 MB.
 
 ## The light tier
 
-Hashed character n-grams (3–5, plus whole words) into 8 192 buckets, feeding
+Hashed character n-grams (3–5, plus whole words) into 7 680 buckets, feeding
 multinomial logistic regression, quantised to int8. Trained by `train.py` on
-`data.py`: templates crossed with slot fills. Thirteen intents: profile,
+`data.py`: templates crossed with slot fills. Fourteen intents: profile,
 availability, rates, contact, roles, one role, projects, one project, skills,
-education, CV, approach, unknown. Held-out accuracy is 90%
-(en) and 87% (fr); on the independent eval through the same gate as the full
+education, CV, approach, tour, unknown. Held-out accuracy is 92% (en) and
+91% (fr); on the independent eval through the same gate as the full
 tier, about 70% — a stopgap for the first seconds, not the model that matters.
 
 ## The full tier
 
 fastText-shaped: hashed character n-grams (3–6), whole words, word bigrams
 and a token-count marker → an int8 embedding table → mean pool → a 48-unit
-ReLU layer → softmax over 28 intents. The table is 418 073 buckets × 16
+ReLU layer → softmax over 29 intents. The table is 418 051 buckets × 16
 dims; that number is derived from the byte budget downwards (the largest
-prime that fits), so each file is exactly 6 699 976 bytes. Dropping two
-terminal-only intents (`clear`, `set_voice`) and adding `get_approach` moved
-it from 418 051. More buckets means
+prime that fits), so each file is exactly 6 699 820 bytes. More buckets means
 fewer hash collisions, which is the one thing that gets better with size here.
 
 Trained by `train_chat.py` on `data/<lang>/`:
@@ -65,8 +63,8 @@ Trained by `train_chat.py` on `data/<lang>/`:
 - `questions.*.json` — the golden set: a thousand questions per language,
   written the way visitors type them and labelled with intent. They are
   always trained on (never held out). `questions.fantome.json` is the
-  acceptance test in `tests/intent.test.ts`: 84 questions per language over
-  every intent, labelled with the project or role they name;
+  acceptance test in `tests/intent.test.ts`: 124 questions per language over
+  every intent, a third of them about Kévin in the third person, labelled with the project or role they name;
 - `unknown.json` — what the site cannot answer, so the model can say so;
 - `eval.json` — an independent test set, written without sight of the
   templates. Short questions get written the same way twice ("your email",
@@ -79,15 +77,20 @@ lead-ins and tails, a lost word, casing, punctuation. Each model also learns
 about half of the other language's rows, because visitors on /fr type English
 and vice versa. Held-out is by template, not by row, so the number is honest.
 
-Unseen-only eval through the 0.5/0.15 gate: 94.1% (en, 287 rows) and 95.1%
-(fr, 305 rows); top-1 96.9% and 95.4%. The same rows through the previous
-(terminal) models: 75.3% and 78.0%, or 89.6% and 91.9% leaving out
-`get_approach`, which they did not know. One caveat: a second round of
-`get_approach` templates was written after the first round's misses were
-printed, so that intent's eval rows flatter it. The honest number for it is a
-blind set written afterwards by someone who never saw the data, merged into
-`eval.json` only once measured: 72% (en) and 80% (fr) of 25 rows, every other
-intent 59/60. Being unsure about nonsense counts as right.
+Unseen-only eval through the 0.5/0.15 gate: 93.0% (en, 287 rows) and 92.6%
+(fr, 309 rows); top-1 95.8% and 94.8%. The same rows through the first
+(terminal) models: 75.3% and 78.3%. Being unsure about nonsense counts as
+right.
+
+Two blind sets were written by someone who never saw the training data, and
+were measured before being merged into `eval.json`:
+
+- the method (`get_approach`, 25 rows): 72% (en), 80% (fr);
+- questions about Kévin in the third person (60 rows): 90% (en), 97% (fr) —
+  88% for both before the third-person round, 72% for the terminal models;
+  the guided tour (`get_tour`, 15 rows): 87% (en), 67% (fr); `help` (8 rows):
+  75%, 88%. The tour and help numbers were taken after a second pass of
+  templates written on seeing only these aggregates, not the rows.
 
 `bun test tests/intent.test.ts` runs `questions.fantome.json` through the
 shipped files and `understand()`: every row must land on its intent, sure,
@@ -98,7 +101,7 @@ with its project or role, on the full tier; the light tier must get at least
 
 ```
 "KRNN" · uint32 LE header length (2048) · JSON header, space-padded ·
-int8 table (buckets × dim) · float32 head: w1 (48×16), b1, w2 (28×48), b2
+int8 table (buckets × dim) · float32 head: w1 (48×16), b1, w2 (29×48), b2
 ```
 
 The header carries the labels, the per-dimension dequantisation scales and

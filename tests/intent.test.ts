@@ -2,8 +2,9 @@
  * The shipped intent models, run through the browser's own code, on the
  * golden questions in ml/data/<lang>/questions.fantome.json: every intent the
  * page answers, the known past misses (a bare "CV", team experience, weather
- * in Paris, "how does this portfolio work"), and a few rows in the other
- * language. Asserts the intent, that the model is sure, and the project or
+ * in Paris, "how does this portfolio work"), questions about Kévin in the
+ * third person ("comment travaille-t-il ?", "les photos de Lili"), requests
+ * for the guided tour, and a few rows in the other language. Asserts the intent, that the model is sure, and the project or
  * role it names.
  *
  *   bun test tests/intent.test.ts
@@ -79,6 +80,15 @@ describe("full tier", () => {
         expect(rows.length).toBeGreaterThanOrEqual(60);
         const labels = full[l].header.labels;
         expect(new Set(rows.map((r) => r.intent))).toEqual(new Set(labels));
+      });
+
+      test("asks in the third person for every content intent", () => {
+        const third = /\b(he|his|him|kevin|kévin|il|a-t-il|lui|son|sa|ses)\b/i;
+        const content = new Set(rows.filter((r) => r.intent.startsWith("get_") || r.intent.startsWith("list_")).map((r) => r.intent));
+        content.delete("get_tour");
+        for (const intent of content) {
+          expect(rows.some((r) => r.intent === intent && third.test(r.q)), intent).toBe(true);
+        }
       });
 
       for (const r of rows) {
