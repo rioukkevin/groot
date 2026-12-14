@@ -13,14 +13,18 @@
    --sp-section, a title sits --sp-title above its content, rows are 20px tall
    padding, items in a row are 8 or 16 apart.
 
-   RADII · none. Every shape is square: buttons, chips, toggles, fields,
-   rows, boards, images, the panel, the chat bar, the cursor's label. One
-   exception, a true circle: a dot or a disc that draws a real object
-   (status dots, Connect 4 slots and pieces, match heads, the touch finger,
-   the scrolling mouse). Enforced once at the top of v2.css.
+   RADII · four tokens, by role, mapped once at the top of v2.css:
+   --r-ctl (what you press or type in: buttons, chips, fields, toggles,
+   tabs, the cursor's label), --r-card (what holds content or floats: rows,
+   cards, panels, drawers, boards, the chat bar, section numbers),
+   --r-inner (media nested in a card), --r-mark (highlights, thin bars).
+   v2 sets all four to 0: every shape is square. v3 (fantome/v3) rounds
+   them. Either way, a true circle stays a circle: a dot or a disc that
+   draws a real object (status dots, Connect 4 slots and pieces, match
+   heads, the touch finger, the scrolling mouse).
 
    ACCENT · lime means "go / on":
-   - primary actions are square lime blocks with dark ink (--on-accent), at rest;
+   - primary actions are lime blocks with dark ink (--on-accent), at rest;
    - secondary actions and things that open content turn lime on hover;
    - selected and pressed states are lime fills;
    - each section is marked by a lime number (the menu's numbering);
@@ -47,6 +51,12 @@
   --fs-label: 13px;
   --tr-tight: -0.035em;
   --tr-title: -0.025em;
+
+  /* radii (v2: square; v3 overrides) */
+  --r-ctl: 0;
+  --r-card: 0;
+  --r-inner: 0;
+  --r-mark: 0;
 
   /* space */
   --sp-section: clamp(64px, 9vw, 128px);

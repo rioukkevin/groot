@@ -11,10 +11,11 @@ import "./v2.css";
  * `data-target` contract, same chat, cursor and games), restyled by the
  * stylesheets of this folder, every rule scoped under `.v2`.
  * See tokens.css for the system (type, spacing, radii, buttons, motion).
+ * `className` adds a variant on top (v3 passes "v3").
  */
-export function FantomeV2({ locale, content }: { locale: Locale; content: SiteContent }) {
+export function FantomeV2({ locale, content, className }: { locale: Locale; content: SiteContent; className?: string }) {
   return (
-    <div className="v2">
+    <div className={className ? `v2 ${className}` : "v2"}>
       <Fantome locale={locale} content={content} />
     </div>
   );

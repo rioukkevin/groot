@@ -9,12 +9,36 @@
 .v2 .fantome {
   /* ═══ 1 · Primitives ═══════════════════════════════════════════════════ */
 
-  /* Radius: none. Everything is square: buttons, chips, fields, rows,
-     boards, images, panels, the chat bar, the cursor's label. The one
-     exception is a true circle, a dot or a disc that draws a real object:
-     status dots, Connect 4 slots and pieces, match heads, the touch finger,
-     the scrolling mouse. */
+  /* Shape. Every corner on the page comes from the four radius tokens
+     (tokens.css), by role; v2 sets them all to 0, v3 rounds them. First a
+     reset (anything not listed below is square), then the map. */
   &, & *, & *::before, & *::after { border-radius: 0 !important; }
+  /* Controls: what you press or type in, and the small labels like them. */
+  & :is(
+    .btn, .mt, #lang, .chips button, .orb-ex button, .rpj, .rpj img, .dwrole, .chip span, .cpill, .chips2 span,
+    .speed, .speed button, #games .seg, #games .seg button, #games .seg label span, #games .c4 .col,
+    #pilot, #pilot button, #ghost .pill, #dock .ask .q, #dock .ask .go, .cfield input, .avail, .loop [data-now],
+    #menu a .meta, .orb-lab.ai.on, .rh .tg, .orb-loop, .orb-dial
+  ) { border-radius: var(--r-ctl) !important; }
+  & #rates summary::before { border-radius: var(--r-ctl) !important; }
+  /* Cards: what holds content, and the surfaces that float over the page. */
+  & :is(
+    .role, .rh, .pr, .rows .ai-row, .portrait img, #peek, #dock, .orb-steps li.ai .word, #games .c4, #games .gover,
+    .cfield textarea
+  ) { border-radius: var(--r-card) !important; }
+  & .role::before, & main > section:not(#profile)::before { border-radius: var(--r-card) !important; }
+  /* Sheets that slide from an edge round only their free side. */
+  & .msheet { border-radius: 0 var(--r-card) var(--r-card) 0 !important; }
+  & .dw { border-radius: var(--r-card) 0 0 var(--r-card) !important; }
+  & .dwnext { border-radius: var(--r-card) var(--r-card) 0 0 !important; }
+  /* Media nested in a card. */
+  & :is(#peek img, .track img) { border-radius: var(--r-inner) !important; }
+  /* Marks: the highlighter, inline accents, thin bars. */
+  & :is(.t, .howto b, #dock .caption b, .burger i) { border-radius: var(--r-mark) !important; }
+  & .rh .tg::before, & .rh .tg::after, & #games .nim .m::before { border-radius: var(--r-mark) !important; }
+  /* Circles stay circles: dots and discs that draw a real object (status
+     dots, Connect 4 slots and pieces, match heads, the touch finger, the
+     scrolling mouse). */
   & :is(.avail i, #games .gstatus i, #pilot i, #games .c4 .slot, #games .c4 .piece, #ghost .finger) { border-radius: 50% !important; }
   & #games .c4 .piece::after, & #ghost .finger::after { border-radius: 50% !important; }
   & #games .nim .m::after { border-radius: 50% 50% 45% 45% !important; }
@@ -135,6 +159,11 @@
   & .rh .tg::before, & .rh .tg::after { left: 8px; right: 8px; top: 12.5px; }
   & .role:is(:hover, :has(.ai-hover)) .rh .tg { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
   & .edu div { padding: 16px 12px; }
+  /* The place and the fold control share one line: the last column fits them. */
+  @media (min-width: 861px) {
+    & .rh { grid-template-columns: 9.5em minmax(0, 1fr) minmax(0, 1fr) auto; }
+    & .rh .wh { display: inline-flex; align-items: center; justify-content: flex-end; white-space: nowrap; }
+  }
 
   /* ═══ 7 · Projects ═════════════════════════════════════════════════════ */
 
