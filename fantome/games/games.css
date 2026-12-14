@@ -9,22 +9,22 @@
 
 /* ── controls: game tabs and level, segmented ────────────────────────── */
 #games .gbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; margin-bottom: clamp(28px, 4vw, 44px); }
-#games .seg { display: inline-flex; align-items: center; gap: 2px; padding: 3px; margin: 0; border: 1px solid var(--line); border-radius: 999px; background: var(--bg); max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+#games .seg { display: inline-flex; align-items: center; gap: 2px; padding: 3px; margin: 0; border: 1px solid var(--line-strong); border-radius: var(--r-ctl); background: var(--bg); max-width: 100%; overflow-x: auto; scrollbar-width: none; }
 #games .seg::-webkit-scrollbar { display: none; }
 #games .seg button,
 #games .seg label span {
-  display: inline-flex; align-items: center; flex: none; min-height: 36px; padding: 0 14px; border: 0; border-radius: 999px;
-  background: none; color: var(--mute); font-size: 15px; white-space: nowrap; cursor: pointer; transition: color 0.2s, background 0.2s;
+  display: inline-flex; align-items: center; flex: none; min-height: 36px; padding: 0 14px; border: 0; border-radius: var(--r-ctl);
+  background: none; color: var(--mute); font-size: 15px; white-space: nowrap; cursor: pointer; transition: color var(--t-fast) var(--ease), background var(--t-fast) var(--ease);
 }
 #games .seg button:is(:hover, .ai-hover),
 #games .seg label:hover span { color: var(--ink); background: var(--soft); }
 #games .seg button[aria-selected="true"],
-#games .seg input:checked + span { color: var(--bg); background: var(--ink); }
+#games .seg input:checked + span { color: var(--on-accent); background: var(--accent); }
 #games .seg button:focus-visible { outline-offset: 1px; }
 #games .level legend { float: left; padding: 0 8px 0 11px; }
 #games .level label { position: relative; display: inline-flex; }
 #games .level input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
-#games .level input:focus-visible + span { outline: 2px solid var(--ink); outline-offset: 1px; }
+#games .level input:focus-visible + span { outline: 2px solid var(--accent-text); outline-offset: 1px; }
 
 /* ── stage: board on the left, score and turn on the right ───────────── */
 #games .gpanel { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 19rem); gap: clamp(28px, 5vw, 80px); align-items: start; }
@@ -36,7 +36,7 @@
 #games .gside { display: grid; gap: 14px; align-content: start; }
 #games .gscore { display: flex; gap: 32px; margin: 0; padding-top: 14px; border-top: 1px solid var(--ink); }
 #games .gscore dt { font-family: var(--mono); font-size: 13px; color: var(--mute); }
-#games .gscore dd { margin: 0; font-size: clamp(44px, 5vw, 64px); line-height: 1; letter-spacing: -0.04em; font-weight: 500; font-variant-numeric: tabular-nums; animation: g-bump 0.5s var(--g-ease); }
+#games .gscore dd { margin: 0; font-size: var(--fs-h2); line-height: 1; letter-spacing: -0.04em; font-weight: 500; font-variant-numeric: tabular-nums; animation: g-bump 0.5s var(--g-ease); }
 #games .gscore .ai dd { color: var(--g-ai); }
 #games .gstatus { display: flex; align-items: center; gap: 10px; margin: 6px 0 0; font-size: 18px; letter-spacing: -0.01em; min-height: 1.6em; }
 #games .gstatus i { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--ink); box-shadow: 0 0 0 4px var(--soft); }
@@ -45,25 +45,23 @@
 #games .gstarter { margin: -8px 0 4px; }
 #games .grule { margin: 0; font-size: 15.5px; max-width: 42ch; }
 #games .gside .meta { margin: 0; }
-#games .gside .btn { justify-self: start; margin-top: 6px; }
+#games .gside .btn { justify-self: start; margin-top: 8px; }
 
 /* End of a game: a blurred veil over the board, once the winning line is drawn. */
 #games .gover {
-  position: absolute; inset: 0; z-index: 2; display: grid; place-content: center; justify-items: center; gap: 16px;
+  position: absolute; inset: 0; z-index: 2; display: grid; place-content: center; justify-items: center; gap: 16px; border-radius: var(--r-card);
   background: color-mix(in srgb, var(--bg) 58%, transparent); -webkit-backdrop-filter: blur(5px) saturate(1.4); backdrop-filter: blur(5px) saturate(1.4);
   opacity: 0; animation: g-fade 0.5s var(--g-ease) 1s forwards;
 }
-#games .gover p { margin: 0; font-size: clamp(28px, 3.4vw, 40px); line-height: 1.05; letter-spacing: -0.03em; font-weight: 500; }
+#games .gover p { margin: 0; font-size: var(--fs-title); line-height: 1.05; letter-spacing: -0.03em; font-weight: 500; }
 #games .gover.ai p { color: var(--g-ai); }
 
-/* ── tic-tac-toe ─────────────────────────────────────────────────────── */
-#games .ttt { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(3, minmax(0, 1fr)); width: min(100%, 340px, 40svh); aspect-ratio: 1; }
-#games .ttt .cell { all: unset; box-sizing: border-box; display: grid; place-items: center; cursor: pointer; border-color: var(--ink); border-style: solid; border-width: 0; transition: background 0.2s; }
-#games .ttt .cell:nth-child(3n + 1), #games .ttt .cell:nth-child(3n + 2) { border-right-width: 1px; }
-#games .ttt .cell:nth-child(-n + 6) { border-bottom-width: 1px; }
-#games .ttt .cell:not([aria-disabled="true"]):hover { background: var(--soft); }
+/* ── tic-tac-toe: rounded tiles ──────────────────────────────────────── */
+#games .ttt { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(3, minmax(0, 1fr)); gap: 8px; width: min(100%, 340px, 40svh); aspect-ratio: 1; }
+#games .ttt .cell { all: unset; box-sizing: border-box; display: grid; place-items: center; cursor: pointer; border-radius: var(--r-card); background: var(--soft); transition: background 0.2s; }
+#games .ttt .cell:not([aria-disabled="true"]):hover { background: color-mix(in srgb, var(--ink) 8%, var(--soft)); }
 #games .ttt .cell.ai-hover { background: var(--mark); }
-#games .ttt .cell:focus-visible { outline: 2px solid var(--ink); outline-offset: -5px; border-radius: 0; }
+#games .ttt .cell:focus-visible { outline: 2px solid var(--ink); outline-offset: -5px; }
 #games .mk { width: 64%; height: 64%; overflow: visible; }
 #games .mk :is(circle, path) { fill: none; stroke-width: 7; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; animation: g-draw 0.38s cubic-bezier(0.6, 0, 0.2, 1) forwards; }
 #games .cell.you .mk :is(circle, path) { stroke: var(--ink); }
@@ -79,10 +77,10 @@
 #games .c4 {
   --g: clamp(4px, 1.2vw, 8px);
   position: relative; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: var(--g);
-  width: min(100%, 460px, 54svh); padding: var(--g); border: 1px solid var(--line); border-radius: 14px; background: var(--soft);
+  width: min(100%, 460px, 54svh); padding: var(--g); border: 1px solid var(--line); border-radius: var(--r-card); background: var(--soft);
 }
 #games .c4 .winline { inset: var(--g); width: calc(100% - 2 * var(--g)); height: calc(100% - 2 * var(--g)); }
-#games .c4 .col { all: unset; box-sizing: border-box; display: grid; gap: var(--g); cursor: pointer; border-radius: 999px; transition: background 0.2s; }
+#games .c4 .col { all: unset; box-sizing: border-box; display: grid; gap: var(--g); cursor: pointer; border-radius: var(--r-ctl); transition: background 0.2s; }
 #games .c4 .col:not([aria-disabled="true"]):hover { background: color-mix(in srgb, var(--ink) 6%, transparent); }
 #games .c4 .col.ai-hover { background: var(--mark); }
 #games .c4 .col:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
@@ -97,9 +95,9 @@
 /* ── nim: one row ────────────────────────────────────────────────────── */
 #games .nim { display: grid; justify-items: center; gap: 16px; width: 100%; padding-top: 8px; }
 #games .nrow { display: flex; justify-content: center; gap: clamp(4px, 1.1vw, 12px); }
-#games .nim .m { all: unset; box-sizing: border-box; position: relative; display: block; flex: none; width: clamp(13px, 2.6vw, 26px); height: clamp(68px, 9vw, 92px); border-radius: 6px; transition: transform 0.22s var(--g-ease); }
+#games .nim .m { all: unset; box-sizing: border-box; position: relative; display: block; flex: none; width: clamp(13px, 2.6vw, 26px); height: clamp(68px, 9vw, 92px); transition: transform 0.22s var(--g-ease); }
 #games .nim button.m { cursor: pointer; }
-#games .nim .m::before { content: ""; position: absolute; left: 50%; bottom: 4px; width: 3px; height: calc(100% - 22px); margin-left: -1.5px; border-radius: 2px; background: var(--mute); transition: background 0.2s; }
+#games .nim .m::before { content: ""; position: absolute; left: 50%; bottom: 4px; width: 3px; height: calc(100% - 22px); margin-left: -1.5px; border-radius: var(--r-mark); background: var(--mute); transition: background 0.2s; }
 #games .nim .m::after { content: ""; position: absolute; left: 50%; top: 4px; width: 9px; height: 12px; margin-left: -4.5px; border-radius: 50% 50% 45% 45%; background: var(--ink); transition: background 0.2s; }
 /* A match takes the ones after it: lift the whole group. */
 #games .nim button.m:not([aria-disabled="true"]):is(:hover, :focus-visible),

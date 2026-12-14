@@ -11,7 +11,7 @@
 .orb-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(24px, 5vw, 80px); align-items: start; }
 
 /* the dial (sticky, decorative) */
-.orb-dial { position: sticky; top: calc(var(--hd) + max(24px, (100svh - var(--hd) - var(--dock) - min(52svh, 440px)) / 2)); }
+.orb-dial { border-radius: var(--r-ctl); position: sticky; top: calc(var(--hd) + max(24px, (100svh - var(--hd) - var(--dock) - min(52svh, 440px)) / 2)); }
 .orb-ring { position: relative; width: min(100%, 52svh, 440px); aspect-ratio: 1; margin-inline: auto; }
 .orb-ring svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .orb-track { fill: none; stroke: var(--line); stroke-width: 1.2; }
@@ -26,7 +26,8 @@
 
 .orb-lab { position: absolute; font-family: var(--mono); font-size: 13px; color: var(--mute); white-space: nowrap; transition: color 0.3s, transform 0.4s; }
 .orb-lab.on { color: var(--ink); }
-.orb-lab.ai.on { color: var(--accent-text); }
+/* The AI stage wears the accent as a block, like the AI's own label. */
+.orb-lab.ai.on { padding: 1px 8px; border-radius: var(--r-ctl); background: var(--accent); color: var(--on-accent); }
 .orb-lab.l0 { left: 50%; top: 8%; transform: translate(-50%, -100%) translateY(-14px); }
 .orb-lab.l1 { right: 8%; top: 50%; transform: translate(-16px, -50%); }
 .orb-lab.l2 { left: 50%; top: 92%; transform: translate(-50%, 14px); }
@@ -47,33 +48,35 @@
 .orb-steps li:first-child { border-top: 0; }
 .orb-steps li:is(.on, .lit, :hover, :focus-within) { opacity: 1; }
 .orb-n { display: block; }
-.orb-steps .word { display: block; width: fit-content; font-size: clamp(36px, 4.4vw, 60px); font-weight: 500; letter-spacing: -0.04em; line-height: 1; transition: color 0.3s; }
-.orb-steps li.ai:is(.on, .lit) .word, .orb-steps li:is(.lit, .ai-hover) .word, .orb-steps .word.ai-hover { color: var(--accent-text); }
-.orb-steps h3 { font-family: var(--mono); font-size: 15px; font-weight: 500; color: var(--mute); letter-spacing: 0; }
+.orb-steps .word { display: block; width: fit-content; font-size: var(--fs-h2); font-weight: 500; letter-spacing: -0.04em; line-height: 1; transition: color 0.3s; }
+.orb-steps li:not(.ai):is(.lit, .ai-hover) .word, .orb-steps li:not(.ai) .word.ai-hover { color: var(--accent-text); }
+.orb-steps li.ai .word { padding: 0.04em 0.26em 0.1em; margin-left: -0.26em; border-radius: var(--r-card); background: var(--accent); color: var(--on-accent); }
+.orb-steps h3 { font-family: var(--mono); font-size: var(--fs-small); font-weight: 500; color: var(--mute); }
 .orb-steps p { margin: 0; max-width: 46ch; font-size: 16.5px; }
 
-.orbit .ret { display: flex; gap: 12px; align-items: baseline; padding-block: 10svh 4svh; border-top: 1px dashed var(--line); }
-.orb-loop { color: var(--accent-text); font-size: 1.4em; line-height: 1; }
+.orbit .ret { display: flex; gap: 12px; align-items: baseline; padding-block: 10svh 4svh; border-top: 1px solid var(--line); }
+.orb-loop { display: inline-grid; place-items: center; width: 1.6em; height: 1.6em; border-radius: var(--r-ctl); background: var(--accent); color: var(--on-accent); font-size: 1em; line-height: 1; }
 
 /* examples: "seen in" + chips (PanelHost opens [data-project], scrolls to [data-goto-role]) */
 .orb-ex { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 6px; }
 .orb-ex .meta { margin-right: 4px; }
+/* An action chip (see .rpj in app/globals.css). */
 .orb-ex button {
-  border: 1px solid var(--line); background: none; border-radius: 999px;
-  padding: 6px 12px; font-size: 14px; min-height: 36px;
-  transition: background 0.2s, border-color 0.2s;
+  min-height: var(--h-chip); padding: 0 16px; border: 1px solid var(--line-strong); border-radius: var(--r-ctl); background: transparent; color: var(--ink);
+  font-size: var(--fs-small);
+  transition: background var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease), translate var(--t-base) var(--ease);
 }
-.orb-ex button:is(:hover, .ai-hover) { background: var(--soft); border-color: color-mix(in srgb, var(--ink) 24%, var(--line)); }
+.orb-ex button:is(:hover, :focus-visible, .ai-hover) { background: var(--accent); border-color: var(--accent); color: var(--on-accent); translate: 0 -2px; }
 
 /* phone: the dial becomes a floating pill */
 @media (max-width: 860px) {
   .orb-body { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .orb-dial {
     top: calc(var(--hd) + 10px); z-index: 3; justify-self: start;
-    display: flex; align-items: center; gap: 12px; padding: 6px 16px 6px 6px; border-radius: 999px;
+    display: flex; align-items: center; gap: 12px; padding: 6px 16px 6px 6px;
     background: var(--glass, color-mix(in srgb, var(--bg) 78%, transparent));
     -webkit-backdrop-filter: var(--glass-blur, blur(14px)); backdrop-filter: var(--glass-blur, blur(14px));
-    border: 1px solid var(--line);
+    border: 1px solid var(--line); box-shadow: var(--shadow-float);
   }
   .orb-ring { width: 44px; margin: 0; }
   .orb-lab, .orb-mid { display: none; }

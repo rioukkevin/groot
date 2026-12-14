@@ -9,29 +9,29 @@
   margin-top: clamp(56px, 8vw, 96px);
 }
 .chead { display: grid; gap: 6px; margin-bottom: 20px; }
-.chead h3 { margin: 0; font-size: clamp(26px, 3vw, 36px); letter-spacing: -0.02em; }
+.chead h3 { margin: 0; font-size: var(--fs-title); letter-spacing: var(--tr-title); }
 .chead .meta { max-width: 62ch; }
 
 .crow {
   display: grid;
   grid-template-columns: minmax(120px, 220px) minmax(0, 1fr);
   gap: 8px clamp(16px, 3vw, 48px);
-  padding: 22px 0;
+  padding: var(--sp-row) 0;
   border-top: 1px solid var(--line);
 }
 .clabel { margin: 0; padding-top: 11px; font-family: var(--mono); font-size: 13px; color: var(--mute); }
 .cnote { display: block; opacity: 0.75; }
 .cbody { display: grid; gap: 10px; align-content: start; }
 
-/* chips */
+/* chips: outlined, ink on hover, lime once chosen */
 .chipset { display: flex; flex-wrap: wrap; gap: 8px; }
 .chip { position: relative; cursor: pointer; }
 .chip span {
   display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 9px 18px;
-  border: 1px solid var(--line); border-radius: 999px; font-size: 15px; background: var(--bg);
-  transition: background 0.2s, border-color 0.2s, color 0.2s;
+  border: 1px solid var(--line-strong); border-radius: var(--r-ctl); font-size: 15px; background: var(--bg);
+  transition: background var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease);
 }
-.chip:is(:hover, .ai-hover) span { border-color: var(--accent-text); }
+.chip:is(:hover, .ai-hover) span { border-color: var(--ink); background: var(--soft); }
 .chip input:checked + span { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
 .chip input[type="checkbox"] + span::before { content: "+"; font-family: var(--mono); color: var(--mute); }
 .chip input[type="checkbox"]:checked + span::before { content: "✓"; color: inherit; }
@@ -43,12 +43,11 @@
 .cfield { display: grid; gap: 6px; font-size: 14px; color: var(--mute); align-content: start; }
 .cfield em { font-style: normal; opacity: 0.75; }
 .cfield input, .cfield textarea {
-  width: 100%; font-size: 16px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 8px;
+  width: 100%; font-size: 16px; padding: 12px 18px; border: 1px solid var(--line-strong); border-radius: var(--r-ctl);
   background: var(--bg); color: var(--ink); transition: border-color 0.2s;
 }
-.cfield :is(input, textarea):hover { border-color: var(--mute); }
-.cfield :is(input, textarea):focus-visible { outline: 2px solid var(--accent-text); outline-offset: 0; border-color: transparent; }
-.cfield textarea { min-height: 160px; resize: vertical; }
+.cfield :is(input, textarea):hover { border-color: var(--ink); }
+.cfield textarea { min-height: 160px; padding-inline: 14px; border-radius: var(--r-card); resize: vertical; }
 .cfield textarea::placeholder { color: var(--mute); opacity: 0.8; }
 .cfield.bad :is(input, textarea) { border-color: var(--cerr); }
 .cerr { margin: 0; font-size: 14px; color: var(--cerr); }
@@ -65,12 +64,11 @@
 /* recap, send, status */
 .crecap { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0; }
 .crecap > span:first-child { margin-right: 4px; }
-.cpill { padding: 3px 10px; border: 1px solid var(--line); border-radius: 999px; color: var(--ink); animation: crise 0.3s ease-out; }
+/* A tag (not pressable): mono, filled soft, no border. */
+.cpill { padding: 4px 10px; border-radius: var(--r-ctl); background: var(--soft); color: var(--ink); font: var(--fs-label) / 1.5 var(--mono); animation: crise 0.3s ease-out; }
 .csend { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
 .cstatus:empty { display: none; }
 .cstatus a { color: inherit; }
-.cform .btn.solid { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
-.cform .btn.solid:focus-visible { outline-color: var(--accent-text); }
 .btn.busy { position: relative; overflow: hidden; }
 .btn.busy::after {
   content: ""; position: absolute; left: 0; bottom: 0; height: 2px; width: 40%;

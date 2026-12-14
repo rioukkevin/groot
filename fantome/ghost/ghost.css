@@ -1,6 +1,6 @@
 /* The AI cursor (fantome/ghost). Ported from the validated prototype.
-   Accent: the fill is --ai (lime), outlined dark so it reads on the light page;
-   thin strokes and lines use --accent-text, the accent darkened for the light theme. */
+   Accent: the fill is --ai (lime), outlined dark so it reads on the light page
+   and over lime blocks; thin strokes and lines use --accent-text, the accent darkened for the light theme. */
 #ghost { position: fixed; left: 0; top: 0; z-index: 70; pointer-events: none; transform: translate3d(-100px, -100px, 0); will-change: transform; opacity: 0; transition: opacity 0.4s; }
 #ghost.show { opacity: 1; }
 #ghost.idle { opacity: 0.55; }
@@ -9,7 +9,7 @@
 #ghost.down .arrow { transform: scale(0.82); }
 #ghost .finger { display: none; position: absolute; left: -17px; top: -17px; width: 34px; height: 34px; border-radius: 50%; background: var(--mark); border: 2px solid var(--accent-text, var(--ai)); transition: transform 0.12s; }
 #ghost.down .finger { transform: scale(0.8); }
-#ghost .pill { position: absolute; left: 20px; top: 24px; background: color-mix(in srgb, var(--ai) 82%, transparent); -webkit-backdrop-filter: blur(12px) saturate(1.4); backdrop-filter: blur(12px) saturate(1.4); box-shadow: 0 0 0 1px color-mix(in srgb, var(--on-accent, var(--ai-ink)) 18%, transparent); color: var(--on-accent, var(--ai-ink)); font: 500 13px/1 var(--mono, ui-monospace, monospace); padding: 5px 8px; border-radius: 6px; white-space: nowrap; }
+#ghost .pill { position: absolute; left: 20px; top: 24px; background: color-mix(in srgb, var(--ai) 82%, transparent); -webkit-backdrop-filter: blur(12px) saturate(1.4); backdrop-filter: blur(12px) saturate(1.4); box-shadow: 0 0 0 1px var(--on-accent, var(--ai-ink)); color: var(--on-accent, var(--ai-ink)); font: 500 13px/1 var(--mono, ui-monospace, monospace); padding: 5px 8px; border-radius: var(--r-ctl); white-space: nowrap; }
 #ghost .pill:empty { display: none; }
 
 /* Touch: a circle instead of an arrow. */

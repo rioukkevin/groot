@@ -16,7 +16,7 @@ export function LangToggle({ locale, current }: { locale: Locale; current: strin
   const router = useRouter();
   const t = strings(locale);
   const other = otherLocale(locale);
-  // Only the locale segment changes, so a sub-route (e.g. /fr/v2-proposal) is kept.
+  // Only the locale segment changes, so a sub-route (if any) is kept.
   const path = usePathname().replace(/^\/[^/]+/, `/${other}`) || `/${other}`;
 
   const onClick = (e: React.MouseEvent<HTMLAnchorElement>) => {

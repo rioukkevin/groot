@@ -7,11 +7,45 @@
 @import "tailwindcss/utilities.css" layer(utilities);
 
 /* ── tokens ───────────────────────────────────────────────────────────────
-   Light/dark follow the device. One vivid colour, the acid-lime accent, is
-   reserved for the AI: its cursor, its highlights, the chat bar while it drives.
-   --accent is a FILL (buttons, cursor, chips, active states) with --on-accent
-   text on it; lime on the light background is unreadable (1.2:1), so accent
-   drawn as text, thin lines or strokes on the page uses --accent-text. */
+   Light/dark follow the device. One vivid colour, the acid-lime accent.
+   --accent is a FILL with --on-accent text on it; lime on the light
+   background is unreadable (1.2:1), so accent drawn as text, thin lines or
+   strokes on the page uses --accent-text (olive on light, lime on dark).
+
+   ACCENT · lime means "go / on":
+   - primary actions are lime blocks with dark ink, at rest;
+   - secondary actions and things that open content turn lime on hover;
+   - choices are ink/soft on hover and lime once selected or pressed;
+   - each section is marked by a lime number (the menu's numbering);
+   - the AI's own marks (highlighter, cursor, trail, dock ring) stay lime
+     too, told apart by what only the AI does: it moves, it underlines, it
+     rings the chat bar. Its label has a dark keyline so it reads over lime.
+     On a lime block the highlighter turns dark (--mark-on-accent).
+
+   TYPE · display (the name) · h2 (section titles, big words: method stages,
+   the email, scores) · title (row titles: projects, companies, form, game
+   over) · lead (lede, tagline, sub-headings) · body 16 · small 14 · label
+   (mono 13, muted: dates, numbers, field labels).
+
+   SPACE · a 4px grid. Sections breathe --sp-section, a title sits --sp-title
+   above its content, rows have --sp-row of padding.
+
+   RADII · four tokens, by role:
+   --r-ctl   pills: what you press or type in (buttons, chips, fields,
+             toggles, tabs, the cursor's label, the menu's numbers);
+   --r-card  what holds content or floats (rows, the chat bar, the peek,
+             panels and drawers on their free side, boards, game tiles,
+             section numbers, the footer card);
+   --r-inner media nested in a card (gallery shots, the peek's image);
+   --r-mark  the highlighter, inline accents, thin bars.
+   A true circle stays a circle (status dots, Connect 4 slots and pieces,
+   match heads, the touch finger). A rounded row would bend its bottom
+   border, so rows are separated by an inset hairline (::after) instead.
+
+   MOTION · one easing (--ease), three durations: --t-fast for colour,
+   --t-base for small moves, --t-slow for folds (never longer than the
+   constants the cursor waits on in fantome/ui/motion.ts). Press is a 0.97
+   scale. */
 :root {
   color-scheme: light dark;
   --bg: light-dark(#fbfbf9, #0e0e0d);
@@ -36,6 +70,37 @@
   --mk: 700ms;
   /* Height of the chat bar; the chat (phase 2) measures and overrides it. */
   --dock: 132px;
+
+  /* type */
+  --fs-display: clamp(48px, 7.6vw, 112px);
+  --fs-h2: clamp(36px, 5vw, 64px);
+  --fs-title: clamp(24px, 3vw, 36px);
+  --fs-lead: clamp(19px, 2vw, 24px);
+  --fs-small: 14px;
+  --fs-label: 13px;
+  --tr-tight: -0.035em;
+  --tr-title: -0.025em;
+  /* space */
+  --sp-section: clamp(64px, 9vw, 128px);
+  --sp-title: clamp(32px, 4vw, 56px);
+  --sp-row: 20px;
+  /* radii */
+  --r-ctl: 999px;
+  --r-card: 24px;
+  --r-inner: 14px;
+  --r-mark: 6px;
+  /* controls */
+  --h-control: 44px;
+  --h-chip: 36px;
+  --line-strong: color-mix(in srgb, var(--ink) 24%, transparent);
+  --accent-press: color-mix(in srgb, var(--accent) 84%, var(--on-accent));
+  --mark-on-accent: rgb(26 32 0 / 0.16);
+  /* surfaces */
+  --shadow-float: 0 20px 50px rgb(0 0 0 / 0.1), 0 2px 6px rgb(0 0 0 / 0.05);
+  /* motion */
+  --t-fast: 160ms;
+  --t-base: 240ms;
+  --t-slow: 360ms;
 }
 :root[data-theme="light"] { color-scheme: light; }
 :root[data-theme="dark"] { color-scheme: dark; }
@@ -63,7 +128,9 @@ a { color: inherit; }
 button, input, textarea { font: inherit; color: inherit; }
 button { cursor: pointer; }
 img { max-width: 100%; display: block; }
-:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 4px; }
+/* One focus ring everywhere, the accent drawn as a line. Scoped to .fantome so
+   it also wins over the `all: unset` of row buttons (.rh, .pr, .dwrole, .dwnext). */
+.fantome :focus-visible { outline: 2px solid var(--accent-text); outline-offset: 2px; }
 .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .wrap { max-width: 1240px; margin-inline: auto; padding-inline: max(5vw, 16px); }
 
@@ -82,11 +149,11 @@ img { max-width: 100%; display: block; }
 #lang { margin-left: auto; }
 
 /* The menu toggle: two bars that cross into an X while the drawer is open. */
-.mt { flex: none; display: inline-flex; align-items: center; gap: 10px; min-height: 36px; padding: 7px 14px 7px 12px; border: 1px solid var(--line); border-radius: 999px; background: none; font-size: 14px; transition: background 0.2s, border-color 0.2s; }
-.mt:is(:hover, .ai-hover) { background: var(--soft); }
-.mt[aria-expanded="true"] { border-color: var(--ink); }
+.mt { flex: none; display: inline-flex; align-items: center; gap: 10px; min-height: var(--h-chip); padding: 7px 14px 7px 12px; border: 1px solid var(--line-strong); border-radius: var(--r-ctl); background: none; font-size: 14px; transition: background var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease); }
+.mt:is(:hover, .ai-hover) { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.mt[aria-expanded="true"] { background: var(--accent); color: var(--on-accent); }
 .burger { position: relative; width: 16px; height: 10px; }
-.burger i { position: absolute; left: 0; right: 0; height: 1.5px; border-radius: 2px; background: currentColor; transition: transform 0.32s var(--ease), top 0.32s var(--ease); }
+.burger i { position: absolute; left: 0; right: 0; height: 1.5px; border-radius: var(--r-mark); background: currentColor; transition: transform 0.32s var(--ease), top 0.32s var(--ease); }
 .burger i:first-child { top: 0; }
 .burger i:last-child { top: 8.5px; }
 .mt[aria-expanded="true"] .burger i { top: 4.25px; }
@@ -110,7 +177,7 @@ img { max-width: 100%; display: block; }
   position: absolute; inset: 0 auto 0 0; width: min(380px, 86vw); overflow-y: auto; overscroll-behavior: contain;
   padding: calc(var(--hd) + 24px) max(5vw, 16px) calc(var(--dock) + 32px);
   background: var(--glass); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
-  border-right: 1px solid var(--line); box-shadow: 24px 0 60px rgb(0 0 0 / 0.08);
+  border-right: 1px solid var(--line); border-radius: 0 var(--r-card) var(--r-card) 0; box-shadow: var(--shadow-float);
   transform: translateX(-100%); transition: transform 0.28s cubic-bezier(0.4, 0, 0.6, 1);
 }
 #menu-drawer.open .msheet { transform: none; transition: transform 0.32s var(--ease); }
@@ -120,9 +187,9 @@ img { max-width: 100%; display: block; }
 /* A link is a fixed two-column row (number, label): nothing in it moves on
    hover. The label is the scroll-fill title inverted: filled at rest, it empties
    to its outline from left to right on hover or keyboard focus, and refills on
-   leave. The current section's label is in the accent. */
+   leave. The current section's number is a lime block. */
 #menu a { --ml: var(--ink); display: grid; grid-template-columns: 2.2em minmax(0, 1fr); align-items: baseline; column-gap: 10px; padding: 10px 0; text-decoration: none; outline: none; }
-#menu a .meta { font-size: 12px; letter-spacing: 0; }
+#menu a .meta { justify-self: start; padding: 2px 8px; border-radius: var(--r-ctl); font-size: 12px; letter-spacing: 0; transition: background var(--t-fast) var(--ease), color var(--t-fast) var(--ease); }
 #menu a .ml {
   justify-self: start; font-size: clamp(26px, 3.4vw, 34px); letter-spacing: -0.025em; font-weight: 500; line-height: 1.15;
   color: transparent; -webkit-text-stroke: 1px color-mix(in srgb, var(--ml) 55%, transparent);
@@ -131,23 +198,44 @@ img { max-width: 100%; display: block; }
   transition: background-size 0.45s var(--ease);
 }
 #menu a:is(:hover, :focus-visible, .ai-hover) .ml { background-size: 0% 100%; }
-#menu a[aria-current="true"] { --ml: var(--accent-text); }
-#menu a[aria-current="true"] .meta { color: var(--accent-text); }
-#lang { flex: none; border: 1px solid var(--line); background: none; border-radius: 999px; padding: 7px 14px; min-height: 36px; font-size: 14px; text-decoration: none; display: inline-flex; align-items: center; gap: 4px; }
-#lang:is(:hover, .ai-hover) { background: var(--soft); }
+#menu a[aria-current="true"] .meta { background: var(--accent); color: var(--on-accent); }
+#menu a:is(:hover, :focus-visible, .ai-hover) .meta { color: var(--ink); }
+#menu a[aria-current="true"]:is(:hover, :focus-visible, .ai-hover) .meta { color: var(--on-accent); }
+#lang {
+  flex: none; border: 1px solid var(--line-strong); background: none; border-radius: var(--r-ctl); padding: 7px 14px; min-height: var(--h-chip);
+  font-size: 14px; text-decoration: none; display: inline-flex; align-items: center; gap: 4px;
+  transition: background var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease);
+}
+#lang:is(:hover, .ai-hover) { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 #lang b { font-weight: 600; }
 #lang span { color: var(--mute); }
+#lang:is(:hover, .ai-hover) span { color: inherit; }
 
 /* ── sections ─────────────────────────────────────────────────────────── */
-main { padding-top: var(--hd); }
-section { padding-block: clamp(48px, 8vw, 112px); border-bottom: 1px solid var(--line); }
+main { padding-top: var(--hd); counter-reset: sec; }
+section { padding-block: var(--sp-section); border-bottom: 1px solid var(--line); }
 h1, h2, h3 { color: inherit; }
-h2 { font-size: clamp(32px, 4.4vw, 52px); line-height: 1.05; letter-spacing: -0.03em; font-weight: 500; margin: 0 0 clamp(24px, 4vw, 48px); }
-h3 { font-size: 22px; letter-spacing: -0.01em; font-weight: 500; margin: 56px 0 16px; }
-.meta { font-family: var(--mono); font-size: 13px; color: var(--mute); }
+h2 { font-size: var(--fs-h2); line-height: 1; letter-spacing: var(--tr-tight); font-weight: 500; margin: 0 0 var(--sp-title); }
+h3 { font-size: var(--fs-lead); line-height: 1.2; letter-spacing: -0.015em; font-weight: 500; margin: 56px 0 16px; }
+.meta { font-family: var(--mono); font-size: var(--fs-label); color: var(--mute); }
+
+/* Section markers: the menu's numbers, as lime blocks above each title.
+   Where supported, an empty alt text keeps screen readers from reading them. */
+main > section { counter-increment: sec; }
+main > section:not(#profile)::before {
+  content: counter(sec, decimal-leading-zero);
+  display: block; width: fit-content;
+  margin: 0 0 24px calc(max((100% - 1240px) / 2, 0px) + max(5vw, 16px));
+  padding: 3px 12px; border-radius: var(--r-card);
+  background: var(--accent); color: var(--on-accent);
+  font: 500 var(--fs-label) / 1.4 var(--mono); letter-spacing: 0.02em;
+}
+@supports (content: "" / "") {
+  main > section:not(#profile)::before { content: counter(sec, decimal-leading-zero) / ""; }
+}
 
 /* Highlightable text: the cursor marks a .t like a highlighter. */
-.t { border-radius: 3px; padding-inline: 1px; margin-inline: -1px; }
+.t { border-radius: var(--r-mark); padding-inline: 1px; margin-inline: -1px; }
 .t.hl {
   background-image: linear-gradient(var(--mark), var(--mark)), linear-gradient(var(--accent-text), var(--accent-text));
   background-repeat: no-repeat; background-position: 0 0, 0 100%; background-size: 0% 100%, 0% 2px;
@@ -176,50 +264,77 @@ h3 { font-size: 22px; letter-spacing: -0.01em; font-weight: 500; margin: 56px 0 
 /* ── profile ──────────────────────────────────────────────────────────── */
 #profile { min-height: calc(100svh - var(--hd)); padding-top: clamp(28px, 6vh, 72px); padding-bottom: calc(var(--dock) + 40px); }
 .hero { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: clamp(24px, 5vw, 80px); align-items: start; width: 100%; }
-.hero h1 { font-size: clamp(44px, 7.4vw, 104px); line-height: 0.95; letter-spacing: -0.045em; font-weight: 500; margin: 16px 0 18px; }
-.tag { font-size: clamp(20px, 2.2vw, 28px); line-height: 1.25; letter-spacing: -0.015em; margin: 0 0 28px; max-width: 22ch; }
-.avail { display: inline-flex; align-items: center; gap: 10px; font-size: 15px; margin: 16px 0; }
-.avail i { width: 8px; height: 8px; border-radius: 50%; background: var(--ink); box-shadow: 0 0 0 4px var(--soft); flex: none; }
+.hero h1 { font-size: var(--fs-display); line-height: 0.95; letter-spacing: -0.045em; font-weight: 500; margin: 24px 0 16px; }
+.tag { font-size: var(--fs-lead); line-height: 1.25; letter-spacing: -0.015em; margin: 0 0 32px; max-width: 22ch; }
+/* Availability: the first lime block of the page, with a live dot. The
+   cursor's highlighter switches to dark ink on it. */
+.avail {
+  --mark: var(--mark-on-accent); --accent-text: var(--on-accent);
+  display: inline-flex; align-items: center; gap: 10px; margin: 0; padding: 6px 16px 6px 12px; border-radius: var(--r-ctl);
+  background: var(--accent); color: var(--on-accent); font-size: var(--fs-small); font-weight: 500;
+}
+.avail i { width: 8px; height: 8px; border-radius: 50%; background: var(--on-accent); flex: none; animation: live 2.4s var(--ease) infinite; }
+@keyframes live {
+  0%, 100% { box-shadow: 0 0 0 0 rgb(26 32 0 / 0.35); }
+  60% { box-shadow: 0 0 0 6px rgb(26 32 0 / 0); }
+}
 .about p { max-width: 62ch; margin: 0 0 14px; color: var(--ink); }
 .about p + p { color: var(--mute); }
 .now { list-style: none; padding: 0; margin: 22px 0 0; display: grid; gap: 6px; }
 .now li { display: flex; gap: 10px; font-size: 15px; }
-.now li::before { content: "+"; font-family: var(--mono); color: var(--mute); }
+.now li::before { content: "→"; font-family: var(--mono); color: var(--accent-text); }
 .portrait { margin: 0 0 0 auto; position: relative; width: min(100%, calc(46svh * 0.8)); }
-.portrait img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 24%; border-radius: 6px; background: var(--soft); }
+.portrait img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 24%; border-radius: var(--r-card); background: var(--soft); }
 .portrait figcaption { margin-top: 10px; }
 .howto { margin-top: 24px; font-size: 15px; color: var(--mute); max-width: 46ch; }
-.howto b { color: var(--ink); font-weight: 500; }
+/* "Ask a question at the bottom": the lead is marked like the AI marks text. */
+.howto b {
+  padding: 0 4px; border-radius: var(--r-mark); background: var(--accent); color: var(--on-accent); font-weight: 500;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+}
 
 /* ── method: the section itself is styled in fantome/ui/method.css ───── */
-.lede { font-size: clamp(19px, 2vw, 24px); line-height: 1.4; letter-spacing: -0.01em; max-width: 46ch; margin: -12px 0 clamp(36px, 6vw, 72px); }
+.lede { font-size: var(--fs-lead); line-height: 1.4; letter-spacing: -0.01em; max-width: 46ch; margin: -12px 0 clamp(36px, 6vw, 72px); }
 .ret { text-align: center; margin: -10px 0 0; font-size: clamp(18px, 1.8vw, 22px); letter-spacing: -0.01em; }
 
 /* ── roles ────────────────────────────────────────────────────────────── */
 .roles { display: grid; border-top: 1px solid var(--ink); }
 /* The whole role (header and body) shares one hover state. */
-.role { border-bottom: 1px solid var(--line); border-radius: 6px; transition: opacity 0.35s, background 0.2s; }
+/* The whole role (header and body) is one card with one hover state; the
+   separator is an inset hairline, since a rounded row would bend its border
+   (the transparent border keeps the row's height). */
+.role { position: relative; border-bottom: 1px solid transparent; border-radius: var(--r-card); transition: opacity 0.35s, background 0.2s; }
+.role::after { content: ""; position: absolute; left: 20px; right: 20px; bottom: 0; height: 1px; background: var(--line); pointer-events: none; }
 .role:is(:hover, :has(.ai-hover)) { background: var(--soft); }
 .roles.has-focus .role:not(.focus) { opacity: 0.4; }
 .rh {
   all: unset; box-sizing: border-box; cursor: pointer; width: 100%;
-  display: grid; grid-template-columns: 9.5em minmax(0, 1fr) minmax(0, 1fr) 10em; gap: 16px; align-items: baseline;
-  padding: 22px 8px; border-radius: 6px; transition: background 0.2s;
+  display: grid; grid-template-columns: 9.5em minmax(0, 1fr) minmax(0, 1fr) auto; gap: 16px; align-items: baseline;
+  padding: var(--sp-row) 20px; border-radius: var(--r-card); transition: background 0.2s;
 }
-.rh:focus-visible { outline: 2px solid var(--ink); }
-.rh .co { font-size: clamp(22px, 2.6vw, 30px); letter-spacing: -0.02em; font-weight: 500; line-height: 1.15; }
+.rh .co { font-size: var(--fs-title); letter-spacing: var(--tr-title); font-weight: 500; line-height: 1.15; }
 .rh .ti { color: var(--ink); }
 .rh .wh { text-align: right; }
-/* A plus whose vertical bar turns flat into a minus while the role is open. */
-.rh .tg { position: relative; display: inline-block; width: 11px; height: 11px; margin-left: 12px; color: var(--mute); }
-.rh .tg::before, .rh .tg::after { content: ""; position: absolute; left: 0; right: 0; top: 5px; height: 1.5px; border-radius: 2px; background: currentColor; transition: transform 0.36s var(--ease); }
+/* The place and the fold control share one line: the last column fits them. */
+@media (min-width: 861px) {
+  .rh .wh { display: inline-flex; align-items: center; justify-content: flex-end; white-space: nowrap; }
+}
+/* The fold control: an icon button, a plus whose vertical bar turns flat into
+   a minus while the role is open. Lime while the role is hovered. */
+.rh .tg {
+  position: relative; display: inline-block; width: 28px; height: 28px; margin-left: 14px; vertical-align: middle;
+  border: 1px solid var(--line-strong); border-radius: var(--r-ctl); color: var(--ink);
+  transition: background var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease);
+}
+.rh .tg::before, .rh .tg::after { content: ""; position: absolute; left: 8px; right: 8px; top: 12.5px; height: 1.5px; border-radius: var(--r-mark); background: currentColor; transition: transform var(--t-slow) var(--ease); }
 .rh .tg::after { transform: rotate(90deg); }
 .role:not(.shut) .rh .tg::after { transform: rotate(0deg); }
+.role:is(:hover, :has(.ai-hover)) .rh .tg { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 /* Fold: the row goes 1fr to 0fr (height without measuring) and the sections
    fade in turn; all settled within ROLE_MS (360ms, fantome/ui/motion.ts). */
-.rb { display: grid; grid-template-rows: 1fr; transition: grid-template-rows 0.36s var(--ease); }
+.rb { display: grid; grid-template-rows: 1fr; transition: grid-template-rows var(--t-slow) var(--ease); }
 .role.shut .rb { grid-template-rows: 0fr; }
-.rb-in { min-height: 0; overflow: hidden; display: grid; grid-template-columns: 9.5em minmax(0, 1fr); gap: 16px; padding-inline: 8px; }
+.rb-in { min-height: 0; overflow: hidden; display: grid; grid-template-columns: 9.5em minmax(0, 1fr); gap: 16px; padding-inline: 20px; }
 .rb :is(dl > div, .rpl) { transition: opacity 0.2s var(--ease), transform 0.2s var(--ease), filter 0.2s var(--ease); transition-delay: calc(40ms + min(var(--i, 0), 4) * 30ms); }
 .role.shut .rb :is(dl > div, .rpl) { opacity: 0; transform: translate3d(0, -6px, 0); filter: blur(3px); transition-duration: 0.16s; transition-delay: 0s; }
 .rb dl { grid-column: 2; margin: 0 0 28px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 20px 32px; }
@@ -231,64 +346,92 @@ h3 { font-size: 22px; letter-spacing: -0.01em; font-weight: 500; margin: 56px 0 
    They fold in and out with the role's sections (the last step of the stagger). */
 .rpl { grid-column: 2; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin: -6px 0 28px; }
 .rpl ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+/* Action chips (these, the method's examples, the panel's "built at"):
+   compact, outlined at rest, lime on hover, the action lifting slightly. */
 .rpj {
-  display: inline-flex; align-items: center; gap: 10px; min-height: 40px; padding: 4px 14px 4px 4px;
-  border: 1px solid color-mix(in srgb, var(--ink) 22%, transparent); border-radius: 999px; background: var(--bg);
-  font-size: 15px; transition: background 0.2s var(--ease), border-color 0.2s var(--ease), color 0.2s var(--ease), translate 0.25s var(--ease);
+  display: inline-flex; align-items: center; gap: 10px; min-height: var(--h-chip); padding: 4px 16px 4px 4px;
+  border: 1px solid var(--line-strong); border-radius: var(--r-ctl); background: transparent; color: var(--ink);
+  font-size: var(--fs-small);
+  transition: background var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease), translate var(--t-base) var(--ease);
 }
-.rpj img { width: 44px; height: 30px; object-fit: contain; border-radius: 999px; background: var(--soft); }
-.rpj:is(:hover, :focus-visible, .ai-hover) { background: var(--accent); border-color: var(--accent-text); color: var(--on-accent); translate: 0 -2px; }
+.rpj img { width: 44px; height: 30px; object-fit: contain; border-radius: var(--r-ctl); background: var(--soft); }
+.rpj:is(:hover, :focus-visible, .ai-hover) { background: var(--accent); border-color: var(--accent); color: var(--on-accent); translate: 0 -2px; }
 
 /* Landing on a role from a project's "built at": a lime wash that fades. */
-.role { position: relative; }
-.role::before { content: ""; position: absolute; inset: 0; border-radius: 6px; background: var(--mark); opacity: 0; pointer-events: none; }
+.role::before { content: ""; position: absolute; inset: 0; border-radius: var(--r-card); background: var(--mark); opacity: 0; pointer-events: none; }
 .role.flash::before { animation: role-flash 1.6s var(--ease) 0.35s backwards; }
 @keyframes role-flash { 0% { opacity: 0; } 20% { opacity: 1; } 100% { opacity: 0; } }
 .edu { display: grid; border-top: 1px solid var(--line); }
-.edu div { display: grid; grid-template-columns: 9.5em minmax(0, 1fr) minmax(0, auto); gap: 16px; padding: 14px 8px; border-bottom: 1px solid var(--line); }
+.edu div { display: grid; grid-template-columns: 9.5em minmax(0, 1fr) minmax(0, auto); gap: 16px; padding: 16px 20px; border-bottom: 1px solid var(--line); }
 
 /* ── projects ─────────────────────────────────────────────────────────── */
 .plist { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); }
+/* Rows are cards separated by an inset hairline (see .role). */
+.plist > li { position: relative; }
+.plist > li::after { content: ""; position: absolute; left: 20px; right: 20px; bottom: 0; height: 1px; background: var(--line); pointer-events: none; }
 .pr {
-  all: unset; box-sizing: border-box; cursor: pointer; width: 100%; transition: background 0.25s var(--ease), color 0.25s var(--ease);
+  all: unset; box-sizing: border-box; cursor: pointer; width: 100%; transition: background var(--t-fast) var(--ease), color var(--t-fast) var(--ease);
   display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.6fr) 4.5em 7em; gap: 16px; align-items: baseline;
-  padding: 20px 8px; border-bottom: 1px solid var(--line); border-radius: 6px;
+  padding: var(--sp-row) 20px; border-bottom: 1px solid transparent; border-radius: var(--r-card);
 }
 /* Hover: a lime band with dark ink, readable in both themes. */
 .pr:is(:hover, .ai-hover) { background: var(--accent); color: var(--on-accent); }
 .pr:is(:hover, .ai-hover) :is(.pw, .meta) { color: color-mix(in srgb, var(--on-accent) 72%, transparent); }
-.pr:focus-visible { outline: 2px solid var(--ink); }
-.pr .pn { font-size: clamp(24px, 3.2vw, 40px); letter-spacing: -0.03em; font-weight: 500; line-height: 1.05; transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.pr .pn { font-size: var(--fs-title); letter-spacing: var(--tr-title); font-weight: 500; line-height: 1.05; transition: transform var(--t-base) var(--ease); }
 .pr:is(:hover, .ai-hover) .pn { transform: translateX(8px); }
+/* An arrow says the row opens something; it slides in with the lime band. */
+.pr .pn::after { content: "→"; display: inline-block; margin-left: 0.3em; opacity: 0; transform: translateX(-8px); transition: opacity var(--t-fast) var(--ease), transform var(--t-base) var(--ease); }
+.pr:is(:hover, .ai-hover) .pn::after { opacity: 1; transform: none; }
 .pr .pw { color: var(--mute); font-size: 15px; }
 .pr .ps { text-align: right; }
 /* The peek: the whole shot at its own aspect ratio (capped, never cropped) in a glass frame. */
 #peek {
-  position: fixed; z-index: 25; left: 0; top: 0; padding: 6px; border-radius: 10px; pointer-events: none;
+  position: fixed; z-index: 25; left: 0; top: 0; padding: 8px; border-radius: var(--r-card); pointer-events: none;
   background: var(--glass); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
-  border: 1px solid var(--line); box-shadow: 0 18px 40px rgb(0 0 0 / 0.18);
+  border: 1px solid var(--line); box-shadow: var(--shadow-float);
   opacity: 0; scale: 0.94; filter: blur(4px); transform: translate3d(-999px, 0, 0);
   transition: opacity 0.2s var(--ease), scale 0.25s var(--ease), filter 0.25s var(--ease);
 }
 #peek.on { opacity: 1; scale: 1; filter: none; }
-#peek img { width: auto; height: auto; max-width: 260px; max-height: 200px; border-radius: 6px; background: var(--soft); }
+#peek img { width: auto; height: auto; max-width: 260px; max-height: 200px; border-radius: var(--r-inner); background: var(--soft); }
 
 /* ── stack ────────────────────────────────────────────────────────────── */
 .grid2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 80px); }
 .grid2 h3 { margin-top: 0; }
 .rows { display: grid; border-top: 1px solid var(--ink); margin: 0; }
-.rows div { display: grid; grid-template-columns: 8.5em minmax(0, 1fr); gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.rows div { display: grid; grid-template-columns: 8.5em minmax(0, 1fr); gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--line); }
 .rows dt { font-family: var(--mono); font-size: 13px; color: var(--mute); padding-top: 3px; }
-.rows .ai-row dt { color: var(--accent-text); }
+/* The AI line is a lime card: the AI's own colour where the AI is the subject. */
+.rows .ai-row {
+  --mark: var(--mark-on-accent); --accent-text: var(--on-accent);
+  margin-inline: -16px; padding-inline: 16px; border-bottom-color: transparent; border-radius: var(--r-card);
+  background: var(--accent); color: var(--on-accent);
+}
+.rows .ai-row dt { color: var(--on-accent); }
 .rows dd { margin: 0; }
 
 /* ── contact ──────────────────────────────────────────────────────────── */
 .mail { display: flex; flex-wrap: wrap; align-items: baseline; gap: 12px 20px; }
-.mail .t { font-size: clamp(30px, 5.6vw, 72px); letter-spacing: -0.04em; font-weight: 500; line-height: 1.05; overflow-wrap: anywhere; }
-.btn { border: 1px solid var(--line); background: none; border-radius: 999px; padding: 10px 18px; min-height: 44px; font-size: 15px; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; }
-.btn:is(:hover, .ai-hover) { background: var(--soft); }
-.btn.solid { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.mail .t { font-size: var(--fs-h2); letter-spacing: var(--tr-tight); font-weight: 500; line-height: 1.05; overflow-wrap: anywhere; }
+/* Buttons. Secondary is the default .btn: outlined at rest, lime on hover.
+   Primary (.solid): lime at rest, deeper lime on hover. */
+.btn {
+  display: inline-flex; align-items: center; gap: 8px; min-height: var(--h-control); padding: 0 22px;
+  border: 1px solid var(--line-strong); border-radius: var(--r-ctl); background: transparent; color: var(--ink);
+  font-size: 15px; font-weight: 500; letter-spacing: -0.005em; text-decoration: none;
+  transition: background var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease), scale var(--t-fast) var(--ease);
+}
+.btn:is(:hover, .ai-hover) { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.btn:active { scale: 0.97; }
+.btn.solid { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.btn.solid:is(:hover, .ai-hover) { background: var(--accent-press); border-color: var(--accent-press); }
 .btn:disabled { opacity: 0.6; cursor: progress; }
+/* Copy the address: the contact section's primary action. */
+.mail .btn { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.mail .btn:is(:hover, .ai-hover) { background: var(--accent-press); border-color: var(--accent-press); }
+/* Both CVs are equal secondary actions; the page's own language is outlined in ink. */
+.cvlinks .btn.solid { background: transparent; border-color: var(--ink); color: var(--ink); }
+.cvlinks .btn.solid:is(:hover, .ai-hover) { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 .links { display: flex; flex-wrap: wrap; gap: 10px; margin: 28px 0 8px; }
 #contact .meta { margin: 0; }
 .cgrid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 80px); margin-top: 56px; }
@@ -297,13 +440,18 @@ h3 { font-size: 22px; letter-spacing: -0.01em; font-weight: 500; margin: 56px 0 
 /* The contact form's styles live in fantome/ui/contact.css. */
 #rates[hidden] { display: none; }
 #rates { margin-top: 40px; animation: rise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1); }
-#rates summary { cursor: pointer; font-size: 20px; list-style: none; display: flex; gap: 10px; align-items: center; padding: 10px 0; }
+#rates summary { cursor: pointer; font-size: var(--fs-lead); list-style: none; display: flex; gap: 10px; align-items: center; padding: 10px 0; }
 #rates summary::-webkit-details-marker { display: none; }
-#rates summary::before { content: "+"; font-family: var(--mono); color: var(--accent-text); }
+#rates summary::before {
+  content: "+"; display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: var(--r-ctl);
+  background: var(--accent); color: var(--on-accent); font-family: var(--mono); font-size: 15px;
+}
 #rates[open] summary::before { content: "−"; }
 #rates ul { margin: 8px 0 0; padding-left: 18px; display: grid; gap: 6px; }
 @keyframes rise { from { opacity: 0; transform: translateY(12px); } }
-footer { padding: 40px 0 calc(var(--dock) + 40px); color: var(--mute); font-size: 14px; }
+/* The footer: a lime card the width of the content column. */
+footer { padding: 24px 0 calc(var(--dock) + 40px); color: var(--on-accent); font-size: 14px; font-weight: 500; }
+footer .wrap { width: calc(min(1240px, 100%) - 2 * max(5vw, 16px)); padding: 20px 24px; border-radius: var(--r-card); background: var(--accent); }
 
 /* ── project panel ────────────────────────────────────────────────────── */
 #drawer { position: fixed; inset: 0; z-index: 40; display: flex; justify-content: flex-end; visibility: hidden; pointer-events: none; transition: visibility 0s 0.55s; }
@@ -315,7 +463,7 @@ footer { padding: 40px 0 calc(var(--dock) + 40px); color: var(--mute); font-size
 #drawer.open .veil { opacity: 1; }
 .dw {
   position: relative; width: min(880px, 100%); height: 100%; overflow-y: auto; overscroll-behavior: contain;
-  background: var(--bg); border-left: 1px solid var(--line); transform: translateX(102%);
+  background: var(--bg); border-left: 1px solid var(--line); border-radius: var(--r-card) 0 0 var(--r-card); transform: translateX(102%);
   transition: transform 0.55s cubic-bezier(0.2, 0.8, 0.2, 1);
   /* No bottom padding: "next project" runs to the bottom edge, under the chat bar. */
   padding: 0 clamp(16px, 4vw, 48px);
@@ -328,17 +476,18 @@ footer { padding: 40px 0 calc(var(--dock) + 40px); color: var(--mute); font-size
   border-bottom: 1px solid var(--line);
 }
 .dwbar .meta { margin-left: auto; }
-.dw h2 { margin: 36px 0 10px; }
+.dw h2 { margin: 36px 0 12px; }
 .dwc > .meta { margin: 0; }
-/* "Built at <company>": back to the role this project came from. */
+/* "Built at <company>": back to the role this project came from (an action chip, see .rpj). */
 .dwrole {
   all: unset; box-sizing: border-box; cursor: pointer; display: inline-flex; align-items: baseline; gap: 10px;
-  margin-top: 14px; padding: 8px 16px; border-radius: 999px; border: 1px solid var(--accent-text);
-  transition: background 0.2s var(--ease), color 0.2s var(--ease);
+  margin-top: 14px; min-height: var(--h-chip); padding: 6px 18px; border: 1px solid var(--line-strong); border-radius: var(--r-ctl);
+  color: var(--ink); font-size: var(--fs-small);
+  transition: background var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease), translate var(--t-base) var(--ease);
 }
-.dwrole .meta { color: var(--accent-text); transition: color 0.2s var(--ease); }
+.dwrole .meta { color: var(--mute); transition: color var(--t-fast) var(--ease); }
 .dwrole .co { font-weight: 500; }
-.dwrole:is(:hover, :focus-visible, .ai-hover) { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+.dwrole:is(:hover, :focus-visible, .ai-hover) { background: var(--accent); color: var(--on-accent); border-color: var(--accent); translate: 0 -2px; }
 .dwrole:is(:hover, :focus-visible, .ai-hover) .meta { color: var(--on-accent); }
 /* The sheet's content enters in a stagger, on open and on every project change
    (PanelHost keys it), after the sheet has started sliding: done by ~600ms. */
@@ -353,7 +502,6 @@ footer { padding: 40px 0 calc(var(--dock) + 40px); color: var(--mute); font-size
 .what { font-size: clamp(20px, 2.2vw, 26px); line-height: 1.3; letter-spacing: -0.015em; margin: 18px 0 28px; max-width: 34ch; }
 .gal { margin: 0 calc(-1 * clamp(16px, 4vw, 48px)) 28px; }
 .track { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 0 clamp(16px, 4vw, 48px); scrollbar-width: thin; overscroll-behavior-x: contain; }
-.track:focus-visible { outline-offset: -2px; }
 /* Each shot whole, at its own aspect ratio: capped in height and to the visible
    width of the track, never cropped. */
 .track { align-items: center; }
@@ -361,31 +509,30 @@ footer { padding: 40px 0 calc(var(--dock) + 40px); color: var(--mute); font-size
 .track img {
   width: auto; height: auto; max-height: min(52vh, 440px);
   max-width: min(784px, calc(100vw - 2 * clamp(16px, 4vw, 48px)));
-  border-radius: 6px; background: var(--soft); border: 1px solid var(--line);
+  border-radius: var(--r-inner); background: var(--soft); border: 1px solid var(--line);
 }
 .gctl { display: flex; align-items: center; gap: 10px; padding: 12px clamp(16px, 4vw, 48px) 0; }
-.gctl .btn { min-width: 44px; justify-content: center; padding: 10px 14px; border-color: color-mix(in srgb, var(--ink) 30%, transparent); transition: background 0.2s, border-color 0.2s, color 0.2s, scale 0.12s; }
-.gctl .btn:is(:hover, :focus-visible, .ai-hover) { background: var(--accent); border-color: var(--accent-text); color: var(--on-accent); }
-.gctl .btn:active { scale: 0.94; }
+.gctl .btn { width: var(--h-control); min-width: 44px; justify-content: center; padding: 0; }
+.gctl .btn:is(:hover, :focus-visible, .ai-hover) { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 .body p { max-width: 64ch; margin: 0 0 14px; }
 .body ul { margin: -4px 0 14px; padding-left: 20px; }
 .bul { margin: 22px 0; padding-left: 20px; display: grid; gap: 6px; max-width: 64ch; }
 .chips2 { display: flex; flex-wrap: wrap; gap: 6px; margin: 22px 0; }
-.chips2 span { font-size: 13px; font-family: var(--mono); padding: 4px 10px; border: 1px solid var(--line); border-radius: 999px; }
+/* Tags (not pressable): mono, filled soft, no border. */
+.chips2 span { padding: 4px 10px; border-radius: var(--r-ctl); background: var(--soft); color: var(--ink); font: var(--fs-label) / 1.5 var(--mono); }
 /* "Next project": full width, from its top-left label down to the bottom edge of
    the screen, under the floating chat bar. */
 .dwnext {
   all: unset; box-sizing: border-box; cursor: pointer; display: flex; flex-direction: column; align-items: flex-start; gap: 6px;
   width: calc(100% + 2 * clamp(16px, 4vw, 48px)); margin: 40px calc(-1 * clamp(16px, 4vw, 48px)) 0;
   padding: 22px clamp(16px, 4vw, 48px) calc(var(--dock) + max(14px, env(safe-area-inset-bottom)) + 28px);
-  text-align: left; background: var(--accent); color: var(--on-accent);
+  border-radius: var(--r-card) var(--r-card) 0 0; text-align: left; background: var(--accent); color: var(--on-accent);
   transition: background 0.25s;
 }
 .dwnext:is(:hover, .ai-hover) { background: color-mix(in srgb, var(--accent) 86%, var(--on-accent)); }
-.dwnext:focus-visible { outline: 2px solid var(--ink); outline-offset: -4px; }
 .dwnext .meta { color: inherit; opacity: 0.7; }
-.dwnext .nx-name { font-size: clamp(30px, 4.4vw, 48px); line-height: 1.05; letter-spacing: -0.03em; font-weight: 500; }
-.dwnext .nx-name span { display: inline-block; transition: transform 0.35s var(--ease); }
+.dwnext .nx-name { font-size: var(--fs-h2); line-height: 1.05; letter-spacing: var(--tr-tight); font-weight: 500; }
+.dwnext .nx-name span { display: inline-block; transition: transform var(--t-base) var(--ease); }
 .dwnext:is(:hover, .ai-hover) .nx-name span { transform: translateX(8px); }
 .dwnext .nx-what { font-size: 15px; opacity: 0.8; max-width: 52ch; }
 
@@ -394,11 +541,10 @@ footer { padding: 40px 0 calc(var(--dock) + 40px); color: var(--mute); font-size
   position: fixed; z-index: 50; left: 50%; bottom: max(14px, env(safe-area-inset-bottom)); transform: translateX(-50%);
   width: min(780px, calc(100% - 24px));
   background: var(--glass); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
-  border: 1px solid var(--line); border-radius: 18px;
-  box-shadow: 0 20px 50px rgb(0 0 0 / 0.1), 0 2px 6px rgb(0 0 0 / 0.05);
+  border: 1px solid var(--line); border-radius: var(--r-card); box-shadow: var(--shadow-float);
   padding: 12px; transition: border-color 0.3s, box-shadow 0.3s;
 }
-#dock.piloting { border-color: var(--accent-text); box-shadow: 0 0 0 3px var(--mark), 0 20px 50px rgb(0 0 0 / 0.12); }
+#dock.piloting { border-color: var(--accent-text); box-shadow: 0 0 0 3px var(--mark), var(--shadow-float); }
 .drow { display: flex; align-items: center; gap: 10px; padding: 0 4px 10px; }
 .loop { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--mute); font-family: var(--mono); overflow: hidden; white-space: nowrap; }
 .loop-step { display: contents; }
@@ -406,13 +552,12 @@ footer { padding: 40px 0 calc(var(--dock) + 40px); color: var(--mute); font-size
 .loop i { width: 14px; height: 1px; background: var(--line); flex: none; position: relative; overflow: hidden; }
 .loop i::after { content: ""; position: absolute; inset: 0; background: var(--accent-text); transform: scaleX(0); transform-origin: left; transition: transform 0.4s; }
 .loop [data-on] { color: var(--ink); }
-.loop [data-now] { color: var(--accent-text); }
+/* The step the AI is on is a lime block; done steps are ink. */
+.loop [data-now] { padding: 1px 10px; border-radius: var(--r-ctl); background: var(--accent); color: var(--on-accent); }
 .loop i[data-on]::after { transform: none; }
+/* The question and its button (styled in fantome/chat/chat.css). */
 .ask { display: flex; gap: 8px; margin: 0; }
-.ask .q { flex: 1; font-size: 16px; padding: 12px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); color: var(--ink); min-height: 48px; }
-.ask .q:focus-visible { outline: 2px solid var(--ink); outline-offset: 0; }
-.ask .go { border: 0; border-radius: 12px; padding: 0 18px; background: var(--ink); color: var(--bg); font-weight: 500; min-height: 48px; }
-#dock.piloting .ask .go { background: var(--ai); color: var(--ai-ink); }
+.ask .q { flex: 1; font-size: 16px; padding: 12px 16px; border: 1px solid var(--line-strong); border-radius: var(--r-ctl); background: var(--bg); color: var(--ink); min-height: 48px; }
 
 /* ── responsive ───────────────────────────────────────────────────────── */
 @media (max-width: 860px) {
@@ -421,18 +566,18 @@ footer { padding: 40px 0 calc(var(--dock) + 40px); color: var(--mute); font-size
   .portrait img { width: 112px; flex: none; aspect-ratio: 1; object-position: 50% 22%; }
   .portrait figcaption { margin: 0; }
   .howto { display: none; }
-  .rh { grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; padding: 18px 4px; }
+  .rh { grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; padding: 18px 16px; }
   .rh .when { grid-column: 1 / -1; order: -1; }
-  .rh .wh { text-align: right; }
   .rh .ti { grid-column: 1 / -1; }
-  .rb-in { grid-template-columns: minmax(0, 1fr); padding-inline: 4px; }
+  .rb-in { grid-template-columns: minmax(0, 1fr); padding-inline: 16px; }
   .rb dl, .rpl { grid-column: 1; }
-  .edu div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
-  .pr { grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; padding: 18px 4px; }
+  .edu div { grid-template-columns: minmax(0, 1fr); gap: 2px; padding-inline: 16px; }
+  .pr { grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; padding: 18px 16px; }
   .pr .pw { grid-column: 1 / -1; order: 3; }
   .pr .py { display: none; }
   .grid2, .cgrid { grid-template-columns: minmax(0, 1fr); }
   .rows div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .rows .ai-row { margin-inline: -12px; padding-inline: 12px; }
   #peek { display: none; }
 }
 @media (max-width: 560px) {
@@ -440,8 +585,9 @@ footer { padding: 40px 0 calc(var(--dock) + 40px); color: var(--mute); font-size
   .mt { padding-inline: 11px; }
   .loop { gap: 8px; }
   .loop i { display: none; }
-  #dock { border-radius: 16px; padding: 10px; }
+  #dock { padding: 10px; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0s !important; transition-delay: 0s !important; animation-duration: 0s !important; animation-delay: 0s !important; }
+  .avail i { animation: none; }
 }

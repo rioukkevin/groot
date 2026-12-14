@@ -64,6 +64,8 @@ Section ids are the same in both locales: `profile`, `method`, `roles`
 cursor relies on: highlightable text is wrapped in `.t` (marked with
 `.hl` then `.on`), hover is mirrored by `.ai-hover`, a method stage lights with
 `.lit`, and horizontal/vertical scrollers carry `data-sx` / `data-sy`.
+The design system (type and space scales, the four radius tokens, what lime
+means) is documented with its tokens at the top of `app/globals.css`.
 
 Roles are expanded by default (the detail of experiences is always visible);
 the toggle exists so the cursor can still act on it. Rates are the only thing
