@@ -25,7 +25,6 @@
   {"q": "nice to e-meet you kevin", "intent": "greeting"},
   {"q": "morning! coffee in hand, ready to browse", "intent": "greeting"},
   {"q": "greetings from the netherlands", "intent": "greeting"},
-
   {"q": "thanks a ton kevin", "intent": "thanks"},
   {"q": "Thank you, that's all I needed", "intent": "thanks"},
   {"q": "cheers for that", "intent": "thanks"},
@@ -47,7 +46,6 @@
   {"q": "I owe you one, thanks", "intent": "thanks"},
   {"q": "thank you kindly sir", "intent": "thanks"},
   {"q": "thanks, that was quick", "intent": "thanks"},
-
   {"q": "bye kevin", "intent": "goodbye"},
   {"q": "ok I'm off, have a good one", "intent": "goodbye"},
   {"q": "see you around", "intent": "goodbye"},
@@ -70,7 +68,6 @@
   {"q": "ttyl", "intent": "goodbye"},
   {"q": "I'm out, see ya", "intent": "goodbye"},
   {"q": "closing the tab now, bye", "intent": "goodbye"},
-
   {"q": "how are you?", "intent": "how_are_you"},
   {"q": "how's it going kevin", "intent": "how_are_you"},
   {"q": "you doing ok?", "intent": "how_are_you"},
@@ -92,7 +89,6 @@
   {"q": "are you well?", "intent": "how_are_you"},
   {"q": "doing well, I hope?", "intent": "how_are_you"},
   {"q": "how are you holding up?", "intent": "how_are_you"},
-
   {"q": "this site is sick", "intent": "compliment"},
   {"q": "wow, love the terminal vibe", "intent": "compliment"},
   {"q": "very impressive portfolio", "intent": "compliment"},
@@ -115,7 +111,6 @@
   {"q": "the typing effect is lovely", "intent": "compliment"},
   {"q": "chef's kiss", "intent": "compliment"},
   {"q": "you're good at this", "intent": "compliment"},
-
   {"q": "yes", "intent": "affirm"},
   {"q": "yep", "intent": "affirm"},
   {"q": "yeah go ahead", "intent": "affirm"},
@@ -138,7 +133,6 @@
   {"q": "indeed", "intent": "affirm"},
   {"q": "of course", "intent": "affirm"},
   {"q": "right, let's do that", "intent": "affirm"},
-
   {"q": "no", "intent": "deny"},
   {"q": "nope", "intent": "deny"},
   {"q": "nah", "intent": "deny"},

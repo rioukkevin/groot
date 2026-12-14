@@ -185,10 +185,6 @@
     "tes jobs précédents",
     "tes anciens jobs",
     "emplois précédents",
-    "ton cv",
-    "montre moi ton cv",
-    "parle moi de ton cv",
-    "résume ton cv",
     "quelles entreprises dans ton cv ?",
     "timeline de ta carrière",
     "ta timeline pro",
@@ -236,7 +232,13 @@
     "tu as combien d'années de métier",
     "t'as fait quoi comme boîtes ?",
     "résume-moi tes postes précédents",
-    "pouvez-vous me résumer vos postes précédents"
+    "pouvez-vous me résumer vos postes précédents",
+    "parle moi de ton cv",
+    "résume ton cv"
+  ],
+  "get_resume": [
+    "ton cv",
+    "montre moi ton cv"
   ],
   "get_role": [
     "qu'est-ce que tu as fait chez {company} ?",

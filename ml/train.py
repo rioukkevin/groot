@@ -3,7 +3,7 @@ Trains the intent classifier: one model per language, each well under 5 MB.
 
 Why this shape rather than a small transformer: at a few megabytes you cannot
 have a model that *writes*. You can have one that *decides*, and deciding is
-what was actually missing — picking which of the nine tools answers a question.
+what was actually missing — picking which of a dozen tools answers a question.
 The answer is then quoted from that tool's real output, so the model never
 states a fact and can never invent one.
 
@@ -28,7 +28,7 @@ from pathlib import Path
 
 import data
 
-BUCKETS = 10240  # sized to land near 200 KB per language, under the 256 KB budget
+BUCKETS = 8192  # thirteen intents in 8 192 buckets land near 240 KB, under the 256 KB budget
 NGRAM_MIN, NGRAM_MAX = 3, 5
 EPOCHS = 2200
 LR = 3.0

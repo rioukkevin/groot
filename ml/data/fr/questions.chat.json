@@ -24,7 +24,6 @@
   {"q": "salut, ravi de te trouver ici", "intent": "greeting"},
   {"q": "hello Kévin, un ami qui passe dire bonjour", "intent": "greeting"},
   {"q": "bonjour bonjour", "intent": "greeting"},
-
   {"q": "merci", "intent": "thanks"},
   {"q": "Merci beaucoup !", "intent": "thanks"},
   {"q": "merci bien", "intent": "thanks"},
@@ -45,7 +44,6 @@
   {"q": "Je vous remercie, ces précisions sont exactement ce que je cherchais.", "intent": "thanks"},
   {"q": "genial merci !", "intent": "thanks"},
   {"q": "merci pour ces informations, ça m'aide beaucoup pour préparer notre échange", "intent": "thanks"},
-
   {"q": "au revoir", "intent": "goodbye"},
   {"q": "à plus", "intent": "goodbye"},
   {"q": "A+", "intent": "goodbye"},
@@ -66,7 +64,6 @@
   {"q": "c'est tout pour moi, bonne journee", "intent": "goodbye"},
   {"q": "allez, à la revoyure", "intent": "goodbye"},
   {"q": "je dois filer, a plus", "intent": "goodbye"},
-
   {"q": "ça va ?", "intent": "how_are_you"},
   {"q": "Comment ça va", "intent": "how_are_you"},
   {"q": "tu vas bien ?", "intent": "how_are_you"},
@@ -87,7 +84,6 @@
   {"q": "comment va le moral ?", "intent": "how_are_you"},
   {"q": "t'es en forme ?", "intent": "how_are_you"},
   {"q": "et toi, comment tu vas ?", "intent": "how_are_you"},
-
   {"q": "super site", "intent": "compliment"},
   {"q": "joli le terminal", "intent": "compliment"},
   {"q": "j'adore le concept", "intent": "compliment"},
@@ -108,7 +104,6 @@
   {"q": "Bravo pour ce portfolio, c'est le plus original que j'aie vu depuis longtemps", "intent": "compliment"},
   {"q": "site tres bien fait", "intent": "compliment"},
   {"q": "c'est bluffant", "intent": "compliment"},
-
   {"q": "oui", "intent": "affirm"},
   {"q": "ok", "intent": "affirm"},
   {"q": "d'accord", "intent": "affirm"},
@@ -131,7 +126,6 @@
   {"q": "bien sur que oui", "intent": "affirm"},
   {"q": "oui volontiers", "intent": "affirm"},
   {"q": "dacc", "intent": "affirm"},
-
   {"q": "non", "intent": "deny"},
   {"q": "nope", "intent": "deny"},
   {"q": "pas vraiment", "intent": "deny"},

@@ -49,7 +49,6 @@
   {"q": "Ta prochaine dispo, c'est pour quand ?", "intent": "get_availability"},
   {"q": "Disponnible ?", "intent": "get_availability"},
   {"q": "quand est ce que tu es libre pour bosser avec nous", "intent": "get_availability"},
-
   {"q": "tes tarifs stp", "intent": "get_rates"},
   {"q": "c cb", "intent": "get_rates"},
   {"q": "Quel est votre TJM ?", "intent": "get_rates"},
@@ -100,7 +99,6 @@
   {"q": "Une prestation de conseil sur notre stack, vous facturez ça combien ?", "intent": "get_rates", "slot": "consulting"},
   {"q": "Ton tjm dev c'est combien", "intent": "get_rates", "slot": "development"},
   {"q": "Un forfait pour refaire notre site, ça coûterait combien ?", "intent": "get_rates", "slot": "fixed"},
-
   {"q": "ton mail ?", "intent": "get_email"},
   {"q": "Quelle est votre adresse e-mail ?", "intent": "get_email"},
   {"q": "c'est quoi ton email", "intent": "get_email"},

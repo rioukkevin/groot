@@ -57,7 +57,7 @@
   {"q": "tu utilises Vitest pour les tests unitaires ?", "intent": "get_skills", "slot": "Vitest"},
   {"q": "t'es calé en Jest ?", "intent": "get_skills", "slot": "Jest"},
   {"q": "je cherche un dev qui connaît JavaScript sur le bout des doigts, c'est votre cas ?", "intent": "get_skills", "slot": "JavaScript"},
-  {"q": "tu codes avec l'IA au quotidien ? genre copilot et compagnie", "intent": "get_skills", "slot": "AI-assisted delivery"},
+  {"q": "tu codes avec l'IA au quotidien ? genre copilot et compagnie", "intent": "get_approach"},
   {"q": "du styled-components ou autre CSS-in-JS, tu pratiques ?", "intent": "get_skills", "slot": "CSS-in-JS"},
   {"q": "tu fais du Rust ?", "intent": "get_skills", "slot": "other:rust"},
   {"q": "vous savez faire un site WordPress ?", "intent": "get_skills", "slot": "other:wordpress"},
@@ -69,7 +69,6 @@
   {"q": "tu as de l'expérience AWS ?", "intent": "get_skills", "slot": "other:aws"},
   {"q": "tu bosses sur Shopify ?", "intent": "get_skills", "slot": "other:shopify"},
   {"q": "svelte tu as testé ?", "intent": "get_skills", "slot": "other:svelte"},
-
   {"q": "tu as déjà eu des gens sous ta responsabilité ?", "intent": "get_soft_skills"},
   {"q": "comment vous organisez le travail d'une équipe de devs ?", "intent": "get_soft_skills"},
   {"q": "on cherche un lead : quelle est ta manière d'encadrer ?", "intent": "get_soft_skills"},
@@ -107,7 +106,6 @@
   {"q": "soft skills ?", "intent": "get_soft_skills"},
   {"q": "tu laisses des traces de ton travail pour ceux qui reprennent derrière ?", "intent": "get_soft_skills"},
   {"q": "capable de gerer un client difficile ?", "intent": "get_soft_skills"},
-
   {"q": "vous sortez de quelle formation ?", "intent": "get_education"},
   {"q": "tu as fait des études dans le web ou tu t'es formé sur le tas ?", "intent": "get_education"},
   {"q": "c'est quoi ton dernier diplome ?", "intent": "get_education"},

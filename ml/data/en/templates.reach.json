@@ -164,11 +164,6 @@
     "career",
     "your career so far",
     "walk me through your career",
-    "cv",
-    "show me your cv",
-    "your cv",
-    "walk me through your cv",
-    "what's on your cv",
     "where have you worked",
     "who have you worked for",
     "employers",
@@ -234,7 +229,14 @@
     "tell me about your professional journey",
     "how senior are you",
     "how long have you been doing this",
-    "years in the job?"
+    "years in the job?",
+    "walk me through your cv",
+    "what's on your cv"
+  ],
+  "get_resume": [
+    "cv",
+    "show me your cv",
+    "your cv"
   ],
   "get_role": [
     "what did you do at {company}",

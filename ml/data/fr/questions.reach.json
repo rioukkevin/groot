@@ -49,7 +49,6 @@
   {"q": "ok je suis convaincu, la suite c'est quoi ? on s'écrit ?", "intent": "get_contact"},
   {"q": "moyen le plus rapide pour avoir une réponse de ta part ?", "intent": "get_contact"},
   {"q": "je voudrais être recontacté", "intent": "get_contact"},
-
   {"q": "bonjour, je recrute pour une fintech et j'aimerais un aperçu de vos postes précédents avant d'aller plus loin", "intent": "list_roles"},
   {"q": "combien de temps tu as passé en poste au total avant de te mettre à ton compte ?", "intent": "list_roles"},
   {"q": "9 ans d'xp c'est bien ça ?", "intent": "list_roles"},
@@ -95,7 +94,6 @@
   {"q": "ta vie pro en bref", "intent": "list_roles"},
   {"q": "les entreprises par lesquelles tu es passé ?", "intent": "list_roles"},
   {"q": "quel est votre nombre d'années d'expérience en développement ?", "intent": "list_roles"},
-
   {"q": "Nareli c'est ton agence ? tu y fais quoi concrètement", "intent": "get_role", "slot": "nareli"},
   {"q": "depuis quand Nareli existe et quel est ton rôle dedans ?", "intent": "get_role", "slot": "nareli"},
   {"q": "chez nareli t'es seul ou en equipe ?", "intent": "get_role", "slot": "nareli"},

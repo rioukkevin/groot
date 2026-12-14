@@ -1,13 +1,25 @@
 # Intent models
 
-Two tiers of classifier, one model per language in each. They pick which of
-the site's tools answers a question; the answer itself is quoted from that
-tool's real output, so a model never states a fact and cannot invent one.
+Two tiers of classifier, one model per language in each. They pick which part
+of the page answers a question — the AI cursor then moves there — and the
+answer is the page's own content, so a model never states a fact and cannot
+invent one. `shared/llm/understand.ts` is the one entry the page calls:
+
+```ts
+understand(question, locale, content) // → { intent, confidence, runnerUp, tier, unsure, project?, role? }
+```
+
+`unsure` is the gate the eval numbers below go through: confidence under 0.5,
+or less than 0.15 ahead of the runner-up. `project` and `role` are content
+keys found by name or alias in the question (`shared/llm/slots.ts`), looked
+for only when the intent is about projects (`get_project`, `get_photos`,
+`list_projects`) or roles (`get_role`, `list_roles`); a named one narrows the
+list intent to the single one.
 
 | tier  | file                          | size    | intents | when it answers                         |
 | ----- | ----------------------------- | ------- | ------- | --------------------------------------- |
-| light | `public/models/intent-{lang}.json`   | 200 KB  | 9       | from the first keystroke                |
-| full  | `public/models/chat-{lang}.<hash>.bin` | 6.70 MB | 29      | once the page has loaded and gone quiet |
+| light | `public/models/intent-{lang}.json`   | 252 KB  | 13      | from the first keystroke                |
+| full  | `public/models/chat-{lang}.<hash>.bin` | 6.70 MB | 28      | once the page has loaded and gone quiet |
 
 ```bash
 bun run ml:train          # light tier · ~75s · python3, no dependencies
@@ -22,23 +34,28 @@ bun run ml:eval:chat      # full tier · the shipped .bin, run by the browser co
 A model that *writes* fluent, factual prose does not exist at these sizes —
 100 MB is roughly the floor, and that is a per-visitor download. What was
 actually missing was not writing but *deciding*: which tool answers this
-question. Deciding fits in 200 KB; deciding well, with typos, lead-ins,
+question. Deciding fits in 256 KB; deciding well, with typos, lead-ins,
 text-message spellings and the other language mixed in, fits in 6.7 MB.
 
 ## The light tier
 
-Hashed character n-grams (3–5, plus whole words) into 10 240 buckets, feeding
+Hashed character n-grams (3–5, plus whole words) into 8 192 buckets, feeding
 multinomial logistic regression, quantised to int8. Trained by `train.py` on
-`data.py`: templates crossed with slot fills. Held-out accuracy is 91% (en)
-and 87% (fr) across nine intents.
+`data.py`: templates crossed with slot fills. Thirteen intents: profile,
+availability, rates, contact, roles, one role, projects, one project, skills,
+education, CV, approach, unknown. Held-out accuracy is 90%
+(en) and 87% (fr); on the independent eval through the same gate as the full
+tier, about 70% — a stopgap for the first seconds, not the model that matters.
 
 ## The full tier
 
 fastText-shaped: hashed character n-grams (3–6), whole words, word bigrams
 and a token-count marker → an int8 embedding table → mean pool → a 48-unit
-ReLU layer → softmax over 29 intents. The table is 418 051 buckets × 16
+ReLU layer → softmax over 28 intents. The table is 418 073 buckets × 16
 dims; that number is derived from the byte budget downwards (the largest
-prime that fits), so each file is exactly 6 699 820 bytes. More buckets means
+prime that fits), so each file is exactly 6 699 976 bytes. Dropping two
+terminal-only intents (`clear`, `set_voice`) and adding `get_approach` moved
+it from 418 051. More buckets means
 fewer hash collisions, which is the one thing that gets better with size here.
 
 Trained by `train_chat.py` on `data/<lang>/`:
@@ -46,10 +63,10 @@ Trained by `train_chat.py` on `data/<lang>/`:
 - `templates.*.json` — phrasings per intent, with `{company}` `{project}`
   `{tech}` `{when}` `{work}` placeholders filled from `slots.json`;
 - `questions.*.json` — the golden set: a thousand questions per language,
-  written the way visitors type them and labelled with intent and slot. They
-  are always trained on (never held out) and they are the acceptance test in
-  `tests/questions.test.ts`, which asserts the tool calls, the command, the
-  lit fact and the rich display for every one of them;
+  written the way visitors type them and labelled with intent. They are
+  always trained on (never held out). `questions.fantome.json` is the
+  acceptance test in `tests/intent.test.ts`: 84 questions per language over
+  every intent, labelled with the project or role they name;
 - `unknown.json` — what the site cannot answer, so the model can say so;
 - `eval.json` — an independent test set, written without sight of the
   templates. Short questions get written the same way twice ("your email",
@@ -62,25 +79,26 @@ lead-ins and tails, a lost word, casing, punctuation. Each model also learns
 about half of the other language's rows, because visitors on /fr type English
 and vice versa. Held-out is by template, not by row, so the number is honest.
 
-Unseen-only eval, top-1: 95.5% (en, 199 rows) and 97.1% (fr, 208 rows);
-every row: 97.4% and 98.1%. The golden set, which the model has trained on,
-passes end to end — tools, command, lit fact, display — at 100% (en) and
-99.8% (fr); before it was added to training it passed at 72.5% and 78.3%,
-which is the honest measure of how far templates alone carried. Below the
-shell's confidence floors the model says it is unsure and the answer layer
-falls back to topic words, then a content search — being unsure about
-nonsense counts as right.
+Unseen-only eval through the 0.5/0.15 gate: 94.1% (en, 287 rows) and 95.1%
+(fr, 305 rows); top-1 96.9% and 95.4%. The same rows through the previous
+(terminal) models: 75.3% and 78.0%, or 89.6% and 91.9% leaving out
+`get_approach`, which they did not know. One caveat: a second round of
+`get_approach` templates was written after the first round's misses were
+printed, so that intent's eval rows flatter it. The honest number for it is a
+blind set written afterwards by someone who never saw the data, merged into
+`eval.json` only once measured: 72% (en) and 80% (fr) of 25 rows, every other
+intent 59/60. Being unsure about nonsense counts as right.
 
-`bun test` runs the golden set and a hand-picked table through the shipped
-files and the answer layer, asserting the tool calls, the command, the
-highlighted fact and the display blocks (`tests/`). Misses land in
-`ml/out/golden-<lang>.json`, ready for the next training round.
+`bun test tests/intent.test.ts` runs `questions.fantome.json` through the
+shipped files and `understand()`: every row must land on its intent, sure,
+with its project or role, on the full tier; the light tier must get at least
+80% of the rows it has a label for.
 
 ### File layout
 
 ```
 "KRNN" · uint32 LE header length (2048) · JSON header, space-padded ·
-int8 table (buckets × dim) · float32 head: w1 (48×16), b1, w2 (29×48), b2
+int8 table (buckets × dim) · float32 head: w1 (48×16), b1, w2 (28×48), b2
 ```
 
 The header carries the labels, the per-dimension dequantisation scales and
@@ -90,8 +108,8 @@ the current file; the hash in the name lets `next.config.ts` mark it immutable.
 ## The hand-over
 
 `shared/llm/model-tiers.ts` fetches the full model after `load`, on an idle
-callback, streaming so the corner of the header can narrate what is arriving
-with the file's own numbers. It skips the download under data saver. When the
+callback, streaming so the page can show what is arriving with the file's own
+numbers (`subscribeTiers`, `getTierSnapshot`). It skips the download under data saver. When the
 file has parsed, `classify()` in `shared/llm/intent.ts` starts using it; the
 visitor is not told, except by the better answers.
 
@@ -107,6 +125,6 @@ inference code, checking every prediction and confidence against the trainer's.
 ## Degradation
 
 If the full model never arrives, the light one keeps answering. If the light
-one 404s, or either is under its floors, a content search answers instead,
-and below that the shell says it did not understand. The feature gets worse,
-never absent.
+one 404s, `understand()` returns `unknown` and `unsure`; under the floors it
+returns `unsure`. Either way the chat offers suggestions instead of moving
+the cursor. The feature gets worse, never absent.

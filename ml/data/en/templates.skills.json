@@ -95,7 +95,6 @@
     "what's your management style",
     "how do you lead a team",
     "do you have leadership experience",
-    "have you managed a team before",
     "do you mentor junior developers",
     "how are you at communication",
     "how do you communicate with clients",
@@ -151,7 +150,6 @@
     "how do you manage stakeholders",
     "how do you deal with changing requirements",
     "what do you value in a team",
-    "what's your approach to shipping, MVP first or full feature",
     "how transparent are you with clients about problems",
     "tell me about your communication style",
     "teamwork",
@@ -166,6 +164,12 @@
     "are you good at remote work",
     "how do you handle async communication",
     "how do you work with a distributed team"
+  ],
+  "list_roles": [
+    "have you managed a team before"
+  ],
+  "get_approach": [
+    "what's your approach to shipping, MVP first or full feature"
   ],
   "get_education": [
     "education",

@@ -49,7 +49,6 @@
   {"q": "next free window for a new engagement?", "intent": "get_availability"},
   {"q": "tied up until the end of the year?", "intent": "get_availability"},
   {"q": "current status: available or not", "intent": "get_availability"},
-
   {"q": "what are your rates", "intent": "get_rates"},
   {"q": "how much do you charge", "intent": "get_rates"},
   {"q": "day rate?", "intent": "get_rates"},
@@ -100,7 +99,6 @@
   {"q": "give me your prices, straight", "intent": "get_rates"},
   {"q": "do you charge VAT on top", "intent": "get_rates"},
   {"q": "whats the damage, price wise", "intent": "get_rates"},
-
   {"q": "what's your email", "intent": "get_email"},
   {"q": "email?", "intent": "get_email"},
   {"q": "email address please", "intent": "get_email"},

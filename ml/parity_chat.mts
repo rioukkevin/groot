@@ -9,7 +9,11 @@ import { execFileSync } from "node:child_process";
 
 import { chatFeatures } from "@/shared/llm/chat-model";
 
-const BUCKETS = 418051;
+import manifest from "../public/models/chat-manifest.json";
+
+// The geometry the shipped files were trained with, not a copy of it: the
+// bucket count moves whenever the number of intents does.
+const BUCKETS = manifest.en.buckets;
 const CASES = [
   "are you free in September?", "quels sont vos tarifs ?", "Qu'avez-vous fait chez Technis",
   "what do you know about react", "parle moi de britch", "who are you?",

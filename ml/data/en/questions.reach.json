@@ -49,7 +49,6 @@
   {"q": "what are your contact channels apart from the form", "intent": "get_contact"},
   {"q": "we'd love to onboard you as a freelance consultant, what's the process?", "intent": "get_contact"},
   {"q": "is linkedin the best place to reach you", "intent": "get_contact", "slot": "linkedin"},
-
   {"q": "how many years have you been coding professionally?", "intent": "list_roles"},
   {"q": "walk me through your career so far", "intent": "list_roles"},
   {"q": "where have you worked before?", "intent": "list_roles"},
@@ -97,7 +96,6 @@
   {"q": "any corporate experience?", "intent": "list_roles"},
   {"q": "did you hop around a lot or stay long at each job?", "intent": "list_roles"},
   {"q": "what positions have you held in your career", "intent": "list_roles"},
-
   {"q": "what do you actually do at Nareli day to day?", "intent": "get_role", "slot": "nareli"},
   {"q": "so, Nareli. what's the story", "intent": "get_role", "slot": "nareli"},
   {"q": "what's your role in the Nareli agency", "intent": "get_role", "slot": "nareli"},

@@ -5,12 +5,12 @@ Trains the full-tier intent model: one per language, sized to fill 6.70 MB.
     uv run --python 3.12 --with numpy python ml/train_chat.py fr       # one
 
 Why a second, larger model when a 200 KB one already routes questions: the
-light one knows nine intents and is trained on a few hundred templates. This
-one knows twenty-nine — the conversational turns (hello, thanks, tell me more,
-do you speak French) and every command — and is trained on tens of thousands of
+light one knows thirteen intents and is trained on a few hundred templates. This
+one knows twenty-eight — the conversational turns (hello, thanks, tell me more,
+do you speak French) and every section of the page — and is trained on tens of thousands of
 noised variants, so a typo, a lead-in, a text-message spelling or a question in
-the other language still lands. It is the model the shell swaps to once the
-page has finished loading; the light one answers until then.
+the other language still lands. It is the model the page swaps to once it
+has finished loading; the light one answers until then.
 
 Architecture, fastText-shaped: hashed character n-grams, words, word bigrams
 → an int8 embedding table (this is where the bytes go) → mean pool → a small
@@ -64,8 +64,8 @@ LABELS = sorted(
     [
         "get_profile", "get_availability", "get_rates", "get_contact", "get_email",
         "list_roles", "get_role", "list_projects", "get_project", "get_skills",
-        "get_soft_skills", "get_education", "get_photos", "get_resume",
-        "set_theme", "set_voice", "help", "clear",
+        "get_soft_skills", "get_education", "get_photos", "get_resume", "get_approach",
+        "set_theme", "help",
         "greeting", "thanks", "goodbye", "how_are_you", "about_site",
         "compliment", "affirm", "deny", "more", "language", "unknown",
     ]
@@ -454,7 +454,7 @@ def dequantised(q: np.ndarray, scale: np.ndarray) -> np.ndarray:
 
 def gate(probs, min_conf=0.5, min_margin=0.15):
     """The shell's decision rule, so the reported number is the one the
-    visitor experiences: below the floors the shell says it is unsure."""
+    visitor experiences: below the floors `understand()` reports unsure."""
     top = probs.argmax(axis=1)
     srt = np.sort(probs, axis=1)
     conf, second = srt[:, -1], srt[:, -2]
@@ -473,7 +473,7 @@ def report_eval(model, E, rows, log, title):
     raw = float(np.mean(pred == gold))
     unknown = LABEL_INDEX["unknown"]
     # After the gate an "unsure" is treated as "unknown", because that is what
-    # the shell shows; being unsure about nonsense is therefore right.
+    # the page shows; being unsure about nonsense is therefore right.
     gated = np.where(unsure, unknown, pred)
     gated_acc = float(np.mean(gated == gold))
     soft_pred, soft_unsure = gate(probs, 0.4, 0.12)

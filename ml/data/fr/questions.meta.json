@@ -29,7 +29,6 @@
   {"q": "le repo github du site est public ?", "intent": "about_site"},
   {"q": "quand je tape une question, elle est envoyée à openai ?", "intent": "about_site"},
   {"q": "quelle techno fait tourner ce site ?", "intent": "about_site"},
-
   {"q": "et concrètement ?", "intent": "more", "last": "/skills"},
   {"q": "tu peux m'en dire un peu plus ?", "intent": "more", "last": "/about"},
   {"q": "j'aimerais en savoir plus", "intent": "more", "last": "/projects"},
@@ -55,7 +54,6 @@
   {"q": "d'autres exemples ?", "intent": "more", "last": "/projects"},
   {"q": "developpe un peu", "intent": "more", "last": "/education"},
   {"q": "y a plus à dire là-dessus ?", "intent": "more", "last": "/voice"},
-
   {"q": "je peux t'écrire en anglais ?", "intent": "language", "slot": "en"},
   {"q": "vous avez une version française du site ?", "intent": "language", "slot": "fr"},
   {"q": "english please", "intent": "language", "slot": "en"},
@@ -76,7 +74,6 @@
   {"q": "j'ai du mal avec l'anglais, on peut continuer en français ?", "intent": "language", "slot": "fr"},
   {"q": "tu parles français ?", "intent": "language", "slot": "fr"},
   {"q": "réponds-moi en anglais à partir de maintenant", "intent": "language", "slot": "en"},
-
   {"q": "parle-moi de toi", "intent": "get_profile"},
   {"q": "une petite bio ?", "intent": "get_profile"},
   {"q": "en une phrase, tu fais quoi ?", "intent": "get_profile"},

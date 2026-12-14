@@ -2,7 +2,7 @@
 Training data for the intent classifier.
 
 Templates crossed with slot fills, per language. Written by hand rather than
-scraped: the label space is nine tools and the phrasings are the ways a visitor
+scraped: the label space is a dozen tools and the phrasings are the ways a visitor
 actually asks a portfolio a question, which is a small enough world to enumerate
 honestly.
 """
@@ -37,14 +37,32 @@ EN = {
         "what is your experience", "where have you worked", "your work history",
         "tell me about your career", "what jobs have you had", "your background",
         "how many years of experience", "what companies have you worked for",
-        "your professional experience", "what did you do at {company}",
-        "your role at {company}", "what was your job at {company}",
-        "have you worked in a team", "your cv", "your resume", "past employers",
-        "what have you done professionally", "your previous roles",
+        "your professional experience", "have you worked in a team",
+        "past employers", "what have you done professionally", "your previous roles",
+        "have you ever led a team", "have you managed people", "any management experience",
+    ],
+    "get_role": [
+        "what did you do at {company}", "your role at {company}",
+        "what was your job at {company}", "tell me about {company}",
+        "how was {company}", "your time at {company}", "why did you leave {company}",
+        "what did you build at {company}", "{company}",
+    ],
+    "get_resume": [
+        "your cv", "your resume", "cv", "can I have your cv", "download your cv",
+        "do you have a resume", "cv pdf", "send me your resume", "where is your cv",
+        "can I get your resume", "resume please", "curriculum vitae",
+    ],
+    "get_approach": [
+        "how do you work", "what is your process", "your method", "your approach",
+        "how do you use ai", "how do you work with ai", "what is your workflow",
+        "how do you approach a project", "your way of working", "your philosophy",
+        "what is the link between humans and ai", "how do you find the real need",
+        "do you let ai write your code", "how do you go from a need to an app",
+        "walk me through your process", "how do you run a project",
     ],
     "list_projects": [
         "what have you built", "show me your projects", "what projects have you done",
-        "your portfolio", "what have you made", "side projects",
+        "what have you made", "side projects",
         "what have you shipped", "things you have built", "your work",
         "list your projects", "what do you build", "any open source",
         "what have you created", "show me your work",
@@ -55,9 +73,13 @@ EN = {
         "what languages do you use", "are you good at {tech}",
         "what frameworks do you use", "your tech stack", "do you use {tech}",
         "have you worked with {tech}", "what tools do you use",
+        "do you know how to {tech}",
+    ],
+    "get_education": [
         "where did you study", "your education", "what did you study",
         "your degree", "are you self taught", "what is your background in tech",
-        "do you know how to {tech}",
+        "your diplomas", "which school did you go to", "do you have a degree",
+        "your studies", "did you go to university", "your training",
     ],
     "get_profile": [
         "who are you", "tell me about yourself", "introduce yourself",
@@ -101,13 +123,32 @@ FR = {
         "quelle est votre expérience", "où avez-vous travaillé", "votre parcours",
         "votre carrière", "quels postes avez-vous occupés", "votre cv",
         "combien d'années d'expérience", "pour quelles entreprises",
+        "vos expériences professionnelles", "avez-vous déjà managé une équipe",
+        "vos anciens employeurs", "tu as déjà encadré une équipe",
+        "ton expérience", "tes anciens postes",
+    ],
+    "get_role": [
         "qu'avez-vous fait chez {company}", "votre rôle chez {company}",
-        "votre poste chez {company}", "vos expériences professionnelles",
-        "avez-vous managé une équipe", "vos anciens employeurs",
+        "votre poste chez {company}", "parle-moi de {company}",
+        "c'était comment chez {company}", "ton passage chez {company}",
+        "pourquoi avoir quitté {company}", "tu faisais quoi chez {company}", "{company}",
+    ],
+    "get_resume": [
+        "votre cv", "ton cv", "cv", "je peux avoir ton cv", "télécharger votre cv",
+        "avez-vous un cv", "cv pdf", "envoyez-moi votre cv", "où est ton cv",
+        "tu as un cv", "ton cv stp", "curriculum vitae",
+    ],
+    "get_approach": [
+        "comment tu travailles", "quelle est votre méthode", "ta méthode", "votre démarche",
+        "comment tu utilises l'ia", "comment travaillez-vous avec l'ia", "ton process",
+        "comment abordez-vous un projet", "ta façon de travailler", "ta philosophie",
+        "quel lien entre l'humain et l'ia", "comment tu trouves le vrai besoin",
+        "tu laisses l'ia écrire ton code", "comment tu passes d'un besoin à une appli",
+        "explique ta méthode", "comment se passe un projet avec toi",
     ],
     "list_projects": [
         "qu'avez-vous construit", "montrez-moi vos projets", "vos projets",
-        "votre portfolio", "qu'avez-vous réalisé", "projets personnels",
+        "qu'avez-vous réalisé", "projets personnels",
         "qu'est-ce que vous avez fait", "vos réalisations",
         "listez vos projets", "avez-vous de l'open source", "vos travaux",
     ],
@@ -116,9 +157,13 @@ FR = {
         "connaissez-vous {tech}", "savez-vous faire {tech}", "vos compétences",
         "quels langages utilisez-vous", "êtes-vous bon en {tech}",
         "quels frameworks", "utilisez-vous {tech}", "avez-vous fait du {tech}",
-        "quels outils utilisez-vous", "où avez-vous étudié", "votre formation",
-        "qu'avez-vous étudié", "votre diplôme", "vos études",
-        "que savez-vous faire", "vous connaissez {tech}",
+        "quels outils utilisez-vous", "que savez-vous faire", "vous connaissez {tech}",
+    ],
+    "get_education": [
+        "où avez-vous étudié", "votre formation", "qu'avez-vous étudié",
+        "votre diplôme", "vos études", "tu es autodidacte", "quelle école",
+        "tu as un diplôme", "ton parcours scolaire", "tu as fait la fac",
+        "ta formation", "tes diplômes",
     ],
     "get_profile": [
         "qui êtes-vous", "parlez-moi de vous", "présentez-vous",
@@ -139,20 +184,20 @@ FR = {
 SLOTS_EN = {
     "when": ["in september", "next month", "now", "in october", "soon", "this autumn", "in november"],
     "work": ["a web app", "a mobile app", "consulting", "a website", "an audit", "a migration", "architecture work"],
-    "company": ["technis", "alpha8", "nareli", "pasquier", "triskalia", "cdg29"],
+    "company": ["technis", "alpha8", "nareli", "pasquier", "triskalia", "cdg29", "brioche pasquier"],
     "tech": ["react", "next.js", "typescript", "node", "vue", "postgres", "docker",
              "kubernetes", "react native", "graphql", "ai", "llm", "mcp", "tailwind", "python"],
-    "project": ["britch", "diagevol", "ooof", "outrans counter", "the vscode extension",
-                "the twitch bot", "the overlays", "portfolio v6", "chariteam"],
+    "project": ["britch", "diagevol", "overlitch", "lili", "muscintime", "gantt mcp",
+                "localhost aliases", "outrans counter", "the vscode extension", "your old portfolios"],
 }
 SLOTS_FR = {
     "when": ["en septembre", "le mois prochain", "maintenant", "en octobre", "bientôt", "cet automne"],
     "work": ["une application web", "une app mobile", "du conseil", "un site", "un audit", "une migration"],
-    "company": ["technis", "alpha8", "nareli", "pasquier", "triskalia", "cdg29"],
+    "company": ["technis", "alpha8", "nareli", "pasquier", "triskalia", "cdg29", "brioche pasquier"],
     "tech": ["react", "next.js", "typescript", "node", "vue", "postgres", "docker",
              "kubernetes", "react native", "graphql", "l'ia", "les llm", "tailwind", "python"],
-    "project": ["britch", "diagevol", "ooof", "outrans counter", "l'extension vscode",
-                "le bot twitch", "les overlays", "portfolio v6", "chariteam"],
+    "project": ["britch", "diagevol", "overlitch", "lili", "muscintime", "gantt mcp",
+                "localhost aliases", "outrans counter", "l'extension vscode", "tes anciens portfolios"],
 }
 
 
@@ -174,6 +219,8 @@ OUT_OF_SCOPE_EN = [
     "what is the news", "give me directions", "set an alarm",
     "how do I lose weight", "what is your opinion on politics",
     "buy me something", "call my mother", "what happened yesterday",
+    "weather in paris", "best pizza in naples", "capital of france",
+    "best restaurant in paris", "how far is lyon from paris",
     "help", "hello", "hi", "thanks", "ok", "yes", "no", "why", "sure",
     "test", "testing", "asdf", "hmm", "wait", "stop",
 ]
@@ -190,6 +237,8 @@ OUT_OF_SCOPE_FR = [
     "quelles sont les nouvelles", "donne moi l itineraire", "mets un reveil",
     "comment maigrir", "ton avis sur la politique", "achete moi quelque chose",
     "appelle ma mere", "il s est passe quoi hier",
+    "quel temps fait-il a paris", "meilleure pizza de naples", "capitale de la france",
+    "meilleur restaurant de paris", "lyon c est loin de paris",
     "aide", "bonjour", "salut", "merci", "ok", "oui", "non", "pourquoi",
     "test", "essai", "azerty", "hein", "attends", "stop",
 ]
@@ -225,6 +274,54 @@ def gibberish(seed: int, count: int) -> list:
         rows.append(syl)
     return rows
 
+
+
+# ── round two: the visitor of the new site ────────────────────────────────
+# Kévin is looking for a permanent role, visitors say "tu" as often as
+# "vous", and each page gets questions in the other language.
+
+def _extend(table, extra):
+    for intent, lines in extra.items():
+        table[intent] = table[intent] + [l for l in lines if l not in table[intent]]
+
+
+_extend(EN, {
+    "get_profile": ["what do you do for a living", "where are you from", "which city do you live in", "what's your job", "who am I talking to"],
+    "get_availability": ["are you open to a permanent role", "are you looking for a full time job", "open to a cdi", "are you job hunting",
+                         "can you join a team {when}", "are you free to start", "are you still looking"],
+    "get_rates": ["what salary do you expect", "your salary expectations", "how much do you want to earn", "what's your expected pay"],
+    "get_contact": ["I want to message you", "can I write to you", "contact form", "let's talk"],
+    "list_roles": ["where did you work before", "tell me your career path", "your past jobs", "have you led developers"],
+    "get_role": ["your current job", "what is your job today", "your years as a freelancer", "what was ooof.dev"],
+    "list_projects": ["your projects", "what did you build", "projects?"],
+    "get_project": ["your latest project", "your newest project", "the first project you made"],
+    "get_skills": ["what's your stack", "stack?", "tech stack"],
+    "get_approach": ["what's your process", "process?", "your methodology", "how do you go about it", "your way of doing things"],
+})
+_extend(FR, {
+    "get_profile": ["qui es-tu", "tu es qui", "tu fais quoi", "tu fais quoi dans la vie", "tu es basé où", "tu habites où", "c'est quoi ton métier",
+                    "parle-moi de toi", "présente-toi"],
+    "get_availability": ["tu es dispo", "tu es disponible", "ouvert à un cdi", "tu cherches un cdi", "tu cherches un poste", "tu peux commencer quand",
+                         "tu peux démarrer {when}", "tu es libre {when}", "tu es en recherche", "vous cherchez un cdi"],
+    "get_rates": ["tes tarifs", "tu coûtes combien", "tes prétentions", "quel salaire tu vises", "ton salaire attendu", "quel salaire"],
+    "get_contact": ["comment te contacter", "comment te joindre", "je peux t'écrire", "je veux t'envoyer un message", "ton linkedin", "ton github",
+                    "formulaire de contact", "on peut discuter"],
+    "list_roles": ["ton parcours", "raconte ton parcours", "tu as bossé où", "tes expériences", "tes anciens jobs", "tu as déjà managé",
+                   "tu as encadré des devs", "tes postes précédents"],
+    "get_role": ["ton poste actuel", "ton job actuel", "tu fais quoi en ce moment comme poste", "tes années freelance", "ta période freelance",
+                 "c'était quoi ooof.dev", "tu faisais quoi chez {company}"],
+    "list_projects": ["montre tes projets", "tes projets", "qu'est-ce que tu as construit", "tu as fait quoi comme projets", "projets ?"],
+    "get_project": ["ton dernier projet", "ton projet le plus récent", "ton premier projet", "parle-moi de {project}", "c'est quoi {project}"],
+    "get_skills": ["ta stack", "c'est quoi ta stack", "tu connais {tech}", "tes technos", "tu codes en quoi", "tu maîtrises {tech}"],
+    "get_education": ["tu as étudié où", "ton diplôme", "tu as fait quelles études"],
+    "get_resume": ["tu as un cv", "ton cv en pdf", "ton cv en anglais"],
+    "get_approach": ["ton approche", "c'est quoi ta démarche", "ta façon de bosser", "tu bosses comment", "comment tu t'y prends"],
+})
+# The other language, a little: visitors on /fr type English and back.
+_extend(EN, {"get_approach": ["ta méthode", "comment tu travailles"], "get_availability": ["tu es dispo", "es-tu disponible"],
+             "get_resume": ["ton cv"], "get_profile": ["qui es-tu"]})
+_extend(FR, {"get_approach": ["how do you work", "your method"], "get_availability": ["are you available", "available?"],
+             "get_resume": ["your cv"], "get_profile": ["who are you"]})
 
 EN["unknown"] = OUT_OF_SCOPE_EN + gibberish(11, 90)
 FR["unknown"] = OUT_OF_SCOPE_FR + gibberish(22, 90)

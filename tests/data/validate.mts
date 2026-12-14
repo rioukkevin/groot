@@ -6,38 +6,37 @@
  */
 import { readFileSync } from "node:fs";
 
-import { contentFor } from "../fixtures/content";
+import { getContent } from "../../content";
 
 interface Row {
   q: string;
   intent: string;
   slot?: string;
-  last?: string;
+  /** Golden files (questions.fantome.json) name the target here instead of in `slot`. */
+  project?: string;
+  role?: string;
 }
 
 const INTENTS = new Set([
   "get_profile", "get_availability", "get_rates", "get_contact", "get_email",
   "list_roles", "get_role", "list_projects", "get_project", "get_skills",
-  "get_soft_skills", "get_education", "get_photos", "get_resume",
-  "set_theme", "set_voice", "help", "clear",
+  "get_soft_skills", "get_education", "get_photos", "get_resume", "get_approach",
+  "set_theme", "help",
   "greeting", "thanks", "goodbye", "how_are_you", "about_site",
   "compliment", "affirm", "deny", "more", "language", "unknown",
 ]);
-const THEMES = new Set(["green", "ember", "ice", "plum", "mono", "paper", "white", "linen"]);
-const VOICES = new Set(["warm", "brief", "terse"]);
 const RATES = new Set(["development", "management", "consulting", "fixed"]);
 const CHANNELS = new Set(["email", "linkedin", "github"]);
-const LASTS = new Set(["/about", "/now", "/rates", "/contact", "/email", "/stack", "/skills", "/education", "/projects", "/roles", "/project britch", "/help", "/resume", "/theme", "/voice"]);
 
 const norm = (s: string) =>
   s.toLowerCase().normalize("NFD").replace(/\p{Mn}/gu, "").replace(/[^\p{L}\p{N}]+/gu, " ").trim();
 
 const file = process.argv[2];
 const quota = process.argv[3] ? (JSON.parse(process.argv[3]) as Record<string, number>) : null;
-const c = contentFor("en");
-const projects = new Set(Object.keys(c.projects));
+const c = getContent("en");
+const projects = new Set(c.projects.map((p) => p.key));
 const roles = new Set(c.roles.map((r) => r.key));
-const stack = new Set(c.stack.flatMap(([, , items]) => items));
+const stack = new Set(c.stack.flatMap((g) => g.items));
 
 let rows: Row[];
 try {
@@ -60,6 +59,10 @@ rows.forEach((r, i) => {
   else seen.set(key, i + 1);
   if (r.q && r.q.split(/\s+/).length > 30) problems.push(`${where}: over 30 words`);
 
+  const ordinal = (v: string) => v === "latest" || v === "first";
+  if (r.project !== undefined && !projects.has(r.project) && !ordinal(r.project)) problems.push(`${where}: project must be a project key or latest|first`);
+  if (r.role !== undefined && !roles.has(r.role) && !ordinal(r.role)) problems.push(`${where}: role must be a role key or latest|first`);
+
   const s = r.slot;
   switch (r.intent) {
     case "get_role":
@@ -78,16 +81,10 @@ rows.forEach((r, i) => {
       if (s !== undefined && !CHANNELS.has(s)) problems.push(`${where}: get_contact slot must be email|linkedin|github`);
       break;
     case "set_theme":
-      if (s !== undefined && !THEMES.has(s)) problems.push(`${where}: set_theme slot must be a theme name`);
-      break;
-    case "set_voice":
-      if (s !== undefined && !VOICES.has(s)) problems.push(`${where}: set_voice slot must be warm|brief|terse`);
+      // Any slot or none: the page has no fixed palette names.
       break;
     case "language":
       if (s !== "en" && s !== "fr") problems.push(`${where}: language needs slot en|fr`);
-      break;
-    case "more":
-      if (!r.last || !LASTS.has(r.last)) problems.push(`${where}: more needs last from ${[...LASTS].join(" ")}`);
       break;
     default:
       if (s !== undefined) problems.push(`${where}: ${r.intent} takes no slot`);
