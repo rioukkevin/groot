@@ -42,6 +42,7 @@
 @media (max-width: 560px) {
   .speed button { padding: 3px 8px; }
   #dock .say { font-size: 14px; }
-  #dock .ask .go { padding: 0 16px; gap: 6px; font-size: 14px; }
+  /* On phones the virtual keyboard's send key submits (enterKeyHint="send"): no button, the field gets the full row. */
+  #dock .ask .go { display: none; }
   #pilot { font-size: 13px; }
 }
