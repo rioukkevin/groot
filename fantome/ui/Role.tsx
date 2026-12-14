@@ -25,12 +25,17 @@ export function Role({
   projects = [],
   projectsLabel = "",
   techLabel = "",
+  moreLabel = "",
+  onlyLabel = "",
 }: {
   role: RoleData;
   /** The projects built here (chips); none when omitted. */
   projects?: RoleProject[];
   projectsLabel?: string;
   techLabel?: string;
+  /** The pill shown after the chips, or alone, when `role.confidential`. */
+  moreLabel?: string;
+  onlyLabel?: string;
 }) {
   const [open, setOpen] = useState(true);
   const bodyId = `role-${role.key}-body`;
@@ -83,7 +88,7 @@ export function Role({
               </div>
             </div>
           )}
-          {projects.length > 0 && (
+          {(projects.length > 0 || role.confidential) && (
             // Each chip opens the project panel through PanelHost's delegated `[data-project]` click.
             <div className="rpl" style={{ "--i": role.sections.length + 1 } as React.CSSProperties}>
               <span className="meta">{projectsLabel}</span>
@@ -102,6 +107,11 @@ export function Role({
                     </button>
                   </li>
                 ))}
+                {role.confidential && (
+                  <li className="rmore" data-target={`role-${role.key}-more`}>
+                    {projects.length > 0 ? moreLabel : onlyLabel}
+                  </li>
+                )}
               </ul>
             </div>
           )}

@@ -519,6 +519,7 @@
     "Tauri",
     "Expo"
    ],
+   "confidential": true,
    "sections": [
     {
      "label": "Scope",
@@ -557,6 +558,7 @@
     "GCP",
     "Vercel"
    ],
+   "confidential": true,
    "sections": [
     {
      "label": "Company",
@@ -602,6 +604,7 @@
     "Docker",
     "Next.js"
    ],
+   "confidential": true,
    "sections": [
     {
      "label": "Company",
@@ -637,6 +640,7 @@
     "C#",
     "Windows Server"
    ],
+   "confidential": true,
    "sections": [
     {
      "label": "Company",

@@ -41,6 +41,9 @@ const fr = {
   /** Experiences ↔ projects. */
   roleProjects: "Projets réalisés",
   roleTech: "Technologies",
+  /** After the project chips, or alone when none can be shown. */
+  roleMore: "+ bien d'autres, confidentiels",
+  roleOnly: "Des projets confidentiels",
   builtAt: "Réalisé chez",
   prevShot: "Capture précédente",
   nextShot: "Capture suivante",
@@ -162,6 +165,8 @@ const en: Strings = {
   nextProject: "Next project",
   roleProjects: "Projects delivered",
   roleTech: "Technologies",
+  roleMore: "+ many more I can't share",
+  roleOnly: "Projects I can't share",
   builtAt: "Built at",
   prevShot: "Previous screenshot",
   nextShot: "Next screenshot",

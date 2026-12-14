@@ -48,6 +48,8 @@ export interface Role {
   projects?: string[];
   /** Technologies used in this role, as grey pills like a project's `stack`; edited by hand, the same in every locale. */
   technologies: string[];
+  /** More projects were built here than can be shown: a "+ many more I can't share" pill follows the chips. */
+  confidential?: boolean;
   sections: RoleSection[];
 }
 

@@ -13,3 +13,12 @@
    the project chips under them (.rpl), and folding with the role. */
 .rpl .chips2 { margin: 0; }
 .rpl.rtech + .rpl { margin-top: -14px; }
+
+/* "+ many more I can't share": not a link, so no chip outline or hover, just a
+   dashed hairline at chip height, in the muted ink. Alone when a role has no
+   project to show. */
+.rmore {
+  display: inline-flex; align-items: center; min-height: var(--h-chip); padding: 4px 16px;
+  border: 1px dashed var(--line-strong); border-radius: var(--r-ctl);
+  color: var(--mute); font-size: var(--fs-small);
+}
