@@ -126,6 +126,14 @@ describe("perch: where the bubble sits", () => {
     expect(p.y + size.h).toBe(cursorBox(at.x, at.y).top - GAP);
   });
 
+  test("stays above the cursor when the element is in the way but too tall to pass over", () => {
+    const at = { x: 420, y: 400 };
+    const target: Box = { left: 400, top: 120, right: 800, bottom: 420 };
+    const p = perch(at, size, bounds, target);
+    expect(p.vert).toBe("above");
+    expect(p.y + size.h).toBe(cursorBox(at.x, at.y).top - GAP);
+  });
+
   test("goes below the element when there is no room above", () => {
     const at = { x: 420, y: 110 };
     const target: Box = { left: 400, top: 90, right: 800, bottom: 160 };

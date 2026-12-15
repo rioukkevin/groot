@@ -31,6 +31,8 @@
 #pilot button { border: 0; border-radius: var(--r-ctl); background: var(--on-accent, var(--ai-ink)); color: var(--ai); padding: 4px 12px; font-size: 13px; min-height: 28px; }
 #pilot i { width: 7px; height: 7px; border-radius: 50%; background: currentColor; animation: pilot-blink 1s infinite; }
 @keyframes pilot-blink { 50% { opacity: 0.25; } }
+/* No Esc key on a touch screen: the button is the way back. */
+@media (hover: none), (pointer: coarse) { #pilot .pk { display: none; } }
 
 @media (max-width: 560px) {
   /* On phones the virtual keyboard's send key submits (enterKeyHint="send"): no button, the field gets the full row. */

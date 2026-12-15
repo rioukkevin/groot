@@ -25,6 +25,7 @@ export function Method({ content, t }: { content: SiteContent; t: Strings }) {
     const r = content.roles.find((x) => x.key === key);
     return r?.company || r?.title || key;
   };
+  const firstProject = content.projects[0]?.key;
   const ai = (i: number) => (i === AI_STAGE ? " ai" : "");
 
   return (
@@ -86,7 +87,12 @@ export function Method({ content, t }: { content: SiteContent; t: Strings }) {
                   <div className="orb-ex">
                     <span className="meta">{t.seenIn}</span>
                     {st.ex.map((x) =>
-                      "project" in x ? (
+                      "all" in x ? (
+                        // Opens the first project; the panel's "next project" walks through the rest.
+                        <button key="all" type="button" data-project={firstProject}>
+                          {t.allProjects} ↗
+                        </button>
+                      ) : "project" in x ? (
                         <button key={x.project} type="button" data-project={x.project}>
                           {projectName(x.project)} ↗
                         </button>

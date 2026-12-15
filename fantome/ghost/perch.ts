@@ -3,11 +3,10 @@
  * the cursor, the bubble's size, the free part of the viewport and what not
  * to cover, every frame.
  *
- * Above the cursor by preference (its label pill hangs below right), below
- * when there is no room; right of the tip by preference, flipped left near the
- * right edge, then clamped. It never covers the cursor, its pill, nor the
- * element pointed at (`avoid`) when that element leaves room around it: as
- * close to the cursor as that allows.
+ * Always above the cursor (its label pill hangs below right), and above the
+ * element pointed at (`avoid`) when that stays close; below the cursor only
+ * when the top edge leaves no room. Right of the tip by preference, flipped
+ * left near the right edge, then clamped. It never covers the cursor or its pill.
  */
 export interface Box {
   left: number;
@@ -41,13 +40,6 @@ const TAIL = 22;
 /** The cursor's own footprint: the arrow (or the touch circle) and the label pill below right of it. */
 export const cursorBox = (x: number, y: number): Box => ({ left: x - 18, top: y - 18, right: x + 64, bottom: y + 48 });
 
-const union = (a: Box, b: Box): Box => ({
-  left: Math.min(a.left, b.left),
-  top: Math.min(a.top, b.top),
-  right: Math.max(a.right, b.right),
-  bottom: Math.max(a.bottom, b.bottom),
-});
-
 const clamp = (v: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, v));
 
 /** Right of the tip, or flipped left when it would overflow; clamped, the tail kept over the tip. */
@@ -67,24 +59,24 @@ const overlaps = (a: Box, b: Box) => a.left < b.right && b.left < a.right && a.t
 export function perch(at: { x: number; y: number }, size: Size, bounds: Box, avoid?: Box | null): Perch {
   const cur = cursorBox(at.x, at.y);
   const h = across(at.x, size, bounds);
-  // Past the element, but never so far that the bubble leaves the cursor behind (a parked cursor, a board above it).
+  const room = bounds.top;
+  // Past the element pointed at when it is in the way, but never so far that the bubble leaves the cursor behind.
   const reach = size.h + 2 * GAP + REACH;
-  const fits = (y: number) =>
-    y >= bounds.top && y + size.h <= bounds.bottom && y + size.h >= cur.top - reach && y <= cur.bottom + reach;
-  const clear = (y: number) => !avoid || !overlaps({ left: h.x, top: y, right: h.x + size.w, bottom: y + size.h }, avoid);
-  // Closest to the cursor first; past the pointed element when it is in the way;
-  // then, if nothing clears it (it fills the screen), the cursor alone.
-  const shields = avoid ? [cur, union(cur, avoid)] : [cur];
-  for (const strict of [true, false]) {
-    for (const s of shields) {
-      const above = s.top - GAP - size.h;
-      if (fits(above) && (!strict || clear(above))) return { y: above, vert: "above", ...h };
-      const below = s.bottom + GAP;
-      if (fits(below) && (!strict || clear(below))) return { y: below, vert: "below", ...h };
-    }
+  const inWay = (y: number) => !!avoid && overlaps({ left: h.x, top: y, right: h.x + size.w, bottom: y + size.h }, avoid);
+
+  // Above: just over the cursor, or over the element too when it is in the way and close.
+  let above = cur.top - GAP - size.h;
+  if (avoid && inWay(above)) {
+    const over = Math.min(cur.top, avoid.top) - GAP - size.h;
+    if (over >= room && over + size.h >= cur.top - reach) above = over;
   }
-  // No room either way: the side with more of it, clamped into the bounds.
-  const up = cur.top - bounds.top >= bounds.bottom - cur.bottom;
-  const y = up ? cur.top - GAP - size.h : cur.bottom + GAP;
-  return { y: clamp(y, bounds.top, Math.max(bounds.top, bounds.bottom - size.h)), vert: up ? "above" : "below", ...h };
+  if (above >= room) return { y: above, vert: "above", ...h };
+
+  // Below only when the top edge leaves no room: under the element too when it is in the way and close.
+  let below = cur.bottom + GAP;
+  if (avoid && inWay(below)) {
+    const under = Math.max(cur.bottom, avoid.bottom) + GAP;
+    if (under + size.h <= bounds.bottom && under <= cur.bottom + reach) below = under;
+  }
+  return { y: clamp(below, bounds.top, Math.max(bounds.top, bounds.bottom - size.h)), vert: "below", ...h };
 }

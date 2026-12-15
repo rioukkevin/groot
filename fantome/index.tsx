@@ -3,7 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import { Chat } from "./chat/Chat";
 import { Games } from "./games/Games";
 import { strings } from "./i18n";
-import { GALLERY_SIZES, optimized } from "./lib/images";
+import { shot } from "./lib/images";
 import { Contact } from "./ui/Contact";
 import { Footer } from "./ui/Footer";
 import { Header } from "./ui/Header";
@@ -39,7 +39,7 @@ export function Fantome({ locale, content }: { locale: Locale; content: SiteCont
   const t = strings(locale);
   const projects = content.projects.map((p) => ({
     ...p,
-    shots: p.images.map((src) => optimized(src, 1920, GALLERY_SIZES)),
+    shots: p.images.map(shot),
     role: builtIn(content, p.key),
   }));
 

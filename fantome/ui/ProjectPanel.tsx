@@ -2,13 +2,13 @@
 
 import { strings } from "../i18n";
 
-import type { Optimized } from "../lib/images";
+import type { Shot } from "../lib/images";
 import type { Project } from "@/content";
 import type { Locale } from "@/shared/content/locale";
 
-/** A project with its gallery's optimised URLs. */
+/** A project with its gallery's shots (optimised URLs, sizes, previews). */
 export type PanelProject = Project & {
-  shots: Optimized[];
+  shots: Shot[];
   /** The role it was built in (derived from `Role.projects`), for the "built at" link. */
   role?: { key: string; company: string };
 };

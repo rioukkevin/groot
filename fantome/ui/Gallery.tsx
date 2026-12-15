@@ -6,9 +6,10 @@ import { prefersReducedMotion } from "./motion";
 
 import { strings } from "../i18n";
 
-import { GALLERY_SIZES } from "../lib/images";
+import { GALLERY_SIZES, type Shot } from "../lib/images";
 
 import type { PanelProject } from "./ProjectPanel";
+import type { CSSProperties } from "react";
 import type { Locale } from "@/shared/content/locale";
 
 /**
@@ -29,6 +30,37 @@ function centred(track: HTMLElement): number {
     }
   });
   return best;
+}
+
+/**
+ * One shot: its box is sized from the start (no jump as it loads), filled with
+ * a blurred tiny preview; the image fades in and sharpens once it has loaded.
+ */
+function Figure({ shot: s, alt, eager }: { shot: Shot; alt: string; eager: boolean }) {
+  const img = useRef<HTMLImageElement>(null);
+  const [loaded, setLoaded] = useState(false);
+  // Loaded before hydration (cache, eager): no load event will come.
+  useEffect(() => {
+    if (img.current?.complete && img.current.naturalWidth) setLoaded(true);
+  }, []);
+  const style = { "--r": s.w / s.h, "--w": `${s.w}px`, ...(s.blur && { "--ph": `url(${s.blur})` }) } as CSSProperties;
+  return (
+    <figure style={style} className={loaded ? "in" : undefined}>
+      {/* eslint-disable-next-line @next/next/no-img-element -- sized by the gallery's CSS from the shot's ratio; URLs come from getImageProps */}
+      <img
+        ref={img}
+        src={s.src}
+        srcSet={s.srcSet}
+        sizes={GALLERY_SIZES}
+        width={s.w}
+        height={s.h}
+        alt={alt}
+        loading={eager ? "eager" : "lazy"}
+        decoding="async"
+        onLoad={() => setLoaded(true)}
+      />
+    </figure>
+  );
 }
 
 /**
@@ -97,17 +129,7 @@ export function Gallery({ locale, project: p, active }: { locale: Locale; projec
         onScroll={onScroll}
       >
         {p.shots.map((s, k) => (
-          <figure key={p.images[k]}>
-            {/* eslint-disable-next-line @next/next/no-img-element -- mixed aspect ratios laid out by height; URLs come from getImageProps */}
-            <img
-              src={s.src}
-              srcSet={s.srcSet}
-              sizes={GALLERY_SIZES}
-              alt={t.shot(p.name, k + 1)}
-              loading={k < 2 ? "eager" : "lazy"}
-              decoding="async"
-            />
-          </figure>
+          <Figure key={p.images[k]} shot={s} alt={t.shot(p.name, k + 1)} eager={k < 2} />
         ))}
       </div>
       {n > 1 && (

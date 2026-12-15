@@ -14,6 +14,7 @@
     "ml:eval:chat": "bun ml/eval_chat.mts",
     "test": "bun test",
     "icons": "bun scripts/gen-icons.ts",
+    "placeholders": "bun scripts/gen-placeholders.ts",
     "fonts:subset": "./scripts/subset-fonts.sh"
   },
   "dependencies": {

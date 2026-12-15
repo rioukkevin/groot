@@ -479,14 +479,30 @@ footer .wrap { width: calc(min(1240px, 100%) - 2 * max(5vw, 16px)); padding: 20p
 .what { font-size: clamp(20px, 2.2vw, 26px); line-height: 1.3; letter-spacing: -0.015em; margin: 18px 0 28px; max-width: 34ch; }
 .gal { margin: 0 calc(-1 * clamp(16px, 4vw, 48px)) 28px; }
 .track { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 0 clamp(16px, 4vw, 48px); scrollbar-width: thin; overscroll-behavior-x: contain; }
-/* Each shot whole, at its own aspect ratio: capped in height and to the visible
-   width of the track, never cropped. */
+/* Each shot whole, at its own aspect ratio (--r, set from content/images.json):
+   capped in height, to the visible width of the track and to its own width,
+   never cropped. The box is sized before the image loads, so nothing jumps. */
 .track { align-items: center; }
-.track figure { margin: 0; flex: none; scroll-snap-align: center; }
-.track img {
-  width: auto; height: auto; max-height: min(52vh, 440px);
-  max-width: min(784px, calc(100vw - 2 * clamp(16px, 4vw, 48px)));
+.track figure {
+  position: relative; overflow: hidden; margin: 0; flex: none; scroll-snap-align: center;
+  aspect-ratio: var(--r);
+  width: min(var(--w), 784px, calc(100vw - 2 * clamp(16px, 4vw, 48px)), calc(min(52vh, 440px) * var(--r)));
   border-radius: var(--r-inner); background: var(--soft); border: 1px solid var(--line);
+}
+/* The tiny preview, blurred, until the image is in (Gallery.tsx). */
+.track figure::before {
+  content: ""; position: absolute; inset: 0; background: var(--ph, none) center / cover no-repeat;
+  filter: blur(14px); scale: 1.15; transition: opacity 0.5s var(--ease);
+}
+.track img {
+  position: relative; display: block; width: 100%; height: 100%; object-fit: cover;
+  opacity: 0; filter: blur(12px);
+  transition: opacity 0.45s var(--ease), filter 0.6s var(--ease);
+}
+.track figure.in img { opacity: 1; filter: none; }
+.track figure.in::before { opacity: 0; }
+@media (prefers-reduced-motion: reduce) {
+  .track img { filter: none; transition: opacity 0.2s linear; }
 }
 .gctl { display: flex; align-items: center; gap: 10px; padding: 12px clamp(16px, 4vw, 48px) 0; }
 .gctl .btn { width: var(--h-control); min-width: 44px; justify-content: center; padding: 0; }

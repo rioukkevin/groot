@@ -66,6 +66,8 @@ const reach = (p: number) => {
 };
 const bez = (t: number, a: number, b: number, c: number, e: number) =>
   (1 - t) ** 3 * a + 3 * (1 - t) ** 2 * t * b + 3 * (1 - t) * t * t * c + t ** 3 * e;
+/** Where a scrolled-to element lands in its scroller (fraction of the visible band): low enough that the speech bubble fits above the cursor. */
+const SCROLL_AT = 0.34;
 const NAV_KEYS = new Set(["PageDown", "PageUp", "ArrowDown", "ArrowUp", " ", "Home", "End", "Tab"]);
 
 export class Engine {
@@ -504,7 +506,7 @@ export class Gestures {
   }
 
   /** Roll the wheel until the element sits in the comfortable band of its scroller (no-op when it does). */
-  async scroll(el: Element, frac = 0.22) {
+  async scroll(el: Element, frac = SCROLL_AT) {
     this.check();
     await this.scrollX(el);
     if (isChrome(el)) return;
@@ -536,7 +538,7 @@ export class Gestures {
       const band = bandOf(el);
       const r = el.getBoundingClientRect();
       if (distance({ top: r.top, bottom: r.bottom }, band) > 0) {
-        const y = (box ? box.scrollTop : window.scrollY) + r.top - (band.top + (band.bottom - band.top) * 0.22);
+        const y = (box ? box.scrollTop : window.scrollY) + r.top - (band.top + (band.bottom - band.top) * SCROLL_AT);
         if (box) box.scrollTop = y;
         else window.scrollTo(0, y);
       }

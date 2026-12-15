@@ -36,6 +36,7 @@ const fr = {
   portraitAlt: "Portrait de Kévin Riou",
   now: "En ce moment",
   seenIn: "vu dans",
+  allProjects: "Tous les projets",
   close: "Fermer",
   nextProject: "Projet suivant",
   /** Experiences ↔ projects. */
@@ -58,7 +59,9 @@ const fr = {
   /** The chat and the AI cursor (fantome/chat, fantome/ghost). */
   chat: {
     piloting: "L'IA vous montre…",
-    pilot: "L'IA pilote · Échap pour reprendre",
+    pilot: "L'IA pilote",
+    /** Keyboard only: hidden on touch screens (chat.css). */
+    pilotKey: "Échap pour reprendre",
     takeback: "Reprendre",
     suggestions: "Suggestions",
     cursor: { look: "IA", click: "clic", mark: "surligne", scroll: "défile", idle: "IA" },
@@ -161,6 +164,7 @@ const en: Strings = {
   portraitAlt: "Portrait of Kévin Riou",
   now: "Currently",
   seenIn: "seen in",
+  allProjects: "All projects",
   close: "Close",
   nextProject: "Next project",
   roleProjects: "Projects delivered",
@@ -180,7 +184,8 @@ const en: Strings = {
   ask: { label: "Your question", placeholder: "Ask anything about Kévin…", go: "Ask" },
   chat: {
     piloting: "The AI is showing you…",
-    pilot: "The AI is driving · Esc to take back",
+    pilot: "The AI is driving",
+    pilotKey: "Esc to take back",
     takeback: "Take back",
     suggestions: "Suggestions",
     cursor: { look: "AI", click: "click", mark: "highlight", scroll: "scroll", idle: "AI" },

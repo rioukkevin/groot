@@ -243,7 +243,10 @@ export function Chat({ locale, content }: { locale: Locale; content: SiteContent
     <>
       <div id="pilot" className={piloting ? "on" : undefined} role="status" aria-hidden={!piloting}>
         <i aria-hidden="true" />
-        <span>{t.chat.pilot}</span>
+        <span>
+          {t.chat.pilot}
+          <span className="pk"> · {t.chat.pilotKey}</span>
+        </span>
         <button type="button" onClick={() => engine.current?.cancel(true)} tabIndex={piloting ? 0 : -1}>
           {t.chat.takeback}
         </button>

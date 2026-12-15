@@ -950,43 +950,7 @@
     "p": "Architecture, interface, déploiement, support : je porte l'ensemble, du web au mobile. Le code doit rester lisible pour la prochaine personne qui l'ouvrira.",
     "ex": [
      {
-      "project": "overlitch"
-     },
-     {
-      "project": "pandora"
-     },
-     {
-      "project": "muscintime"
-     },
-     {
-      "project": "gantt-mcp"
-     },
-     {
-      "project": "aliases"
-     },
-     {
-      "project": "portfolio"
-     },
-     {
-      "project": "athle-equipements"
-     },
-     {
-      "project": "montagemagic"
-     },
-     {
-      "project": "smart-flooring"
-     },
-     {
-      "project": "vscode-commit"
-     },
-     {
-      "project": "diagevol"
-     },
-     {
-      "project": "britch"
-     },
-     {
-      "project": "outrans-counter"
+      "all": true
      }
     ]
    }

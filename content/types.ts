@@ -69,8 +69,8 @@ export interface MethodStage {
   word: string;
   h: string;
   p: string;
-  /** Real examples: a project key or a role key. */
-  ex: ({ project: string } | { role: string })[];
+  /** Real examples: a project key, a role key, or every project (a tag that opens the first one). */
+  ex: ({ project: string } | { role: string } | { all: true })[];
 }
 
 export interface Method {

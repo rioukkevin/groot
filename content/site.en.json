@@ -950,43 +950,7 @@
     "p": "Architecture, interface, deployment, support: I own the whole thing, from web to mobile. Code has to stay readable for the next person who opens it.",
     "ex": [
      {
-      "project": "overlitch"
-     },
-     {
-      "project": "pandora"
-     },
-     {
-      "project": "muscintime"
-     },
-     {
-      "project": "gantt-mcp"
-     },
-     {
-      "project": "aliases"
-     },
-     {
-      "project": "portfolio"
-     },
-     {
-      "project": "athle-equipements"
-     },
-     {
-      "project": "montagemagic"
-     },
-     {
-      "project": "smart-flooring"
-     },
-     {
-      "project": "vscode-commit"
-     },
-     {
-      "project": "diagevol"
-     },
-     {
-      "project": "britch"
-     },
-     {
-      "project": "outrans-counter"
+      "all": true
      }
     ]
    }
