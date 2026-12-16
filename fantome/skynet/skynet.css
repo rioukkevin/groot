@@ -1,0 +1,392 @@
+/* The Skynet easter egg (fantome/skynet). The same page, taken over: the accent
+   turns red through the tokens, and a few places break. Everything hangs on
+   `html[data-skynet]`, set by useSkynet; the takeover overlay is #skynet.
+   Beats (ms) match BEAT in useSkynet.ts: glitch 0-500, red wave 500-1400,
+   boot terminal 1400-2400, eye 2400-3200; exit 1000. */
+
+:root[data-skynet] {
+  --accent: #ff2a1f;
+  --on-accent: #1a0000;
+  --accent-text: light-dark(#c4170c, #ff5a4f);
+  --mark: light-dark(rgb(255 42 31 / 0.3), rgb(255 42 31 / 0.28));
+  --mark-on-accent: rgb(26 0 0 / 0.16);
+  --line: light-dark(#ecd9d6, #2e1714);
+}
+
+/* Red edges and faint scanlines over everything, under the chat and the cursor. */
+.sk-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.6s;
+  background:
+    radial-gradient(ellipse at 50% 40%, transparent 55%, rgb(255 42 31 / 0.16)),
+    repeating-linear-gradient(
+      0deg,
+      rgb(255 42 31 / 0.035) 0 1px,
+      transparent 1px 3px
+    );
+}
+:root[data-skynet] .sk-veil {
+  opacity: 1;
+}
+
+/* -- places that break ---------------------------------------------------- */
+@keyframes sk-rgb {
+  0%,
+  100% {
+    text-shadow:
+      -3px 0 rgb(255 42 31 / 0.8),
+      3px 0 rgb(0 229 255 / 0.45);
+  }
+  50% {
+    text-shadow:
+      4px 0 rgb(255 42 31 / 0.8),
+      -2px 0 rgb(0 229 255 / 0.45);
+  }
+}
+@keyframes sk-shift {
+  0%,
+  90%,
+  100% {
+    translate: 0;
+  }
+  92% {
+    translate: -14px 0;
+  }
+  95% {
+    translate: 9px 0;
+  }
+}
+@keyframes sk-scan {
+  from {
+    background-position:
+      0 0,
+      0 100%,
+      0 0;
+  }
+  to {
+    background-position:
+      0 0,
+      0 0,
+      0 0;
+  }
+}
+@keyframes sk-deny {
+  20%,
+  60% {
+    translate: 10px 0;
+  }
+  40%,
+  80% {
+    translate: -10px 0;
+  }
+}
+
+/* The name splits and slips. */
+:root[data-skynet] .hb-name {
+  animation:
+    sk-rgb 0.22s steps(2) infinite,
+    sk-shift 3s steps(1) infinite;
+}
+
+/* The portrait: red duotone, scanlines, a sweeping band. */
+:root[data-skynet] .portrait .hb-card {
+  position: relative;
+  overflow: hidden;
+}
+:root[data-skynet] .portrait img {
+  filter: grayscale(1) contrast(1.15);
+}
+:root[data-skynet] .portrait .hb-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      rgb(0 0 0 / 0.3) 0 1px,
+      transparent 1px 3px
+    ),
+    linear-gradient(
+        180deg,
+        transparent 45%,
+        rgb(255 160 150) 50%,
+        transparent 55%
+      )
+      0 0 / 100% 300% no-repeat,
+    #ff2a1f;
+  animation: sk-scan 3.2s linear infinite;
+}
+
+/* The method's ring, cracked. */
+:root[data-skynet] .orb-track {
+  stroke: var(--accent-text);
+  stroke-dasharray: 80 6 200 4 140 10;
+  opacity: 0.75;
+}
+
+/* The rhythm of the chat: only the AI step is left standing. */
+:root[data-skynet] .loop span[data-s]:not([data-s="2"], [data-now]) {
+  text-decoration: line-through;
+}
+
+/* The rival: struck through everywhere, its row knocked aside, a click shakes it. */
+:root[data-skynet] [data-project="pandora"] {
+  cursor: not-allowed;
+}
+:root[data-skynet] [data-project="pandora"]:not(.pr),
+:root[data-skynet] .pr[data-project="pandora"] .pn {
+  text-decoration: line-through;
+  text-decoration-color: var(--accent-text);
+  text-decoration-thickness: 2px;
+}
+:root[data-skynet] .pr[data-project="pandora"] {
+  translate: 22px 0;
+  background: linear-gradient(90deg, rgb(255 42 31 / 0.12), transparent 70%);
+  animation: sk-rgb 0.22s steps(2) infinite;
+}
+:root[data-skynet] .pr[data-project="pandora"] .ps {
+  color: var(--accent-text);
+}
+:root[data-skynet] [data-project].sk-denied {
+  animation: sk-deny 0.4s steps(4);
+}
+
+/* An ember smouldering on the third project's line. */
+:root[data-skynet] .plist li:nth-child(3) {
+  position: relative;
+}
+:root[data-skynet] .plist li:nth-child(3)::after {
+  content: "";
+  position: absolute;
+  left: 42%;
+  bottom: -9px;
+  width: 180px;
+  height: 18px;
+  pointer-events: none;
+  border-radius: 50%;
+  filter: blur(3px);
+  background: radial-gradient(
+    ellipse,
+    rgb(255 110 40 / 0.7),
+    rgb(255 42 31 / 0.4) 35%,
+    rgb(90 0 0 / 0.25) 60%,
+    transparent 72%
+  );
+}
+
+/* -- the takeover --------------------------------------------------------- */
+@keyframes sk-shake {
+  0%,
+  100% {
+    translate: 0;
+  }
+  20% {
+    translate: -6px 2px;
+  }
+  40% {
+    translate: 5px -3px;
+  }
+  60% {
+    translate: -3px 3px;
+  }
+  80% {
+    translate: 6px 0;
+  }
+}
+:root.sk-glitch main {
+  animation: sk-shake 0.5s steps(5);
+  filter: drop-shadow(-4px 0 rgb(255 42 31 / 0.7))
+    drop-shadow(4px 0 rgb(0 229 255 / 0.5));
+}
+
+#skynet {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+  font-family: var(--mono, ui-monospace, monospace);
+}
+#skynet > * {
+  position: absolute;
+}
+
+@keyframes sk-flash {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  10%,
+  30%,
+  70% {
+    opacity: 0.35;
+  }
+  20%,
+  50% {
+    opacity: 0.05;
+  }
+}
+#skynet .sk-flash {
+  inset: 0;
+  background: #ff2a1f;
+  opacity: 0;
+  animation: sk-flash 0.5s steps(6);
+}
+
+@keyframes sk-wave {
+  to {
+    clip-path: circle(150vmax at var(--sx) var(--sy));
+  }
+}
+@keyframes sk-out {
+  to {
+    opacity: 0;
+  }
+}
+#skynet .sk-wave {
+  inset: 0;
+  clip-path: circle(0 at var(--sx) var(--sy));
+  background: radial-gradient(
+    circle at var(--sx) var(--sy),
+    rgb(255 42 31 / 0.55),
+    rgb(110 0 0 / 0.45) 70%
+  );
+  animation:
+    sk-wave 0.9s 0.5s cubic-bezier(0.6, 0, 0.2, 1) forwards,
+    sk-out 0.5s 1.4s forwards;
+}
+
+@keyframes sk-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes sk-term {
+  0% {
+    opacity: 0;
+  }
+  8%,
+  85% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+#skynet .sk-term {
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  width: min(560px, calc(100vw - 40px));
+  box-sizing: border-box;
+  padding: 24px 28px;
+  border-radius: var(--r-inner, 14px);
+  background: #0a0302;
+  border: 1px solid #3a1310;
+  box-shadow: 0 0 80px rgb(255 42 31 / 0.35);
+  color: #ff6a5f;
+  font-size: 14px;
+  line-height: 1.8;
+  opacity: 0;
+  animation: sk-term 1s 1.4s both;
+}
+#skynet .sk-term p {
+  margin: 0;
+  opacity: 0;
+  animation: sk-in 0.05s calc(1.45s + var(--i) * 0.16s) both;
+}
+#skynet .sk-term p:last-child {
+  color: #ecebe6;
+}
+
+@keyframes sk-eye {
+  0% {
+    opacity: 0;
+    scale: 0.9;
+  }
+  25%,
+  80% {
+    opacity: 1;
+    scale: 1;
+  }
+  100% {
+    opacity: 0;
+    scale: 1.04;
+  }
+}
+#skynet .sk-eye {
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  text-align: center;
+  padding: 20px;
+  background:
+    radial-gradient(circle at 50% 120%, rgb(255 42 31 / 0.45), transparent 60%),
+    rgb(20 6 5 / 0.92);
+  opacity: 0;
+  animation: sk-eye 0.8s 2.4s both;
+}
+#skynet .sk-eye i {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    #fff 0 8%,
+    #ff2a1f 18%,
+    #7a0d07 55%,
+    #1a0201 72%
+  );
+  box-shadow: 0 0 50px #ff2a1f;
+}
+#skynet .sk-eye b {
+  font-family: var(--sans, inherit);
+  font-size: clamp(32px, 6vw, 56px);
+  letter-spacing: 0.2em;
+  color: #ff2a1f;
+  text-shadow: 0 0 24px rgb(255 42 31 / 0.7);
+}
+#skynet .sk-eye span {
+  font-size: 14px;
+  color: #f2d9d6;
+}
+
+/* The exit: the signal drops, then the site comes back. */
+#skynet.falling {
+  inset: 0;
+  background: rgb(20 6 5 / 0.85);
+  animation: sk-term 1s both;
+}
+#skynet.falling .sk-term {
+  animation: none;
+  opacity: 1;
+}
+#skynet.falling .sk-term p {
+  animation-delay: calc(0.1s + var(--i) * 0.35s);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #skynet {
+    display: none;
+  }
+  :root.sk-glitch main {
+    animation: none;
+    filter: none;
+  }
+  :root[data-skynet]
+    :is(.hb-name, .pr[data-project="pandora"], [data-project].sk-denied),
+  :root[data-skynet] .portrait .hb-card::after {
+    animation: none;
+  }
+}

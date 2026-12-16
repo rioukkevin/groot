@@ -62,7 +62,8 @@ export class Trail {
     this.pts = [];
   }
 
-  private recolor = () => {
+  /** Reads the accent again (the theme changed, or the page took another accent). */
+  recolor = () => {
     this.color = getComputedStyle(this.canvas).color;
   };
 

@@ -17,6 +17,7 @@ fantome/
   ui/hero/               the hero, built live by the AI cursor (see "The hero")
   chat/                  the chat bar, replies, suggestions            (phase 2)
   ghost/                 cursor engine, tours, path planner             (phase 2)
+  skynet/                easter egg: "skynet" in the chat, the AI is taken over (red accent, its own voice, Pandora locked)
 shared/llm/              intent models, tiers, slots                    (phase 3)
 ml/                      training data and trainers                     (phase 3)
 ```

@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import { preloadIntent } from "@/shared/llm/intent";
 import { upgradeWhenIdle } from "@/shared/llm/model-tiers";
@@ -18,6 +18,10 @@ import { GhostLayer } from "../ghost/GhostLayer";
 import { play, type Stage } from "../ghost/player";
 import { guided, type Last } from "../ghost/tours";
 import { strings } from "../i18n";
+import { namesRival, RIVAL, touchesRival, wakes } from "../skynet/detect";
+import { Takeover } from "../skynet/Takeover";
+import { useSkynet } from "../skynet/useSkynet";
+import { possess, skynetLines } from "../skynet/voice";
 
 import "./chat.css";
 
@@ -38,9 +42,8 @@ const WELCOME_MS = 1200;
  * comes from fantome/i18n.ts or the content.
  */
 export function Chat({ locale, content }: { locale: Locale; content: SiteContent }) {
-  const t = strings(locale);
   const [phase, setPhase] = useState(0);
-  const [chips, setChips] = useState(() => suggestions({ content, locale, t, last: null }));
+  const [chips, setChips] = useState(() => suggestions({ content, locale, t: strings(locale), last: null }));
   const [piloting, setPiloting] = useState(false);
   const [question, setQuestion] = useState("");
 
@@ -50,6 +53,31 @@ export function Chat({ locale, content }: { locale: Locale; content: SiteContent
   const dock = useRef<HTMLDivElement>(null);
   const input = useRef<HTMLInputElement>(null);
   const idle = useRef<ReturnType<typeof setTimeout>>(undefined);
+
+  // Skynet (fantome/skynet): "skynet" in a question, and the site's AI is taken over.
+  const sk = skynetLines(locale);
+  const rivalN = useRef(0);
+  const jealous = useCallback(() => sk.rival[rivalN.current++ % sk.rival.length], [sk]);
+  const [from, setFrom] = useState({ x: 0, y: 0 });
+  const sky = useSkynet({
+    onRisen: () => {
+      const evil = possess(strings(locale), locale);
+      bubble.current?.say(evil.chat.say.welcome, { kind: "answer" });
+      setChips(suggestions({ content, locale, t: evil, last: last.current }));
+    },
+    onFallen: () => {
+      // A new line of its own, not an answer to the last question.
+      bubble.current?.request();
+      bubble.current?.say(sk.restored, { kind: "answer" });
+      setChips(suggestions({ content, locale, t: strings(locale), last: last.current }));
+    },
+    onRival: (el) => {
+      bubble.current?.request();
+      bubble.current?.say(jealous(), { kind: "answer", near: el });
+    },
+  });
+  const t = useMemo(() => (sky.on ? possess(strings(locale), locale) : strings(locale)), [sky.on, locale]);
+  useEffect(() => engine.current?.restyle(t.chat.cursor), [t]);
 
   // The cursor, its bubble, its take-back listeners, the intro and the welcome: once per page.
   useEffect(() => {
@@ -217,6 +245,21 @@ export function Chat({ locale, content }: { locale: Locale; content: SiteContent
       const q = text.trim();
       if (!q) return;
       setQuestion("");
+      if (sky.mode === "rising" || sky.mode === "falling") return;
+      if (wakes(q)) {
+        clearTimeout(idle.current);
+        setPhase(0);
+        if (sky.mode === "on") {
+          bubble.current?.request();
+          bubble.current?.say(sk.already, { kind: "answer" });
+          return;
+        }
+        engine.current?.cancel(false);
+        bubble.current?.request();
+        setFrom(origin(input.current));
+        sky.takeover();
+        return;
+      }
       clearTimeout(idle.current);
       // Something else asked: the last answer goes at once.
       bubble.current?.request();
@@ -230,9 +273,12 @@ export function Chat({ locale, content }: { locale: Locale; content: SiteContent
         return;
       }
       setPhase(1);
-      await perform(respond(u, { content, locale, t, question: q, last: last.current }));
+      const reply = respond(u, { content, locale, t, question: q, last: last.current });
+      // Skynet keeps the rival shut: asked by name, or on the way of a tour.
+      const rival = sky.on && (namesRival(q) || u.project === RIVAL || (reply.kind === "tour" && touchesRival(reply.script)));
+      await perform(rival ? { kind: "line", say: jealous(), chips: suggestions({ content, locale, t, last: last.current }) } : reply);
     },
-    [content, locale, t, perform],
+    [content, locale, t, perform, sky, sk, jealous],
   );
 
   const tour = useCallback(() => {
@@ -241,13 +287,21 @@ export function Chat({ locale, content }: { locale: Locale; content: SiteContent
 
   return (
     <>
-      <div id="pilot" className={piloting ? "on" : undefined} role="status" aria-hidden={!piloting}>
+      <div id="pilot" className={piloting || sky.on ? "on" : undefined} role="status" aria-hidden={!piloting && !sky.on}>
         <i aria-hidden="true" />
         <span>
           {t.chat.pilot}
           <span className="pk"> · {t.chat.pilotKey}</span>
         </span>
-        <button type="button" onClick={() => engine.current?.cancel(true)} tabIndex={piloting ? 0 : -1}>
+        <button
+          type="button"
+          onClick={() => {
+            if (!sky.on) return engine.current?.cancel(true);
+            engine.current?.cancel(false);
+            sky.unplug();
+          }}
+          tabIndex={piloting || sky.on ? 0 : -1}
+        >
           {t.chat.takeback}
         </button>
       </div>
@@ -295,6 +349,15 @@ export function Chat({ locale, content }: { locale: Locale; content: SiteContent
       </div>
 
       <GhostLayer who={t.chat.cursor.idle} />
+      <Takeover mode={sky.mode} lines={sk} from={from} />
     </>
   );
+}
+
+/** Where the red wave starts: the AI cursor when it is on screen, else the question field. */
+function origin(field: HTMLElement | null): { x: number; y: number } {
+  const ghost = document.getElementById("ghost");
+  const at = ghost?.classList.contains("show") ? ghost : field;
+  const r = at?.getBoundingClientRect();
+  return r ? { x: r.left + r.width / 2, y: r.top + r.height / 2 } : { x: innerWidth / 2, y: innerHeight / 2 };
 }

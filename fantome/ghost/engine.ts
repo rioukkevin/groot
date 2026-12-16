@@ -257,6 +257,13 @@ export class Engine {
     this.changed();
   }
 
+  /** New words on the pill and the accent read again (fantome/skynet takes the cursor over). */
+  restyle(labels: Labels) {
+    this.labels = labels;
+    this.trail.recolor();
+    if (this.ghost.classList.contains("idle")) this.pill.textContent = labels.idle;
+  }
+
   /** Dimmed where it is: the controls are the visitor's. */
   private rest() {
     this.pill.textContent = this.labels.idle;
