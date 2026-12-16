@@ -504,6 +504,30 @@ footer .wrap { width: calc(min(1240px, 100%) - 2 * max(5vw, 16px)); padding: 20p
 @media (prefers-reduced-motion: reduce) {
   .track img { filter: none; transition: opacity 0.2s linear; }
 }
+/* A demo video (Clip.tsx): the poster (the figure's img) over the video until
+   the first frame plays; a round play/pause in the middle, shown while not
+   playing and on hover/focus; a thin progress bar that seeks on click. */
+.track .clip video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; cursor: pointer; }
+.track .clip img { z-index: 1; pointer-events: none; }
+.track .clip:not(.idle) img { opacity: 0; transition: opacity 0.25s var(--ease); }
+.clip .cplay {
+  position: absolute; z-index: 2; left: 50%; top: 50%; translate: -50% -50%;
+  display: grid; place-items: center; width: 64px; height: 64px; padding: 0; border: 0; border-radius: 50%;
+  background: var(--accent); color: var(--on-accent); box-shadow: var(--shadow-float);
+  transition: opacity 0.2s var(--ease), scale 0.2s var(--ease);
+}
+.clip .cplay svg { width: 26px; height: 26px; fill: currentColor; }
+.clip .cplay:is(:hover, :focus-visible, .ai-hover) { scale: 1.08; }
+.clip.playing .cplay { opacity: 0; }
+.clip.playing:is(:hover, :focus-within) .cplay { opacity: 1; }
+.clip .cbar { position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; height: 14px; cursor: pointer; }
+.clip .cbar i {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: var(--accent);
+  transform-origin: 0 50%; transform: scaleX(var(--p, 0)); transition: transform 0.25s linear, height 0.15s var(--ease);
+}
+.clip.idle .cbar { display: none; }
+.clip .cbar:hover i { height: 7px; }
+@media (hover: none) { .clip.playing .cplay { opacity: 0; } }
 .gctl { display: flex; align-items: center; gap: 10px; padding: 12px clamp(16px, 4vw, 48px) 0; }
 .gctl .btn { width: var(--h-control); min-width: 44px; justify-content: center; padding: 0; }
 .gctl .btn:is(:hover, :focus-visible, .ai-hover) { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }

@@ -27,7 +27,7 @@ export interface Project {
   what: string;
   paragraphs: string[];
   bullets: string[];
-  /** Public paths, thumbnail first. */
+  /** Gallery media, in order: images, or an .mp4 with its poster beside it (`<name>.poster.jpg`). The first is the thumbnail. */
   images: string[];
 }
 

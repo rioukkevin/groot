@@ -49,6 +49,8 @@ const fr = {
   prevShot: "Capture précédente",
   nextShot: "Capture suivante",
   shot: (name: string, i: number) => `${name}, capture ${i}`,
+  /** A demo video in the gallery (fantome/ui/Clip.tsx). */
+  clip: { alt: (name: string) => `${name}, vidéo de démonstration`, play: "Lire la vidéo", pause: "Mettre la vidéo en pause" },
   gallery: (name: string) => `Galerie : ${name}`,
   cv: { fr: "CV en français", en: "CV in English", pdf: "PDF" },
   copy: "Copier",
@@ -175,6 +177,7 @@ const en: Strings = {
   prevShot: "Previous screenshot",
   nextShot: "Next screenshot",
   shot: (name, i) => `${name}, screenshot ${i}`,
+  clip: { alt: (name) => `${name}, demo video`, play: "Play the video", pause: "Pause the video" },
   gallery: (name) => `Gallery: ${name}`,
   cv: { fr: "CV en français", en: "CV in English", pdf: "PDF" },
   copy: "Copy",
