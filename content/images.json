@@ -24,35 +24,35 @@
   "h": 466,
   "blur": "data:image/webp;base64,UklGRjQAAABXRUJQVlA4ICgAAACwAQCdASoQAAcAAkA4JaQAAudRviIAAP79W1UOQlEeqlmMIHNaQoAA"
  },
- "/projects/athle-equipements/Screen1.jpg": {
-  "w": 1600,
-  "h": 900,
-  "blur": "data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAADQAQCdASoQAAkAAkA4JZwCdAEUoxowAAD+/bfLhU17y01TrzguWSICcXJbkpv4wMiDd+Cnyl2GW0Mie+uAAA=="
- },
- "/projects/athle-equipements/Screen2.jpg": {
+ "/projects/athle-equipements/Circuit.jpg": {
   "w": 1600,
   "h": 901,
   "blur": "data:image/webp;base64,UklGRj4AAABXRUJQVlA4IDIAAADQAQCdASoQAAkAAkA4JZQAAxZgj17CAAD++2/XH2hHbuLCsw0gopO8AKu4CWmD84AAAA=="
  },
- "/projects/athle-equipements/Screen3.jpg": {
-  "w": 1600,
-  "h": 901,
-  "blur": "data:image/webp;base64,UklGRjYAAABXRUJQVlA4ICoAAABQAQCdASoQAAkAAkA4JZQABAAAAP74akZuzdWA2fcB09fApTvsLhrgAAA="
- },
- "/projects/athle-equipements/Screen4.jpg": {
-  "w": 730,
-  "h": 1600,
-  "blur": "data:image/webp;base64,UklGRtwAAABXRUJQVlA4INAAAABQBQCdASoQACMAPo04lkglIyIhNUgAoBGJYwCdDA/yK2H+KpkfUbQaCd8QWh6+9XqKOgAA/vSefgU8yjsQRuO4biMkXksf2sUfLh/biAYhPUzh2P4hdQr1iDRkPIHSo7sTXueXZpiOVpNJwDvPmWxeevEltGLRX6FdHW0jwDwnpnH3NiLmWIORYhLrfpG7bBtBhQQADEny7bZOkkxwEQYb1cTxhtR0ekjUPqDJD3i1n2FM50fQcFA2vIGr+4u9J3rNJZ7kffRUIwdj+wA/lMAA"
- },
- "/projects/athle-equipements/Screen5.jpg": {
+ "/projects/athle-equipements/Filters.jpg": {
   "w": 1600,
   "h": 900,
   "blur": "data:image/webp;base64,UklGRkIAAABXRUJQVlA4IDYAAAAQAgCdASoQAAkAAkA4JZwC7AEf/weWaBYAAP79C1KYofTeEMjM4qupFCm4iSfVpHYCLLAAAAA="
+ },
+ "/projects/athle-equipements/Login.jpg": {
+  "w": 1600,
+  "h": 900,
+  "blur": "data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAADQAQCdASoQAAkAAkA4JZwCdAEUoxowAAD+/bfLhU17y01TrzguWSICcXJbkpv4wMiDd+Cnyl2GW0Mie+uAAA=="
+ },
+ "/projects/athle-equipements/Stadium.jpg": {
+  "w": 730,
+  "h": 1600,
+  "blur": "data:image/webp;base64,UklGRtwAAABXRUJQVlA4INAAAABQBQCdASoQACMAPo04lkglIyIhNUgAoBGJYwCdDA/yK2H+KpkfUbQaCd8QWh6+9XqKOgAA/vSefgU8yjsQRuO4biMkXksf2sUfLh/biAYhPUzh2P4hdQr1iDRkPIHSo7sTXueXZpiOVpNJwDvPmWxeevEltGLRX6FdHW0jwDwnpnH3NiLmWIORYhLrfpG7bBtBhQQADEny7bZOkkxwEQYb1cTxhtR0ekjUPqDJD3i1n2FM50fQcFA2vIGr+4u9J3rNJZ7kffRUIwdj+wA/lMAA"
  },
  "/projects/athle-equipements/Thumbnail.jpg": {
   "w": 1600,
   "h": 901,
   "blur": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAADQAQCdASoQAAkAAkA4JaQAAuduJz24AAD+/fQSiGJ9cZsnbbMenmRnbnAUfiogfZsZeMdJ8e7Xp815p1fdBwhHlnXW0yTkrka6wUezXEV2BAwl4AA="
+ },
+ "/projects/athle-equipements/TrailSite.jpg": {
+  "w": 1600,
+  "h": 901,
+  "blur": "data:image/webp;base64,UklGRjYAAABXRUJQVlA4ICoAAABQAQCdASoQAAkAAkA4JZQABAAAAP74akZuzdWA2fcB09fApTvsLhrgAAA="
  },
  "/projects/britch/Screen1.jpg": {
   "w": 1600,
