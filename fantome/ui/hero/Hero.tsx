@@ -87,6 +87,7 @@ export function Hero({ locale, content, t }: { locale: Locale; content: SiteCont
                   fetchPriority="high"
                   loading="eager"
                 />
+                <span className="sk-horns" aria-hidden="true" />
               </div>
             </div>
             <figcaption className="meta hb-slot hb-quiet" data-slot="loc" style={delay(120)}>

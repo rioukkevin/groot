@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1050 1400">
+  <defs>
+    <linearGradient id="h" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#8a0d07"/>
+      <stop offset="0.45" stop-color="#ff2a1f"/>
+      <stop offset="1" stop-color="#ff8a7a"/>
+    </linearGradient>
+    <path id="horn" d="M425 300 C 384 262, 370 190, 396 98 C 410 172, 440 222, 494 254 C 470 270, 446 286, 425 300 Z"/>
+  </defs>
+  <g fill="url(#h)" stroke="#2a0402" stroke-width="7" stroke-linejoin="round">
+    <use href="#horn"/>
+    <use href="#horn" transform="translate(1020 0) scale(-1 1)"/>
+  </g>
+</svg>

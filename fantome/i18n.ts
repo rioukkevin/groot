@@ -15,7 +15,7 @@ const fr = {
     games: "Jeux",
     contact: "Contact",
   },
-  menu: { open: "Ouvrir le menu", close: "Fermer le menu", title: "Menu" },
+  menu: { open: "Ouvrir le menu", close: "Fermer le menu", title: "Menu", back: "Retour" },
   lang: { label: "Langue / Language", current: "FR", other: "EN" },
   h: {
     roles: "Expériences",
@@ -145,7 +145,7 @@ const en: Strings = {
     games: "Games",
     contact: "Contact",
   },
-  menu: { open: "Open the menu", close: "Close the menu", title: "Menu" },
+  menu: { open: "Open the menu", close: "Close the menu", title: "Menu", back: "Back" },
   lang: { label: "Language / Langue", current: "EN", other: "FR" },
   h: {
     roles: "Experience",

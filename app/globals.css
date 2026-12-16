@@ -201,6 +201,29 @@ img { max-width: 100%; display: block; }
 #menu a[aria-current="true"] .meta { background: var(--accent); color: var(--on-accent); }
 #menu a:is(:hover, :focus-visible, .ai-hover) .meta { color: var(--ink); }
 #menu a[aria-current="true"]:is(:hover, :focus-visible, .ai-hover) .meta { color: var(--on-accent); }
+/* Menu parts: method, experiences and projects open a list of their parts. The
+   list leaves in a stagger (all gone by MENU_SWAP_OUT_MS: 160ms + 8 × 18ms),
+   the next one comes in from the side it is going to; back reverses both. */
+#menu ol { --dx: 18px; }
+#menu ol.back { --dx: -18px; }
+#menu ol.leave li { animation: m-out 0.16s ease-in both; animation-delay: calc(min(var(--i, 0), 8) * 18ms); }
+#menu ol.enter li { animation: m-in 0.26s var(--ease) both; animation-delay: calc(20ms + min(var(--i, 0), 12) * 25ms); }
+@keyframes m-out { to { opacity: 0; transform: translateX(calc(var(--dx) * -1)); filter: blur(4px); } }
+@keyframes m-in { from { opacity: 0; transform: translateX(var(--dx)); filter: blur(4px); } }
+@media (prefers-reduced-motion: reduce) { #menu ol.enter li { animation: none; } }
+#menu a.mparent { grid-template-columns: 2.2em minmax(0, 1fr) auto; }
+#menu a.mparent::after { content: "›"; align-self: center; font-size: 22px; color: var(--mute); transition: color var(--t-fast) var(--ease), transform var(--t-fast) var(--ease); }
+#menu a.mparent:is(:hover, :focus-visible, .ai-hover)::after { color: var(--ink); transform: translateX(3px); }
+.mback {
+  display: inline-flex; align-items: center; gap: 8px; margin-bottom: 12px; min-height: var(--h-chip); padding: 6px 14px;
+  border: 1px solid var(--line-strong); border-radius: var(--r-ctl); background: none; color: var(--ink);
+  font-family: var(--mono); font-size: 13px; cursor: pointer; outline: none;
+  transition: background var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease);
+}
+.mback:is(:hover, :focus-visible, .ai-hover) { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+#menu li.msub a { padding: 7px 0; }
+#menu li.msub a .ml { font-size: clamp(19px, 2.2vw, 23px); }
+#menu li.msub a .meta { color: var(--mute); }
 #lang {
   flex: none; border: 1px solid var(--line-strong); background: none; border-radius: var(--r-ctl); padding: 7px 14px; min-height: var(--h-chip);
   font-size: 14px; text-decoration: none; display: inline-flex; align-items: center; gap: 4px;

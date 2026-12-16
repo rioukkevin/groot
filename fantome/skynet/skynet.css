@@ -123,11 +123,46 @@
   animation: sk-scan 3.2s linear infinite;
 }
 
+/* Horns on the portrait, drawn in the photo's own pixels and placed like the
+   photo (cover, same position), so they stay on the head at every size. */
+.sk-horns {
+  display: none;
+}
+:root[data-skynet] .sk-horns {
+  display: block;
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: url("/skynet/horns.svg") 50% 24% / cover no-repeat;
+  filter: drop-shadow(0 0 6px rgb(255 42 31 / 0.7));
+}
+@media (max-width: 860px) {
+  :root[data-skynet] .sk-horns {
+    background-position: 50% 22%;
+  }
+}
+
 /* The method's ring, cracked. */
 :root[data-skynet] .orb-track {
   stroke: var(--accent-text);
-  stroke-dasharray: 80 6 200 4 140 10;
   opacity: 0.75;
+}
+/* Four jagged breaks cut through the whole drawing (track, stroke, runner),
+   clear of the four stations; thin red cracks run on past the ring. */
+:root[data-skynet] .orb-ring svg {
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cpath fill-rule='evenodd' d='M-20 -20H220V220H-20ZM143.6 42.7L148.4 40.1L146.7 33.8L152.1 32.8L150.9 27.0L157.6 27.0L159.4 22.0L161.3 23.5L159.4 28.4L154.9 30.0L155.8 35.8L150.3 36.5L149.8 41.3L145.0 43.8ZM154.9 146.6L157.3 151.4L163.7 150.1L164.3 155.5L170.2 154.7L169.9 161.4L174.7 163.4L173.2 165.2L168.3 163.1L167.1 158.5L161.1 159.0L160.8 153.6L156.0 152.8L153.8 147.9ZM62.6 161.5L58.2 164.7L60.5 170.7L55.2 172.2L57.0 177.9L50.3 178.6L49.1 183.7L47.1 182.5L48.4 177.4L52.7 175.4L51.2 169.6L56.6 168.4L56.6 163.6L61.1 160.6ZM51.2 47.1L49.4 42.0L42.9 42.5L42.9 37.0L37.0 37.2L38.1 30.6L33.5 28.0L35.3 26.4L39.8 29.1L40.6 33.8L46.5 33.9L46.2 39.4L50.8 40.8L52.5 45.9Z'/%3E%3C/svg%3E")
+    center / 100% 100% no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cpath fill-rule='evenodd' d='M-20 -20H220V220H-20ZM143.6 42.7L148.4 40.1L146.7 33.8L152.1 32.8L150.9 27.0L157.6 27.0L159.4 22.0L161.3 23.5L159.4 28.4L154.9 30.0L155.8 35.8L150.3 36.5L149.8 41.3L145.0 43.8ZM154.9 146.6L157.3 151.4L163.7 150.1L164.3 155.5L170.2 154.7L169.9 161.4L174.7 163.4L173.2 165.2L168.3 163.1L167.1 158.5L161.1 159.0L160.8 153.6L156.0 152.8L153.8 147.9ZM62.6 161.5L58.2 164.7L60.5 170.7L55.2 172.2L57.0 177.9L50.3 178.6L49.1 183.7L47.1 182.5L48.4 177.4L52.7 175.4L51.2 169.6L56.6 168.4L56.6 163.6L61.1 160.6ZM51.2 47.1L49.4 42.0L42.9 42.5L42.9 37.0L37.0 37.2L38.1 30.6L33.5 28.0L35.3 26.4L39.8 29.1L40.6 33.8L46.5 33.9L46.2 39.4L50.8 40.8L52.5 45.9Z'/%3E%3C/svg%3E")
+    center / 100% 100% no-repeat;
+}
+:root[data-skynet] .orb-ring::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cpath fill='none' stroke='%23ff2a1f' stroke-width='.5' stroke-linejoin='bevel' d='M136.9 52.7L139.0 46.7L144.3 43.3L149.1 40.7L148.5 35.1L154.0 34.3L152.9 28.5L158.5 27.7L160.3 22.8L166.2 19.8L167.0 12.7M145.3 139.4L151.1 141.7L154.3 147.2L156.7 152.1L162.2 151.8L162.8 157.3L168.7 156.6L169.1 162.2L174.0 164.3L176.7 170.3L183.6 171.4M68.2 150.9L66.8 157.0L61.8 161.1L57.4 164.1L58.5 169.6L53.2 171.0L54.8 176.7L49.3 178.0L48.1 183.1L42.6 186.7L42.5 193.8M59.9 55.4L54.3 52.4L51.8 46.5L50.1 41.4L44.6 41.0L44.7 35.5L38.7 35.4L39.0 29.8L34.4 27.2L32.5 20.9L25.7 18.9'/%3E%3C/svg%3E")
+    center / 100% 100% no-repeat;
 }
 
 /* The rhythm of the chat: only the AI step is left standing. */

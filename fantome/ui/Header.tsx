@@ -6,7 +6,7 @@ import { flushSync } from "react-dom";
 import { LangToggle } from "./LangToggle";
 import { Menu } from "./Menu";
 import { prefersReducedMotion } from "./motion";
-import { SECTIONS, type SectionId } from "./sections";
+import { SECTIONS, type SectionId, type SubLink, type SubLinks } from "./sections";
 
 import { strings } from "../i18n";
 
@@ -20,8 +20,42 @@ function goTo(id: string) {
   history.replaceState(history.state, "", id === "profile" ? location.pathname : `#${id}`);
 }
 
+/** Runs `then` once a smooth scroll has come to rest (at once under reduced motion). */
+function afterScroll(then: () => void) {
+  if (prefersReducedMotion()) return then();
+  let done = false;
+  const go = () => {
+    if (done) return;
+    done = true;
+    removeEventListener("scrollend", go);
+    then();
+  };
+  addEventListener("scrollend", go);
+  setTimeout(go, 1200);
+}
+
+/**
+ * Scrolls a part of a section (a stage, an experience, a project row) to the
+ * middle of the screen, or its top under the header when it is taller than
+ * that; a project then opens.
+ */
+function goToPart(section: SectionId, sub: SubLink) {
+  const el = document.querySelector<HTMLElement>(`[data-target="${sub.target}"]`);
+  if (!el) return goTo(section);
+  const r = el.getBoundingClientRect();
+  const hd = document.getElementById("top")?.offsetHeight ?? 0;
+  const by = r.height < innerHeight - hd - 160 ? r.top + r.height / 2 - innerHeight / 2 : r.top - hd - 24;
+  const still = Math.abs(by) < 4;
+  scrollTo({ top: scrollY + by, behavior: prefersReducedMotion() ? "auto" : "smooth" });
+  history.replaceState(history.state, "", `#${section}`);
+  // The row's own click opens the panel (PanelHost), so focus comes back to it, and Skynet still guards its rival.
+  if (!sub.project) return;
+  if (still) el.click();
+  else afterScroll(() => el.click());
+}
+
 /** The fixed bar: the menu toggle, the name, the language switch. The menu itself is a drawer (Menu). */
-export function Header({ locale, name }: { locale: Locale; name: string }) {
+export function Header({ locale, name, subs }: { locale: Locale; name: string; subs: SubLinks }) {
   const t = strings(locale);
   const [current, setCurrent] = useState<SectionId>("profile");
   const [open, setOpen] = useState(false);
@@ -42,12 +76,13 @@ export function Header({ locale, name }: { locale: Locale; name: string }) {
     return () => io.disconnect();
   }, []);
 
-  const onNav = (id: SectionId) => (e: React.MouseEvent) => {
+  const onNav = (id: SectionId, sub?: SubLink) => (e: React.MouseEvent) => {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
     e.preventDefault();
     // Close first, synchronously, so the scroll lock is released before scrolling.
     flushSync(() => setOpen(false));
-    goTo(id);
+    if (sub) goToPart(id, sub);
+    else goTo(id);
   };
 
   return (
@@ -76,7 +111,7 @@ export function Header({ locale, name }: { locale: Locale; name: string }) {
           <LangToggle locale={locale} current={current} />
         </div>
       </header>
-      <Menu t={t} open={open} current={current} onNav={onNav} onClose={close} />
+      <Menu t={t} open={open} current={current} subs={subs} onNav={onNav} onClose={close} />
     </>
   );
 }

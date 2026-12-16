@@ -9,6 +9,8 @@ export const prefersReducedMotion = (): boolean =>
  */
 export const MENU_OPEN_MS = 500;
 export const MENU_CLOSE_MS = 280;
+/** A section's parts replacing the menu's list: the old list is gone after this (app/globals.css, "menu parts"). */
+export const MENU_SWAP_OUT_MS = 320;
 
 /**
  * An experience folding open or shut (app/globals.css, "roles"): its height and

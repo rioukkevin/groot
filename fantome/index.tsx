@@ -7,6 +7,7 @@ import { shot } from "./lib/images";
 import { Contact } from "./ui/Contact";
 import { Footer } from "./ui/Footer";
 import { Header } from "./ui/Header";
+import { subLinks } from "./ui/sections";
 import { Method } from "./ui/Method";
 import { Hero } from "./ui/hero/Hero";
 import { PanelHost } from "./ui/PanelHost";
@@ -46,7 +47,7 @@ export function Fantome({ locale, content }: { locale: Locale; content: SiteCont
   return (
     <div className={`fantome ${sans.variable} ${mono.variable}`}>
       <PanelHost locale={locale} projects={projects}>
-        <Header locale={locale} name={content.profile.name} />
+        <Header locale={locale} name={content.profile.name} subs={subLinks(content)} />
         <main>
           <Hero locale={locale} content={content} t={t} />
           <Method content={content} t={t} />
