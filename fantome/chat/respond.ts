@@ -85,8 +85,11 @@ export function respond(u: Understanding, ctx: RespondCtx): Reply {
   // A project or role named outright is as sure as the model gets.
   const named = (u.project || u.role) && ["get_project", "get_photos", "get_role"].includes(u.intent);
   // "How does he use AI?", "his AI skills": the AI table, even when the model
-  // hesitates between the method and the skills (both are about AI here).
-  const aiAsked = ["get_skills", "get_approach"].includes(u.intent) && namesAi(ctx.question);
+  // hesitates between the method and the skills (both are about AI here), but
+  // not when it hesitates with something else ("hello AI", "which AI runs this chat").
+  const AI_PAIR = ["get_skills", "get_approach"];
+  const aiAsked =
+    AI_PAIR.includes(u.intent) && namesAi(ctx.question) && (!u.unsure || AI_PAIR.includes(u.second ?? ""));
   // Off-topic, or a guess: a line and a few suggestions, the cursor stays put.
   if (u.intent === "unknown") return line(ctx, say.unknown, 4);
   if (aiAsked) return tour(tours.aiSkills(ctx));
@@ -106,7 +109,8 @@ export function respond(u: Understanding, ctx: RespondCtx): Reply {
     case "get_email":
       return tour(tours.email(ctx));
     case "get_resume":
-      return tour(tours.resume(ctx));
+      // "His CV in English": that one, whatever the page's language.
+      return tour(tours.resume({ ...ctx, locale: askedLocale(ctx.question) ?? ctx.locale }));
     case "list_projects":
       if (namesAi(ctx.question)) {
         const list = tours.aiProjects(content);

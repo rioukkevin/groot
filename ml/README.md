@@ -79,8 +79,9 @@ lead-ins and tails, a lost word, casing, punctuation. Each model also learns
 about half of the other language's rows, because visitors on /fr type English
 and vice versa. Held-out is by template, not by row, so the number is honest.
 
-Unseen-only eval through the 0.5/0.15 gate: 94.8% (en, 362 rows) and 92.8%
-(fr, 387 rows); top-1 95.3% and 93.5%. Being unsure about nonsense counts as
+Unseen-only eval through the 0.5/0.15 gate: 93.8% (en, 448 rows) and 92.4%
+(fr, 458 rows); top-1 95.8% and 95.9%. On those same rows the models before
+`templates.visitors.json` scored 93.8% (en) and 88.0% (fr). Being unsure about nonsense counts as
 right.
 
 Blind sets were written by someone who never saw the training data, and
@@ -120,8 +121,13 @@ agreed on 2 982 labels; the 18 others are marked `ambiguous`.
 
 `tests/prompts.test.ts` scores what the page does with each prompt
 (`understand()` then `respond()`) against regression floors, overall and per
-intent. On the shipped models: right 76.9%, acts on the wrong intent 5.4%,
-offers suggestions 17.7%, named project, role or game picked up 91.9%.
+intent. On the shipped models: right 85.7%, acts on the wrong intent 3.7%,
+offers suggestions 10.5%, named project, role or game picked up 98.6%. It
+was 76.9%, 5.4%, 17.7% and 91.9% before `templates.visitors.json`, which
+was written in two rounds by someone who saw only the per-intent scores and
+the confusion counts, never a prompt; every template that matched a prompt
+was then dropped. Names are also matched through one typo ("pandroa",
+"tecnhis", "puissace 4").
 
 ```bash
 bun run ml:bench            # per intent, the frequent confusions

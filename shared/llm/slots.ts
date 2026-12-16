@@ -22,6 +22,36 @@ export const norm = (s: string): string =>
 
 const words = (s: string): string[] => norm(s).split(" ").filter(Boolean);
 
+/**
+ * Whether `w` is `name` or a typo of it: one letter added, dropped or changed,
+ * or two side by side swapped ("pandroa", "tecnhis", "triskallia"). Only for
+ * names of six letters or more, where one slip cannot make another word.
+ */
+export function near(w: string, name: string): boolean {
+  if (w === name) return true;
+  if (w.length < 6 || name.length < 6 || Math.abs(w.length - name.length) > 1) return false;
+  // Optimal string alignment distance, stopped as soon as it passes 1.
+  const prev2: number[] = [];
+  let prev = Array.from({ length: name.length + 1 }, (_, j) => j);
+  for (let i = 1; i <= w.length; i++) {
+    const row = [i];
+    for (let j = 1; j <= name.length; j++) {
+      const cost = w[i - 1] === name[j - 1] ? 0 : 1;
+      let d = Math.min(prev[j] + 1, row[j - 1] + 1, prev[j - 1] + cost);
+      if (i > 1 && j > 1 && w[i - 1] === name[j - 2] && w[i - 2] === name[j - 1]) d = Math.min(d, prev2[j - 2] + 1);
+      row.push(d);
+    }
+    if (Math.min(...row) > 1) return false;
+    prev2.splice(0, prev2.length, ...prev);
+    prev = row;
+  }
+  return prev[name.length] <= 1;
+}
+
+/** Words a typo of a name would collide with: real words, not slips. */
+const NOT_TYPOS = new Set(["technos", "technique", "techniques"]);
+const sameName = (w: string, own: Set<string>) => !NOT_TYPOS.has(w) && [...own].some((n) => near(w, n));
+
 /** Words too generic to name a project on their own, even when they sit in
  *  one's name: "commit", "counter", "mcp" (a technology before a project). */
 const GENERIC = new Set([
@@ -46,6 +76,7 @@ const PROJECT_ALIAS: Record<string, string> = {
   alias: "aliases",
   aliases: "aliases",
   vscode: "vscode-commit",
+  jarvis: "pandora",
   brightness: "britch",
   luminosite: "britch",
   contrast: "britch",
@@ -82,13 +113,15 @@ export function findProject(question: string, c: SiteContent, weak = false): str
   for (const p of c.projects) {
     const own = new Set([...words(p.key.replace(/-/g, " ")), ...words(p.name)]);
     for (const w of ws) {
-      if (w.length >= 4 && !GENERIC.has(w) && own.has(w)) hits.add(p.key);
+      if (w.length >= 4 && !GENERIC.has(w) && (own.has(w) || sameName(w, own))) hits.add(p.key);
     }
   }
   for (const w of ws) {
     const key = PROJECT_ALIAS[w] ?? (weak ? WEAK_PROJECT[w] : undefined);
     if (key && keys.has(key)) hits.add(key);
   }
+  // "vs code" arrives as two words.
+  if (` ${ws.join(" ")} `.includes(" vs code ") && keys.has("vscode-commit")) hits.add("vscode-commit");
   return hits.size === 1 ? [...hits][0] : undefined;
 }
 
@@ -124,10 +157,11 @@ export function findRole(question: string, c: SiteContent, weak = false): string
   const hits = new Set<string>();
   for (const r of c.roles) {
     const own = new Set([...words(r.key), ...words(r.company)]);
-    for (const w of ws) if (w.length >= 4 && !(w in WEAK_ROLE) && own.has(w)) hits.add(r.key);
+    for (const w of ws) if (w.length >= 4 && !(w in WEAK_ROLE) && (own.has(w) || sameName(w, own))) hits.add(r.key);
   }
   for (const w of ws) {
-    const key = ROLE_ALIAS[w] ?? (weak ? WEAK_ROLE[w] : undefined);
+    const alias = Object.keys(ROLE_ALIAS).find((a) => a.length >= 6 && near(w, a));
+    const key = ROLE_ALIAS[w] ?? (alias ? ROLE_ALIAS[alias] : undefined) ?? (weak ? WEAK_ROLE[w] : undefined);
     if (key && keys.has(key)) hits.add(key);
   }
   // "alpha 8", "cdg 29" arrive as two words.
@@ -164,9 +198,13 @@ const GAMES: [RegExp, Game][] = [
   [/ (nim+|all?ume?ttes?|allumette|matches|matchsticks?|matchstick|batons|sticks) /, "nim"],
 ];
 
+const GAME_NAMES = ["morpion", "puissance", "allumette", "allumettes", "tictactoe"];
+
 /** The one game a question names, or undefined — also when it names two. */
 export function findGame(question: string): Game | undefined {
-  const q = ` ${norm(question)} `.replace(/(\d)/g, " $1 ").replace(/\s+/g, " ");
+  // The longer names are matched through their typos too ("mopion", "puissace").
+  const typo = (w: string) => GAME_NAMES.find((n) => near(w, n)) ?? w;
+  const q = ` ${words(question).map(typo).join(" ")} `.replace(/(\d)/g, " $1 ").replace(/\s+/g, " ");
   const hits = new Set(GAMES.filter(([re]) => re.test(q)).map(([, g]) => g));
   return hits.size === 1 ? [...hits][0] : undefined;
 }

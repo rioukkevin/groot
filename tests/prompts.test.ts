@@ -26,48 +26,49 @@ import manifest from "@/public/models/chat-manifest.json";
 
 /**
  * Regression floors, measured on the shipped models when the set was written
- * (2026-12-16: right 76.9%, acting on the wrong intent 5.4%, slots 91.9%) and
+ * (2026-12-16, after the visitor templates and the slot fixes: right 85.7%,
+ * acting on the wrong intent 3.7%, slots 98.6%; before them 76.9%, 5.4%, 91.9%) and
  * set a few rows under. Raise them when the model gets better; never lower
  * them to make a worse model pass.
  */
 const GATES = {
   /** The page acts on the right intent (and the named project, role or game). */
-  right: 75,
+  right: 84,
   /** The page acts on the wrong intent: the cursor heads somewhere it should not. At most. */
-  wrong: 6.5,
+  wrong: 4.5,
   /** A named project, role or game is picked up, when the intent is right. */
-  slots: 90,
+  slots: 97,
   /** Per intent, on its own prompts: three rows under the measure. */
   intent: {
-    about_site: 65,
-    affirm: 60,
-    compliment: 62,
-    deny: 71,
-    get_approach: 65,
-    get_availability: 65,
-    get_contact: 80,
-    get_education: 86,
-    get_email: 92,
-    get_photos: 85,
-    get_profile: 52,
-    get_project: 84,
-    get_rates: 72,
-    get_resume: 60,
-    get_role: 88,
+    about_site: 71,
+    affirm: 68,
+    compliment: 78,
+    deny: 73,
+    get_approach: 78,
+    get_availability: 87,
+    get_contact: 83,
+    get_education: 91,
+    get_email: 93,
+    get_photos: 94,
+    get_profile: 63,
+    get_project: 90,
+    get_rates: 79,
+    get_resume: 80,
+    get_role: 92,
     get_skills: 80,
-    get_soft_skills: 59,
-    get_tour: 75,
-    goodbye: 60,
-    greeting: 45,
-    help: 57,
-    how_are_you: 71,
+    get_soft_skills: 74,
+    get_tour: 81,
+    goodbye: 74,
+    greeting: 78,
+    help: 69,
+    how_are_you: 82,
     language: 90,
-    list_projects: 60,
-    list_roles: 73,
-    more: 57,
-    play_game: 78,
-    set_theme: 86,
-    thanks: 66,
+    list_projects: 85,
+    list_roles: 79,
+    more: 72,
+    play_game: 83,
+    set_theme: 90,
+    thanks: 74,
     unknown: 88,
   } as Record<string, number>,
 };

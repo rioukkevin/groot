@@ -101,6 +101,8 @@ export interface Prediction {
   /** Probability of the second-placed intent, for a margin check. A narrow
    *  margin means two intents fit equally, which is its own kind of wrong. */
   runnerUp: number;
+  /** The second-placed intent, when the model says (the full tier does). */
+  second?: string;
   /** Which model decided, so the transcript can say so. */
   tier: Tier;
 }
@@ -139,7 +141,7 @@ export async function classify(
   const full = fullModel(locale);
   if (full) {
     const p = predictChat(full, question);
-    return { intent: p.intent, confidence: p.confidence, runnerUp: p.runnerUp, tier: "full" };
+    return { intent: p.intent, confidence: p.confidence, runnerUp: p.runnerUp, second: p.second, tier: "full" };
   }
   const model = await load(locale);
   if (!model) return null;

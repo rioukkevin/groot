@@ -1,5 +1,5 @@
 import { classify } from "./intent";
-import { findGame, findOrdinal, findProject, findRole, projectByOrdinal, roleByOrdinal } from "./slots";
+import { findGame, findOrdinal, findProject, findRole, norm, projectByOrdinal, roleByOrdinal } from "./slots";
 
 import type { Tier } from "./intent";
 import type { Game } from "./slots";
@@ -23,6 +23,8 @@ export interface Understanding {
   confidence: number;
   /** Probability of the second-placed intent. */
   runnerUp: number;
+  /** The second-placed intent, when the model says. */
+  second?: string;
   tier: Tier;
   /** True when the intent is "unknown" or the model is under its floors:
    *  offer suggestions instead of acting. */
@@ -38,6 +40,9 @@ export interface Understanding {
  *  bare "portfolio" is this site rather than the Portfolio project. */
 const ABOUT_PROJECT = new Set(["get_project", "get_photos", "list_projects"]);
 const ABOUT_ROLE = new Set(["get_role", "list_roles"]);
+
+/** A CV named in the question (normalised, padded with spaces). */
+const CV = / (cv|cvs|curriculum|resume|resumes) /;
 
 export async function understand(
   question: string,
@@ -61,9 +66,17 @@ export async function understand(
   if (intent === "list_projects" && project) intent = "get_project";
   if (intent === "list_roles" && role) intent = "get_role";
 
+  // "The CV in English" asks for a CV, not for the site in English.
+  if (intent === "language" && CV.test(` ${norm(question)} `)) intent = "get_resume";
+
   const game = intent === "play_game" ? findGame(question) : undefined;
 
-  const ordinal = findOrdinal(question);
+  // "The latest" stands for a name only when the model is sure the question
+  // is about a project or a role, or hesitates only between two intents about
+  // them ("his first job": one role or the list?). In "the latest PHP
+  // version" it is neither.
+  const family = (f: Set<string>) => f.has(p.intent) && f.has(p.second ?? "");
+  const ordinal = !unsure || family(ABOUT_PROJECT) || family(ABOUT_ROLE) ? findOrdinal(question) : undefined;
   if (ordinal && intent === "get_project" && !project) project = projectByOrdinal(ordinal, content);
   if (ordinal && intent === "get_role" && !role) role = roleByOrdinal(ordinal, content);
 
@@ -71,6 +84,7 @@ export async function understand(
     intent,
     confidence: p.confidence,
     runnerUp: p.runnerUp,
+    ...(p.second ? { second: p.second } : {}),
     tier: p.tier,
     unsure,
     ...(project ? { project } : {}),

@@ -86,7 +86,15 @@
     "what languages do you program in",
     "can you build a react native app",
     "could you build {work} with {tech}",
-    "what tech do you use day to day"
+    "what tech do you use day to day",
+    "has he made any games",
+    "has he built games",
+    "does he do game development",
+    "any game dev experience",
+    "can he make video games",
+    "has he coded a game before",
+    "does he know game development",
+    "game development skills"
   ],
   "get_soft_skills": [
     "soft skills",
