@@ -107,6 +107,27 @@ shipped files and `understand()`: every row must land on its intent, sure,
 with its project or role, on the full tier; the light tier must get at least
 80% of the rows it has a label for.
 
+### The visitor prompt set
+
+`tests/data/prompts.fr.json` holds 3 000 French prompts written blind (no
+sight of `ml/data`), the way visitors type them: tu and vous, third person,
+recruiters and the curious, one word to long context, SMS spelling and
+typos, over the 30 intents, with the project, role or game they name. None
+is trained on (checked against every training row and every template with
+its slots filled), and none must ever be: write new templates from the
+aggregates `ml:bench` prints, not from its rows. A second blind labelling
+agreed on 2 982 labels; the 18 others are marked `ambiguous`.
+
+`tests/prompts.test.ts` scores what the page does with each prompt
+(`understand()` then `respond()`) against regression floors, overall and per
+intent. On the shipped models: right 76.9%, acts on the wrong intent 5.4%,
+offers suggestions 17.7%, named project, role or game picked up 91.9%.
+
+```bash
+bun run ml:bench            # per intent, the frequent confusions
+bun run ml:bench --misses   # and every miss
+```
+
 ### File layout
 
 ```

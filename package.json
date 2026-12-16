@@ -12,6 +12,7 @@
     "ml:train:chat": "uv run --python 3.12 --with numpy python ml/train_chat.py",
     "ml:parity:chat": "bun ml/parity_chat.mts",
     "ml:eval:chat": "bun ml/eval_chat.mts",
+    "ml:bench": "bun ml/bench.mts",
     "test": "bun test",
     "icons": "bun scripts/gen-icons.ts",
     "placeholders": "bun scripts/gen-placeholders.ts",
