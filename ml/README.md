@@ -108,7 +108,12 @@ shipped files and `understand()`: every row must land on its intent, sure,
 with its project or role, on the full tier; the light tier must get at least
 80% of the rows it has a label for.
 
-### The visitor prompt set
+### The visitor prompt sets
+
+`tests/data/prompts.fr.json` and `prompts.en.json` hold 3 000 prompts each.
+The English set was written the same way and agreed with its blind second
+labelling on 2 975 rows (25 `ambiguous`); on the shipped models it scores
+right 80.7%, wrong 6.0%, slots 95.4%, untouched by any template work so far.
 
 `tests/data/prompts.fr.json` holds 3 000 French prompts written blind (no
 sight of `ml/data`), the way visitors type them: tu and vous, third person,
@@ -130,7 +135,8 @@ was then dropped. Names are also matched through one typo ("pandroa",
 "tecnhis", "puissace 4").
 
 ```bash
-bun run ml:bench            # per intent, the frequent confusions
+bun run ml:bench            # fr: per intent, the frequent confusions
+bun run ml:bench en         # the same in English
 bun run ml:bench --misses   # and every miss
 ```
 
