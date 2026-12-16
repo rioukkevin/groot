@@ -79,10 +79,12 @@ lead-ins and tails, a lost word, casing, punctuation. Each model also learns
 about half of the other language's rows, because visitors on /fr type English
 and vice versa. Held-out is by template, not by row, so the number is honest.
 
-Unseen-only eval through the 0.5/0.15 gate: 93.8% (en, 448 rows) and 92.4%
-(fr, 458 rows); top-1 95.8% and 95.9%. On those same rows the models before
-`templates.visitors.json` scored 93.8% (en) and 88.0% (fr). Being unsure about nonsense counts as
-right.
+Unseen-only eval through the 0.5/0.15 gate: 91.4% (en, 443 rows) and 93.0%
+(fr, 459 rows); top-1 95.0% and 94.6%. Being unsure about nonsense counts as
+right. One seed is one draw: retraining the same data with seeds 11 and 22
+moves these by one to two points. Averaged over the three seeds and on the
+same rows, the data before `templates.visitors.json` scored 91.6% (en) and
+93.3% (fr), the data now 91.8% and 94.0%.
 
 Blind sets were written by someone who never saw the training data, and
 were measured before being merged into `eval.json`:
@@ -110,29 +112,32 @@ with its project or role, on the full tier; the light tier must get at least
 
 ### The visitor prompt sets
 
-`tests/data/prompts.fr.json` and `prompts.en.json` hold 3 000 prompts each.
-The English set was written the same way and agreed with its blind second
-labelling on 2 975 rows (25 `ambiguous`); on the shipped models it scores
-right 80.7%, wrong 6.0%, slots 95.4%, untouched by any template work so far.
-
-`tests/data/prompts.fr.json` holds 3 000 French prompts written blind (no
-sight of `ml/data`), the way visitors type them: tu and vous, third person,
-recruiters and the curious, one word to long context, SMS spelling and
-typos, over the 30 intents, with the project, role or game they name. None
-is trained on (checked against every training row and every template with
-its slots filled), and none must ever be: write new templates from the
-aggregates `ml:bench` prints, not from its rows. A second blind labelling
-agreed on 2 982 labels; the 18 others are marked `ambiguous`.
+`tests/data/prompts.fr.json` and `prompts.en.json` hold 3 000 prompts each,
+written blind (no sight of `ml/data`), the way visitors type them: tu and
+vous or native and non-native English, third person, recruiters and the
+curious, one word to long context, chat spelling and typos, over the 30
+intents, with the project, role or game they name. None is trained on
+(checked against every training row and every template with its slots
+filled), and none must ever be: write new templates from the aggregates
+`ml:bench` prints, not from its rows. A second blind labelling agreed on
+2 982 (fr) and 2 975 (en) labels; the others are marked `ambiguous`.
 
 `tests/prompts.test.ts` scores what the page does with each prompt
 (`understand()` then `respond()`) against regression floors, overall and per
-intent. On the shipped models: right 85.7%, acts on the wrong intent 3.7%,
-offers suggestions 10.5%, named project, role or game picked up 98.6%. It
-was 76.9%, 5.4%, 17.7% and 91.9% before `templates.visitors.json`, which
-was written in two rounds by someone who saw only the per-intent scores and
-the confusion counts, never a prompt; every template that matched a prompt
-was then dropped. Names are also matched through one typo ("pandroa",
-"tecnhis", "puissace 4").
+intent, set from three seeds (a single intent moves 4 to 5 points between
+seeds). On the shipped models:
+
+| | right | acts on the wrong intent | suggestions | names picked up |
+| --- | --- | --- | --- | --- |
+| fr | 85.7% (was 76.9%) | 3.7% (5.4%) | 10.6% (17.7%) | 98.6% (91.9%) |
+| en | 86.1% (was 80.7%) | 3.4% (6.0%) | 10.5% (13.3%) | 95.8% (95.4%) |
+
+The "was" column is before `templates.visitors.json` in each language,
+written in rounds by someone who saw only the per-intent scores and the
+confusion counts, never a prompt; every template that matched a prompt was
+then dropped. Those rounds were steered by these sets, so their scores are
+optimistic; `eval.json` above is the independent figure. Names are also
+matched through one typo ("pandroa", "tecnhis", "puissace 4").
 
 ```bash
 bun run ml:bench            # fr: per intent, the frequent confusions

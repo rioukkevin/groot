@@ -86,6 +86,7 @@ const PROJECT_ALIAS: Record<string, string> = {
   compteur: "outrans-counter",
   ffa: "athle-equipements",
   athletisme: "athle-equipements",
+  athletics: "athle-equipements",
   montage: "montagemagic",
   vod: "montagemagic",
   flooring: "smart-flooring",
