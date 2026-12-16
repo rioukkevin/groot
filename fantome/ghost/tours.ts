@@ -67,8 +67,8 @@ export function profile({ t }: TourCtx): Script {
     { do: "say", text: t.chat.say.profile },
     page("profile", "profile", ".about .t"),
     { do: "phase", n: 3 },
+    // Ends on the highlight: no hop back up to the photo, the visitor reads where the cursor stopped.
     { do: "mark", ref: ref("profile", ".about .t") },
-    { do: "hover", ref: ref("profile", ".portrait img"), ms: 500 },
   ];
 }
 
@@ -81,6 +81,9 @@ export function availability({ content }: TourCtx): Script {
   ];
 }
 
+/** How long the cursor lingers on a block of text so it can be read: by word count, within bounds (ms). */
+export const lingerMs = (text: string): number => Math.min(2500, Math.max(600, text.split(/\s+/).filter(Boolean).length * 60));
+
 export function approach({ content, t }: TourCtx): Script {
   const script: Script = [{ do: "say", text: t.chat.say.approach }];
   content.method.stages.forEach((st, i) => {
@@ -88,7 +91,8 @@ export function approach({ content, t }: TourCtx): Script {
       page(`method-stage-${i}`, "method", ".word"),
       { do: "phase", n: i },
       { do: "lit", ref: ref(`method-stage-${i}`) },
-      { do: "hover", ref: ref(`method-stage-${i}`, ".word"), ms: 420 },
+      // Each stage is a paragraph: the cursor stays long enough to read it.
+      { do: "hover", ref: ref(`method-stage-${i}`, ".word"), ms: lingerMs(`${st.h} ${st.p}`) },
     );
   });
   // The AI stage is the one this site is about.

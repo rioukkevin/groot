@@ -141,6 +141,7 @@ export class Engine {
 
   dispose() {
     this.cancel(false);
+    if (this.run) this.run.cancelled = true; // a parking cursor stops too
     this.off.forEach((f) => f());
     this.off = [];
     this.trail.dispose();
@@ -238,13 +239,13 @@ export class Engine {
   /** Stops the current run; `byUser` reports it as a take-back. */
   cancel(byUser: boolean) {
     const r = this.run;
-    if (!r) return;
+    // The way home above the chat bar is never cut short: a scroll or a click
+    // would leave the cursor frozen mid-way. Only a new run replaces it.
+    if (!r || r.parking) return;
     r.cancelled = true;
     this.run = null;
-    if (!r.parking) {
-      this.end(r, byUser);
-      if (byUser) this.onTakeBack?.();
-    } else this.changed();
+    this.end(r, byUser);
+    if (byUser) this.onTakeBack?.();
   }
 
   private end(r: Run, byUser: boolean) {

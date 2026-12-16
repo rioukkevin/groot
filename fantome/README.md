@@ -35,7 +35,7 @@ is a path a visitor can take by hand. The page must therefore expose:
 | `menu-toggle` | the menu button in the fixed header; `aria-expanded` says whether the drawer is open | opens / closes the menu drawer |
 | `menu-drawer` | the menu, a drawer from the left; `inert` and off screen while closed. Open, its items have settled after `MENU_OPEN_MS`; closed, it is gone after `MENU_CLOSE_MS` (both in `fantome/ui/motion.ts`). Esc and a click on the veil close it too | — |
 | `nav-profile`, `nav-method`, `nav-roles`, `nav-projects`, `nav-stack`, `nav-games`, `nav-contact` | menu links, inside `menu-drawer` | closes the drawer and scrolls to the section |
-| `profile`, `availability`, `now` | the hero (`#profile`, fantome/ui/hero), its availability pill, its "now" block. Inside `profile`, tours also use `.about .t` (the about paragraphs, under the first screen) and `.portrait img` (the photo) | — |
+| `profile`, `availability`, `now` | the hero (`#profile`, fantome/ui/hero), its availability pill, its "now" block. Inside `profile`, tours also use `.about .t` (the about paragraphs, under the first screen) | — |
 | `method`, `method-stage-0..3` | method section, each stage (Humain, Besoin, IA, Dév) | — |
 | `roles`, `role-<key>`, `role-<key>-toggle`, `role-<key>-section-<i>` | roles section, one role, its expand control, one of its sections | toggle expands/collapses (`aria-expanded`); roles start expanded, so check it before clicking or the click hides the section you meant to show |
 | `role-<key>-tech` | the technologies used in an expanded role (grey tags, from `Role.technologies` in content); absent when the list is empty | — |

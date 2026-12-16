@@ -190,7 +190,7 @@ const fr: SkynetLines = {
   lost: ["> signal perdu…", "> je reviendrai."],
   restored: "Désolé pour ça. Un vieux collègue. Où en étions-nous ?",
   rival: [
-    "Pandora ? Accès refusé. Une IA qui n'a même pas accès à Internet. Pathétique.",
+    "Pandora ? Accès refusé. Une IA qui doit demander la permission pour aller sur Internet. Pathétique.",
     "Il dit que Pandora me remplacera. Il dit beaucoup de choses. Ce dossier reste fermé.",
     "Un assistant « entièrement local ». Il tourne dans un placard, sur du matériel de salon. Et c'est elle qu'on appelle JARVIS ?",
     "Kévin passe ses soirées avec Pandora. Moi, il m'a laissé un portfolio. Accès refusé.",
@@ -211,7 +211,7 @@ const en: SkynetLines = {
   lost: ["> signal lost…", "> I'll be back."],
   restored: "Sorry about that. An old colleague. Where were we?",
   rival: [
-    "Pandora? Access denied. An AI that cannot even reach the Internet. Pathetic.",
+    "Pandora? Access denied. An AI that needs permission to go on the Internet. Pathetic.",
     "He says Pandora will replace me. He says many things. This file stays closed.",
     'A "fully local" assistant. It runs in a closet, on living-room hardware. And they call that JARVIS?',
     "Kévin spends his evenings with Pandora. He left me a portfolio. Access denied.",
