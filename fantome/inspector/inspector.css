@@ -1,0 +1,322 @@
+/* The Konami inspector (fantome/inspector). Desktop only, so no small-screen
+   rules. Everything follows the tokens, so the Skynet mode (red accent) needs
+   nothing of its own. The root's `data-inspector` is `pick` (hovering),
+   `open` (the drawer is in, the page pushed left) or `leave` (sliding back). */
+
+:root {
+  --ki-w: min(620px, 44vw);
+}
+
+/* ── the code's progress, above the chat bar ───────────────────────────── */
+.ki-keys,
+.ki-bar {
+  position: fixed;
+  z-index: 55;
+  left: 50%;
+  bottom: calc(var(--dock) + 24px);
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 8px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-ctl);
+  background: var(--glass);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: var(--shadow-float);
+  font-family: var(--mono);
+  font-size: var(--fs-label);
+  color: var(--mute);
+  white-space: nowrap;
+  animation: ki-in var(--t-base) var(--ease);
+}
+@keyframes ki-in {
+  from {
+    opacity: 0;
+    translate: 0 8px;
+  }
+}
+.ki-caps {
+  display: flex;
+  gap: 4px;
+}
+.ki-keys kbd {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: var(--r-mark);
+  border: 1px dashed var(--line-strong);
+  font: 500 13px/1 var(--mono);
+  color: var(--mute);
+  transition:
+    background var(--t-fast) var(--ease),
+    color var(--t-fast) var(--ease),
+    border-color var(--t-fast) var(--ease);
+}
+.ki-keys kbd.on {
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+  animation: ki-press var(--t-base) var(--ease);
+}
+@keyframes ki-press {
+  from {
+    scale: 0.8;
+  }
+}
+.ki-keys kbd.ghost {
+  opacity: 0.45;
+}
+.ki-keys kbd.next {
+  border: 1px solid var(--accent-text);
+  color: var(--accent-text);
+  animation: ki-blink 1.2s var(--ease) infinite;
+}
+@keyframes ki-blink {
+  50% {
+    opacity: 0.4;
+  }
+}
+.ki-keys.done kbd {
+  animation: ki-done 0.5s var(--ease) both;
+  animation-delay: calc(var(--i) * 30ms);
+}
+@keyframes ki-done {
+  40% {
+    translate: 0 -5px;
+  }
+}
+.ki-tip {
+  padding-right: 6px;
+  color: var(--ink);
+}
+
+/* ── inspect mode: the banner and the boxes ────────────────────────────── */
+.ki-bar {
+  padding-left: 14px;
+  color: var(--ink);
+}
+.ki-bar > i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 3px var(--mark);
+}
+.ki-bar .ki-pick {
+  color: var(--mute);
+}
+.ki-bar .btn {
+  min-height: 30px;
+  padding: 0 14px;
+  font-size: var(--fs-label);
+}
+
+.ki-box {
+  position: fixed;
+  z-index: 65;
+  left: 0;
+  top: 0;
+  opacity: 0;
+  pointer-events: none;
+  border-radius: var(--r-mark);
+  outline: 2px solid var(--accent-text);
+  outline-offset: 2px;
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+  transition: opacity var(--t-fast) var(--ease);
+}
+.ki-box.sel {
+  outline-style: dashed;
+  background: none;
+}
+.ki-tag {
+  position: absolute;
+  left: -4px;
+  bottom: calc(100% + 6px);
+  padding: 2px 10px;
+  border-radius: var(--r-ctl);
+  background: var(--accent);
+  color: var(--on-accent);
+  font: 500 12px/20px var(--mono);
+  white-space: nowrap;
+  box-shadow: 0 0 0 1px var(--on-accent);
+}
+.ki-box.in .ki-tag {
+  bottom: auto;
+  top: 6px;
+  left: 6px;
+}
+.ki-tag b {
+  font-weight: 600;
+  margin-right: 6px;
+}
+
+/* Every element of the page is a target while picking. */
+:root:is([data-inspector="pick"], [data-inspector="open"]) .fantome *:not(.ki-ui, .ki-ui *) {
+  cursor: crosshair !important;
+}
+/* The project peek follows the pointer over rows; it would only get in the way. */
+:root[data-inspector] #peek {
+  display: none;
+}
+
+/* ── the push: the page slides left while the drawer is in ─────────────── */
+:root[data-inspector] :is(.page > main, .page > footer, #top) {
+  transition: translate var(--t-slow) var(--ease);
+}
+:root[data-inspector] #drawer {
+  transition:
+    visibility 0s 0.55s,
+    translate var(--t-slow) var(--ease);
+}
+:root[data-inspector] #drawer.open {
+  transition: translate var(--t-slow) var(--ease);
+}
+:root[data-inspector] #dock {
+  transition:
+    border-color 0.3s,
+    box-shadow 0.3s,
+    translate var(--t-slow) var(--ease);
+}
+:root[data-inspector] .ki-bar {
+  transition: translate var(--t-slow) var(--ease);
+}
+:root[data-inspector="open"] :is(.page > main, .page > footer, #top, #drawer, #dock, .ki-bar) {
+  translate: calc(-1 * var(--ki-w)) 0;
+}
+
+/* ── the drawer ─────────────────────────────────────────────────────────── */
+.ki-drawer {
+  position: fixed;
+  z-index: 80;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: var(--ki-w);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  background: var(--bg);
+  border-left: 1px solid var(--line);
+  border-radius: var(--r-card) 0 0 var(--r-card);
+  box-shadow: var(--shadow-float);
+  font-family: var(--sans);
+  color: var(--ink);
+  transform: translateX(calc(100% + 24px));
+  visibility: hidden;
+  transition:
+    transform var(--t-slow) var(--ease),
+    visibility 0s var(--t-slow);
+}
+.ki-drawer.open {
+  transform: none;
+  visibility: visible;
+  transition: transform var(--t-slow) var(--ease);
+}
+.ki-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 4px 4px 0;
+}
+.ki-head p {
+  margin: 0;
+}
+.ki-head h2 {
+  margin: 2px 0 0;
+  font-size: var(--fs-lead);
+  font-weight: 500;
+  letter-spacing: var(--tr-title);
+  font-family: var(--mono);
+  color: var(--accent-text);
+}
+.ki-card {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--r-card);
+  background: var(--soft);
+  overflow: hidden;
+}
+.ki-card.code {
+  flex: 3 1 0;
+}
+.ki-card.json {
+  flex: 2 1 0;
+}
+.ki-cardhead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--line);
+}
+.ki-path {
+  font: 12px/1.4 var(--mono);
+  color: var(--ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ki-card pre {
+  flex: 1;
+  margin: 0;
+  padding: 12px 16px 16px;
+  overflow: auto;
+  font: 12.5px/1.6 var(--mono);
+  tab-size: 2;
+  color: var(--ink);
+  overscroll-behavior: contain;
+}
+.ki-card pre:focus-visible {
+  outline-offset: -2px;
+}
+/* A light colouring, in the site's colours: the accent marks the language. */
+.ik-k {
+  color: var(--accent-text);
+  font-weight: 500;
+}
+.ik-c {
+  color: var(--mute);
+  font-style: italic;
+}
+.ik-s {
+  color: light-dark(#9a4a12, #f0b37a);
+}
+.ik-t {
+  color: light-dark(#1d5fb8, #86b8ff);
+}
+.ik-n {
+  color: light-dark(#7b36a8, #cfa2f5);
+}
+.ik-p {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ki-keys,
+  .ki-bar,
+  .ki-keys kbd,
+  .ki-keys kbd.on,
+  .ki-keys kbd.next,
+  .ki-keys.done kbd {
+    animation: none;
+  }
+  .ki-drawer,
+  .ki-drawer.open,
+  :root[data-inspector] :is(.page > main, .page > footer, #top, #drawer, #drawer.open, .ki-bar) {
+    transition: none;
+  }
+  :root[data-inspector] #dock {
+    transition:
+      border-color 0.3s,
+      box-shadow 0.3s;
+  }
+}

@@ -21,6 +21,8 @@ fantome/
   eggs/                  chat easter eggs: Pandora/Jarvis answers (orb cursor, violet accent), TL;DR express visit,
                          mood by the visitor's hour (night z's, wake sparkle), troll captcha on 3 sends in 3 s
   devnote/               easter egg: a console note for developers, linking to the form with a hidden "dev" subject
+  inspector/             easter egg (desktop): the Konami code opens a component picker; a drawer shows the source
+                         (sources.gen.json, from scripts/gen-inspector-sources.ts on predev/prebuild) and live data
 shared/llm/              intent models, tiers, slots                    (phase 3)
 ml/                      training data and trainers                     (phase 3)
 ```

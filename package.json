@@ -3,7 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "predev": "bun scripts/gen-inspector-sources.ts",
     "dev": "next dev",
+    "prebuild": "bun scripts/gen-inspector-sources.ts",
     "build": "next build",
     "start": "next start",
     "lint": "eslint",

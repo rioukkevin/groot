@@ -2,6 +2,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 
 import { Chat } from "./chat/Chat";
 import { DevNote } from "./devnote/DevNote";
+import { Inspector } from "./inspector/Inspector";
 import { Games } from "./games/Games";
 import { strings } from "./i18n";
 import { shot } from "./lib/images";
@@ -64,6 +65,7 @@ export function Fantome({ locale, content }: { locale: Locale; content: SiteCont
       {/* Outside PanelHost: the panel's inert never reaches the chat or the cursor. */}
       <Chat locale={locale} content={content} />
       <DevNote locale={locale} />
+      <Inspector locale={locale} content={content} />
     </div>
   );
 }
