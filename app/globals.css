@@ -104,6 +104,14 @@
 }
 :root[data-theme="light"] { color-scheme: light; }
 :root[data-theme="dark"] { color-scheme: dark; }
+/* The accent fades whenever it changes (Skynet's red, Pandora's violet): its
+   tokens are registered colours, so they can be transitioned, everywhere at once. */
+@property --accent { syntax: "<color>"; inherits: true; initial-value: #d4f53c; }
+@property --on-accent { syntax: "<color>"; inherits: true; initial-value: #1a2000; }
+@property --accent-text { syntax: "<color>"; inherits: true; initial-value: #4a6b00; }
+@property --mark { syntax: "<color>"; inherits: true; initial-value: transparent; }
+:root { transition: --accent 0.6s var(--ease), --on-accent 0.6s var(--ease), --accent-text 0.6s var(--ease), --mark 0.6s var(--ease); }
+@media (prefers-reduced-motion: reduce) { :root { transition: none; } }
 
 /* next/font defines --font-geist* on .fantome, so the stacks are declared there. */
 .fantome {

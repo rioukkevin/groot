@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import { ChoiceGroup } from "./contact/ChoiceGroup";
 import { ScrollFill } from "./ScrollFill";
@@ -10,7 +10,9 @@ import "./contact.css";
 import type { Budget, Field, Kind, Problem, Project, Timing, WorkMode } from "@/lib/contact";
 import type { Locale } from "@/shared/content/locale";
 
-import { BUDGETS, KINDS, PROJECTS, TIMINGS, WORK_MODES, applies, check } from "@/lib/contact";
+import { DEV_ANCHOR } from "@/fantome/devnote/code";
+import { useDevCode } from "@/fantome/devnote/useDevCode";
+import { BUDGETS, KINDS, PROJECTS, TIMINGS, VISIBLE_KINDS, WORK_MODES, applies, check } from "@/lib/contact";
 
 type Status =
   | { s: "idle" }
@@ -43,6 +45,9 @@ const optionsOf = <K extends string>(keys: readonly K[], labels: Record<K, strin
  * question, other), then only the choices that subject calls for, then who and
  * what. Validates with the same `check()` as the server, posts to
  * /api/contact, and says honestly what happened.
+ * Opened from the console's link (`?dev=<code>`, fantome/devnote), it also
+ * offers a dotted "I'm a developer" subject, chosen until another is, and
+ * starts the message with the code.
  */
 export function ContactForm({ locale, email }: { locale: Locale; email: string }) {
   const t = contactStrings(locale);
@@ -50,21 +55,35 @@ export function ContactForm({ locale, email }: { locale: Locale; email: string }
   const [c, setC] = useState<Choices>(NONE);
   const [problems, setProblems] = useState<Partial<Record<Field, Problem>>>({});
   const [status, setStatus] = useState<Status>({ s: "idle" });
+  const code = useDevCode();
+  const kind = c.kind ?? (code ? "dev" : null);
+  const messageRef = useRef<HTMLTextAreaElement>(null);
+  const formShown = status.s !== "sent";
+
+  // The console's code opens the message, the caret after it.
+  useEffect(() => {
+    const box = messageRef.current;
+    if (!code || !box || box.value) return;
+    box.value = t.devCode(code);
+    box.setSelectionRange(box.value.length, box.value.length);
+    // Arrived from the console: the address already brought the form into view.
+    if (window.location.hash === `#${DEV_ANCHOR}`) box.focus({ preventScroll: true });
+  }, [code, formShown, t]);
 
   const set = <K extends keyof Choices>(k: K) => (v: unknown) => {
     setC((prev) => ({ ...prev, [k]: v }));
     setProblems((p) => without(p, k));
   };
   const err = (f: Field) => (problems[f] ? problemText(t, f, problems[f]) : undefined);
-  const has = (choice: "project" | "workMode" | "budget" | "timing") => applies(choice, c.kind);
-  const branch = c.kind === "cdi" || c.kind === "freelance" ? c.kind : null;
+  const has = (choice: "project" | "workMode" | "budget" | "timing") => applies(choice, kind);
+  const branch = kind === "cdi" || kind === "freelance" ? kind : null;
   // The branch on screen: it outlives `branch` while its choices fold away.
   const [shown, setShown] = useState(branch);
   if (branch && branch !== shown) setShown(branch);
   const open = shown ?? branch;
 
   const recap = [
-    c.kind && t.kind[c.kind],
+    kind && t.kind[kind],
     ...(has("project") ? c.project.map((p) => t.project[p]) : []),
     has("workMode") && c.workMode && t.workMode[c.workMode],
     has("budget") && c.budget && t.budget[c.budget],
@@ -77,7 +96,7 @@ export function ContactForm({ locale, email }: { locale: Locale; email: string }
     const data = new FormData(form);
     const field = (k: string) => String(data.get(k) ?? "");
     const body = {
-      kind: c.kind ?? "",
+      kind: kind ?? "",
       name: field("name"),
       email: field("email"),
       company: field("company"),
@@ -157,6 +176,7 @@ export function ContactForm({ locale, email }: { locale: Locale; email: string }
   return (
     <form
       ref={formRef}
+      id={DEV_ANCHOR}
       className="cform"
       data-target="contact-form"
       noValidate
@@ -184,12 +204,12 @@ export function ContactForm({ locale, email }: { locale: Locale; email: string }
           <ChoiceGroup
             name="kind"
             legend={t.groups.kind}
-            options={optionsOf(KINDS, t.kind)}
-            value={c.kind}
+            options={optionsOf(code ? KINDS : VISIBLE_KINDS, t.kind)}
+            value={kind}
             onChange={set("kind")}
             target="contact-kind"
             error={err("kind")}
-            hint={c.kind ? t.kindHint[c.kind] : undefined}
+            hint={kind ? t.kindHint[kind] : undefined}
           />
 
           {open && (
@@ -261,10 +281,11 @@ export function ContactForm({ locale, email }: { locale: Locale; email: string }
             </label>
             <div className={problems.message ? "cbody cfield bad" : "cbody cfield"}>
               <textarea
+                ref={messageRef}
                 id="cf-message"
                 name="message"
                 maxLength={4000}
-                placeholder={t.placeholder[c.kind ?? "other"]}
+                placeholder={t.placeholder[kind ?? "other"]}
                 aria-invalid={problems.message ? true : undefined}
                 aria-describedby={problems.message ? "cf-message-err" : undefined}
               />

@@ -36,6 +36,9 @@
 .chip input[type="checkbox"] + span::before { content: "+"; font-family: var(--mono); color: var(--mute); }
 .chip input[type="checkbox"]:checked + span::before { content: "✓"; color: inherit; }
 .chip input:focus-visible + span { outline: 2px solid var(--accent-text); outline-offset: 3px; }
+/* the subject only the console's link reveals (fantome/devnote): dotted, a secret door */
+.chip[data-target="contact-kind-dev"] span { border-style: dotted; border-color: var(--accent-text); animation: crise 0.4s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.chip[data-target="contact-kind-dev"] input:checked + span { border-color: var(--on-accent); outline: 2px dotted var(--accent-text); outline-offset: 3px; }
 .chint { margin: 0; font-size: 14px; color: var(--mute); animation: crise 0.4s cubic-bezier(0.2, 0.7, 0.2, 1); }
 
 /* text fields */

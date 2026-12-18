@@ -18,6 +18,8 @@ export interface Stage {
   phase(n: number): void;
   /** Project keys in page order (to tell which one the panel shows). */
   projects: string[];
+  /** In a hurry (TL;DR): scroll straight to far sections, no menu. */
+  rush?: boolean;
 }
 
 async function step(g: Gestures, s: Step) {
@@ -50,7 +52,7 @@ async function closeMenu(g: Gestures) {
 export async function reach(g: Gestures, goal: Goal, stage: Stage) {
   // A section this page does not have (yet): skip it rather than open the menu for nothing.
   if (goal.kind === "page" && !find(ref(goal.ref.target))) return;
-  const steps = plan(goal, snapshot(goal, { instant: g.instant, projects: stage.projects }));
+  const steps = plan(goal, snapshot(goal, { instant: g.instant, projects: stage.projects, rush: stage.rush }));
   let opened = false;
   try {
     for (const s of steps) {

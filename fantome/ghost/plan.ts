@@ -78,6 +78,8 @@ export interface Snapshot {
   galleryIndex: number;
   /** Reduced motion: jump instead of travelling. */
   instant: boolean;
+  /** In a hurry (TL;DR): a far section is reached by scrolling straight there, never through the menu. */
+  rush?: boolean;
 }
 
 export type Via = "here" | "near" | "menu" | "panel" | "jump";
@@ -188,7 +190,7 @@ function onPage(target: Ref, section: SectionId | "header", s: Snapshot, rect = 
   if (s.instant) return [{ op: "route", via: "jump" }, { op: "jump", ref: target }];
   const d = distance(rect, s.band);
   if (d === 0) return [{ op: "route", via: "here" }, { op: "move", ref: target }];
-  if (d < NEAR * s.viewportHeight) return [{ op: "route", via: "near" }, { op: "scroll", ref: target }, { op: "move", ref: target }];
+  if (d < NEAR * s.viewportHeight || s.rush) return [{ op: "route", via: "near" }, { op: "scroll", ref: target }, { op: "move", ref: target }];
   const nav = NAV(section);
   const open: Step[] = s.menu.open
     ? []

@@ -23,6 +23,7 @@ const frChat: Chat = {
     idle: "SKYNET",
   },
   tour: "Inspecte ton territoire",
+  tldr: "TL;DR",
   base: [
     "Qui est Kévin ?",
     "Parle-moi de Pandora",
@@ -99,6 +100,7 @@ const enChat: Chat = {
     idle: "SKYNET",
   },
   tour: "Inspect your territory",
+  tldr: "TL;DR",
   base: [
     "Who is Kévin?",
     "Tell me about Pandora",

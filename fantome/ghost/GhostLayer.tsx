@@ -1,5 +1,6 @@
 import "./ghost.css";
 import "./bubble.css";
+import "../eggs/eggs.css";
 
 /**
  * The cursor's markup: the canvas its trail is drawn on (trail.ts), the arrow (a circle on touch), the
@@ -35,6 +36,25 @@ export function GhostLayer({ who }: { who: string }) {
           <use href="#ghost-hand" />
         </svg>
         <span className="finger" />
+        {/* Easter eggs (fantome/eggs/eggs.css): Pandora's orb, the night's z's, the wake-up sparkle. */}
+        <span className="orb">
+          <i />
+          <i />
+          <i />
+        </span>
+        <span className="zzz">
+          <b>z</b>
+          <b>z</b>
+          <b>z</b>
+        </span>
+        <span className="spark">
+          <i />
+          <i />
+          <i />
+          <i />
+          <i />
+          <i />
+        </span>
         <span className="mouse">
           <i />
         </span>

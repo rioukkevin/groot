@@ -1,0 +1,191 @@
+/* The chat's easter eggs on the cursor and the page (fantome/eggs). */
+
+/* Pandora: the accent turns its violet while it answers (pandoraVoice). The
+   accent tokens are registered in app/globals.css, so the change fades. The
+   fill is the orb's violet, deepened to carry white text; the text accent is
+   darker on light, lighter on dark. */
+:root[data-pandora] {
+  --accent: #6b4bff;
+  --on-accent: #ffffff;
+  --accent-text: light-dark(#5534e0, #a996ff);
+  --mark: light-dark(rgb(124 92 255 / 0.24), rgb(124 92 255 / 0.3));
+  --mark-on-accent: rgb(255 255 255 / 0.2);
+}
+
+/* Its orb takes the cursor's place: a dark sphere with three blurred lights
+   turning inside, breathing (from the assistant's design). */
+#ghost .orb {
+  display: none;
+  position: absolute;
+  left: -2px;
+  top: -2px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #1b1446;
+  box-shadow:
+    0 0 18px 3px rgb(124 92 255 / 0.55),
+    inset 0 0 6px rgb(255 255 255 / 0.35);
+  animation: egg-breathe 6s ease-in-out infinite;
+}
+#ghost .orb i {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(4px);
+  animation: egg-spin 16s linear infinite;
+}
+#ghost .orb i:nth-child(1) {
+  inset: -15% 35% 35% -15%;
+  transform-origin: 75% 75%;
+  background: #7c5cff;
+}
+#ghost .orb i:nth-child(2) {
+  inset: 35% -15% -15% 35%;
+  transform-origin: 25% 25%;
+  background: #ff5caa;
+  animation-duration: 6s;
+  animation-direction: reverse;
+}
+#ghost .orb i:nth-child(3) {
+  inset: 25%;
+  transform-origin: 20% 80%;
+  background: #49b6ff;
+  animation-duration: 4s;
+}
+:root[data-pandora] #ghost .orb {
+  display: block;
+}
+:root[data-pandora] #ghost :is(.arrow, .finger, .hand, .mouse) {
+  display: none !important;
+}
+:root[data-pandora] #ghost .pill {
+  left: 32px;
+  top: 22px;
+}
+:root[data-pandora] #ghost.down .orb {
+  transform: scale(0.85);
+}
+@keyframes egg-breathe {
+  50% {
+    transform: scale(1.08);
+  }
+}
+@keyframes egg-spin {
+  to {
+    rotate: 360deg;
+  }
+}
+
+/* Night: the cursor dozes while it waits (little z's rising), and sparkles awake to answer. */
+#ghost .zzz,
+#ghost .spark {
+  display: none;
+  position: absolute;
+  pointer-events: none;
+}
+#ghost[data-mood="night"].idle .zzz {
+  display: block;
+  left: 14px;
+  top: -22px;
+}
+#ghost .zzz b {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  font: 600 12px/1 var(--mono);
+  color: var(--accent-text);
+  opacity: 0;
+  animation: egg-z 2.7s ease-out infinite;
+}
+#ghost .zzz b:nth-child(2) {
+  animation-delay: 0.9s;
+  font-size: 10px;
+}
+#ghost .zzz b:nth-child(3) {
+  animation-delay: 1.8s;
+  font-size: 8px;
+}
+@keyframes egg-z {
+  0% {
+    transform: translate(0, 0);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(14px, -22px);
+    opacity: 0;
+  }
+}
+#ghost.wake .spark {
+  display: block;
+  left: -3px;
+  top: -3px;
+  width: 10px;
+  height: 10px;
+}
+#ghost .spark i {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 3px;
+  height: 9px;
+  margin: -4.5px 0 0 -1.5px;
+  border-radius: 2px;
+  background: var(--accent-text);
+  opacity: 0;
+  transform: rotate(var(--a)) translateY(-4px);
+  animation: egg-spark 0.7s ease-out forwards;
+}
+#ghost .spark i:nth-child(1) {
+  --a: 0deg;
+}
+#ghost .spark i:nth-child(2) {
+  --a: 60deg;
+}
+#ghost .spark i:nth-child(3) {
+  --a: 120deg;
+}
+#ghost .spark i:nth-child(4) {
+  --a: 180deg;
+}
+#ghost .spark i:nth-child(5) {
+  --a: 240deg;
+}
+#ghost .spark i:nth-child(6) {
+  --a: 300deg;
+}
+@keyframes egg-spark {
+  0% {
+    opacity: 1;
+    transform: rotate(var(--a)) translateY(-4px) scaleY(0.4);
+  }
+  100% {
+    opacity: 0;
+    transform: rotate(var(--a)) translateY(-16px) scaleY(1);
+  }
+}
+
+/* TL;DR: the clock in the pilot bar while the express visit runs. */
+#pilot .chrono {
+  margin-left: 8px;
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #ghost .orb,
+  #ghost .orb i,
+  #ghost .zzz b,
+  #ghost .spark i {
+    animation: none;
+  }
+  #ghost .zzz b {
+    opacity: 0.8;
+  }
+  #ghost .zzz b + b {
+    display: none;
+  }
+}

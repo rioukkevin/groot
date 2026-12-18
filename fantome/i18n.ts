@@ -68,6 +68,8 @@ const fr = {
     suggestions: "Suggestions",
     cursor: { look: "IA", click: "clic", mark: "surligne", scroll: "défile", idle: "IA" },
     tour: "Fais-moi visiter",
+    /** The express visit (fantome/eggs/tldr.ts). */
+    tldr: "TL;DR",
     base: [
       "Qui est Kévin ?",
       "Quel est son point fort ?",
@@ -193,6 +195,7 @@ const en: Strings = {
     suggestions: "Suggestions",
     cursor: { look: "AI", click: "click", mark: "highlight", scroll: "scroll", idle: "AI" },
     tour: "Give me the tour",
+    tldr: "TL;DR",
     base: [
       "Who is Kévin?",
       "What's his main strength?",

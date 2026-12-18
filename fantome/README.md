@@ -18,6 +18,9 @@ fantome/
   chat/                  the chat bar, replies, suggestions            (phase 2)
   ghost/                 cursor engine, tours, path planner             (phase 2)
   skynet/                easter egg: "skynet" in the chat, the AI is taken over (red accent, its own voice, Pandora locked)
+  eggs/                  chat easter eggs: Pandora/Jarvis answers (orb cursor, violet accent), TL;DR express visit,
+                         mood by the visitor's hour (night z's, wake sparkle), troll captcha on 3 sends in 3 s
+  devnote/               easter egg: a console note for developers, linking to the form with a hidden "dev" subject
 shared/llm/              intent models, tiers, slots                    (phase 3)
 ml/                      training data and trainers                     (phase 3)
 ```
@@ -51,7 +54,7 @@ is a path a visitor can take by hand. The page must therefore expose:
 | `nim-take-<1\|2\|3>` | in Nim (one row, take 1 to 3, last match loses), the match that takes that many: the last three of the row, only while Nim is shown | takes the matches; like the other moves, a visitor's or the AI's own, so tours leave it alone |
 | `game-restart` | the shown game's "Nouvelle partie" button | starts a new game; whoever did not start the last one starts |
 | `contact`, `email`, `email-copy`, `link-github`, `link-linkedin`, `cv`, `cv-fr`, `cv-en`, `contact-form` | contact block and its parts | copy / open link / open PDF |
-| `contact-kind`, `contact-kind-<cdi\|freelance\|question\|other>` | the form's subject group, one subject chip | the chip checks its radio; CDI and freelance reveal the groups below |
+| `contact-kind`, `contact-kind-<cdi\|freelance\|question\|other\|dev>` | the form's subject group, one subject chip | the chip checks its radio; CDI and freelance reveal the groups below; `dev` exists only with `?dev=<code>` in the address |
 | `contact-project`, `contact-project-<web\|mobile\|architecture\|lead\|other>` | kind of role or project (CDI, freelance only), one chip | toggles its checkbox (several allowed) |
 | `contact-workmode`, `contact-workmode-<onsite\|hybrid\|remote>` | work mode (CDI only), one chip | checks its radio |
 | `contact-budget`, `contact-budget-<lt6k\|6-15k\|15-40k\|gt40k\|unsure>` | budget (freelance only), one chip | checks its radio |
@@ -105,7 +108,7 @@ the scroll cue shows and the run ends with the cursor parked, idle.
 
 The form posts `POST /api/contact` with JSON
 `{ kind, name, email, company?, message, locale, project?, workMode?, budget?, timing?, website }`:
-`kind` is `cdi | freelance | question | other` (required); `project` is a list of
+`kind` is `cdi | freelance | question | other | dev` (required; `dev` is offered only from the console's link); `project` is a list of
 `web | mobile | architecture | lead | other` (CDI and freelance); `workMode` is
 `onsite | hybrid | remote` (CDI); `budget` is `lt6k | 6-15k | 15-40k | gt40k | unsure`
 (freelance); `timing` is `asap | 1-2m | 3-6m | flexible` (CDI and freelance);

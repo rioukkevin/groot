@@ -13,8 +13,14 @@ const MAX_NAME = 200;
 const MAX_MESSAGE = 4000;
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
-/** What the visitor writes about. Decides which other choices apply. */
-export const KINDS = ["cdi", "freelance", "question", "other"] as const;
+/** What the visitor writes about, as the form offers it to everyone. Decides which other choices apply. */
+export const VISIBLE_KINDS = ["cdi", "freelance", "question", "other"] as const;
+/**
+ * Every subject the server accepts: the visible ones, plus `dev`, offered only
+ * to visitors who followed the browser console's link (fantome/devnote). No
+ * other choice applies to it.
+ */
+export const KINDS = [...VISIBLE_KINDS, "dev"] as const;
 /** The kind of work (master's "project" step): a role for a CDI, a project for a mission. Several allowed. */
 export const PROJECTS = ["web", "mobile", "architecture", "lead", "other"] as const;
 /** Where a permanent role is based. */
@@ -139,7 +145,13 @@ export function validate(body: unknown): ContactMessage | { error: string } {
 
 /** English names for the email, keyed like the choices. */
 export const EMAIL_LABELS = {
-  kind: { cdi: "Permanent role (CDI)", freelance: "Freelance mission", question: "Question", other: "Something else" },
+  kind: {
+    cdi: "Permanent role (CDI)",
+    freelance: "Freelance mission",
+    question: "Question",
+    other: "Something else",
+    dev: "Developer (console easter egg)",
+  },
   project: { web: "Web application", mobile: "Mobile app", architecture: "Architecture & consulting", lead: "Team lead", other: "Something else" },
   workMode: { onsite: "On site", hybrid: "Hybrid", remote: "Remote" },
   budget: { lt6k: "Under 6K EUR", "6-15k": "6K to 15K EUR", "15-40k": "15K to 40K EUR", gt40k: "40K+ EUR", unsure: "Not sure yet" },

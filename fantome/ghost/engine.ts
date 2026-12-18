@@ -47,6 +47,8 @@ export interface RunOptions {
    * not take the controls back. For a choreography that only uses `moveTo`.
    */
   anchored?: boolean;
+  /** Time factor for this run's moves and waits: 0.5 plays it twice as fast (TL;DR). Default 1. */
+  pace?: number;
 }
 
 interface Run {
@@ -166,8 +168,11 @@ export class Engine {
     return this.reduce.matches;
   }
 
+  /** The current run's time factor (RunOptions.pace). */
+  pace = 1;
+
   private dur(ms: number) {
-    return this.instant ? 0 : ms;
+    return this.instant ? 0 : ms * this.pace;
   }
 
   /** Moves the cursor; the trail follows unless it is a jump. */
@@ -216,6 +221,7 @@ export class Engine {
     }
     const r: Run = { cancelled: false, parking: false, quiet: !!opts.quiet, park: opts.park !== false, anchored: !!opts.anchored };
     this.run = r;
+    this.pace = opts.pace ?? 1;
     this.frame(r.anchored);
     this.clearHover();
     this.ghost.classList.add("show");
@@ -231,6 +237,7 @@ export class Engine {
     } finally {
       if (this.run === r) {
         this.run = null;
+        this.pace = 1;
         this.end(r, false);
       }
     }
@@ -304,6 +311,7 @@ export class Engine {
 
   /** @internal rAF tween; rejects with Cancelled when `ok()` turns false. */
   tween(ms: number, f: (p: number) => void, ok: () => boolean): Promise<void> {
+    ms *= this.pace;
     return new Promise((res, rej) => {
       if (!ms) {
         f(1);
@@ -628,7 +636,7 @@ export class Gestures {
     const z = rects[rects.length - 1];
     if (!a) return;
     const t = this.e.instant ? 0 : Math.min(1100, 420 + a.width * 0.9);
-    document.documentElement.style.setProperty("--mk", `${t}ms`);
+    document.documentElement.style.setProperty("--mk", `${t * this.e.pace}ms`);
     await this.moveTo(a.left + 2, a.bottom - 4);
     el.classList.add("hl");
     void el.offsetWidth;

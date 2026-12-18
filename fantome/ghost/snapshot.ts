@@ -32,7 +32,10 @@ function roleStates(): Record<string, boolean> {
 /** The menu drawer, by its toggle's aria-expanded. */
 export const menuOpen = (): boolean => find(ref("menu-toggle"))?.getAttribute("aria-expanded") === "true";
 
-export function snapshot(goal: Goal, { instant, projects }: { instant: boolean; projects: string[] }): Snapshot {
+export function snapshot(
+  goal: Goal,
+  { instant, projects, rush }: { instant: boolean; projects: string[]; rush?: boolean },
+): Snapshot {
   const rects: Snapshot["rects"] = {};
   for (const r of refsFor(goal)) rects[refKey(r)] = spanOf(find(r));
   const rates = find(ref("rates")) as HTMLDetailsElement | null;
@@ -47,5 +50,6 @@ export function snapshot(goal: Goal, { instant, projects }: { instant: boolean; 
     menu: { open: menuOpen() },
     galleryIndex: galleryIndex(),
     instant,
+    rush,
   };
 }
