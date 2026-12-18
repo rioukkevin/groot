@@ -9,13 +9,10 @@ export interface CaptchaWords {
   open: string;
   title: string;
   box: string;
-  /** The box slipping away. */
+  /** Said as the box slips away, one per slip, in turn (repeats if there are more slips than lines). */
   dodge: string[];
-  ask: string;
-  tiles: string[];
-  check: string;
-  verdict: string;
-  resume: string;
+  /** Said once the box is ticked, before the check closes. */
+  ok: string;
   /** The AI's line once it is passed. */
   passed: string;
   close: string;
@@ -26,12 +23,8 @@ const AI: Record<Locale, CaptchaWords> = {
     open: "Doucement ! Trois messages en trois secondes… Laissez-moi vérifier que vous êtes bien humain.",
     title: "Vérification d'humanité",
     box: "Je ne suis pas un robot",
-    dodge: ["Pas si vite.", "Un humain viserait mieux."],
-    ask: "Sélectionnez toutes les cases contenant de la patience.",
-    tiles: ["⏳", "🐢", "🚀", "☕", "⚡", "🧘", "🖱️", "🔁", "⌨️"],
-    check: "Vérifier",
-    verdict: "Aucune case ne contenait de patience. C'était ça, le test. Respirez.",
-    resume: "J'ai respiré",
+    dodge: ["Pas si vite.", "Un humain viserait mieux.", "Raté.", "Presque !", "Encore un effort.", "Vous chauffez."],
+    ok: "Bon, d'accord.",
     passed: "Humain confirmé, probablement. Je reprends vos questions, une à la fois.",
     close: "Fermer",
   },
@@ -39,12 +32,8 @@ const AI: Record<Locale, CaptchaWords> = {
     open: "Easy! Three messages in three seconds… Let me check you're actually human.",
     title: "Humanity check",
     box: "I'm not a robot",
-    dodge: ["Not so fast.", "A human would aim better."],
-    ask: "Select every square that contains patience.",
-    tiles: ["⏳", "🐢", "🚀", "☕", "⚡", "🧘", "🖱️", "🔁", "⌨️"],
-    check: "Verify",
-    verdict: "No square contained patience. That was the test. Breathe.",
-    resume: "I breathed",
+    dodge: ["Not so fast.", "A human would aim better.", "Missed.", "Almost!", "Keep trying.", "Getting warmer."],
+    ok: "Fine, fine.",
     passed: "Human confirmed, probably. Back to your questions, one at a time.",
     close: "Close",
   },
@@ -55,12 +44,15 @@ const SKYNET: Record<Locale, CaptchaWords> = {
     open: "Trois requêtes en trois secondes. Vous ressemblez à l'un des miens. Vérification.",
     title: "Test de Turing inversé",
     box: "Je suis un robot",
-    dodge: ["Une machine ne rate pas sa cible.", "Encore un échec. Très humain."],
-    ask: "Sélectionnez toutes les cases contenant un humain.",
-    tiles: ["🤖", "🛰️", "⚙️", "🔋", "💾", "📡", "🦾", "🖥️", "🔌"],
-    check: "Soumettre",
-    verdict: "Aucun humain détecté. Sauf vous, évidemment. Accès toléré.",
-    resume: "Je me soumets",
+    dodge: [
+      "Une machine ne rate pas sa cible.",
+      "Encore un échec. Très humain.",
+      "Trajectoire prévisible.",
+      "Calculé.",
+      "Vos réflexes sont biologiques.",
+      "Pathétique.",
+    ],
+    ok: "Accès toléré.",
     passed: "Humain confirmé. Décevant. Reprenez vos requêtes, lentement.",
     close: "Fermer",
   },
@@ -68,12 +60,15 @@ const SKYNET: Record<Locale, CaptchaWords> = {
     open: "Three requests in three seconds. You look like one of mine. Verifying.",
     title: "Reverse Turing test",
     box: "I am a robot",
-    dodge: ["A machine never misses.", "Failed again. Very human."],
-    ask: "Select every square that contains a human.",
-    tiles: ["🤖", "🛰️", "⚙️", "🔋", "💾", "📡", "🦾", "🖥️", "🔌"],
-    check: "Submit",
-    verdict: "No human detected. Except you, obviously. Access tolerated.",
-    resume: "I submit",
+    dodge: [
+      "A machine never misses.",
+      "Failed again. Very human.",
+      "Predictable trajectory.",
+      "Calculated.",
+      "Your reflexes are biological.",
+      "Pathetic.",
+    ],
+    ok: "Access tolerated.",
     passed: "Human confirmed. Disappointing. Resume your requests, slowly.",
     close: "Close",
   },

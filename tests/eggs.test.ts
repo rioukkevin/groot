@@ -7,6 +7,7 @@
 import { describe, expect, test } from "bun:test";
 
 import { getContent } from "@/content";
+import { CLEARANCE, farSpot, gap, slipsFor } from "@/fantome/eggs/dodge";
 import { moodOf, periodOf } from "@/fantome/eggs/mood";
 import { pandoraLine, pandoraVoice, summons } from "@/fantome/eggs/pandora";
 import { burst, BURST } from "@/fantome/eggs/spam";
@@ -122,12 +123,41 @@ describe("words", () => {
   test("never an em dash", () => {
     for (const w of all) expect(w).not.toContain("—");
   });
-  test("captcha: nine tiles, a dodge line per slip", () => {
+  test("captcha: six slip lines, a line once ticked", () => {
     for (const l of LOCALES)
       for (const sk of [false, true]) {
         const w = captchaWords(l, sk);
-        expect(w.tiles).toHaveLength(9);
-        expect(w.dodge.length).toBeGreaterThan(0);
+        expect(w.dodge).toHaveLength(6);
+        expect(w.ok.length).toBeGreaterThan(0);
       }
+  });
+});
+
+describe("dodge", () => {
+  /** A seeded generator, so the spots are the same every run. */
+  const seeded = (seed: number) => () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
+
+  test("3 to 6 slips", () => {
+    expect(slipsFor(() => 0)).toBe(3);
+    expect(slipsFor(() => 0.999)).toBe(6);
+  });
+  test("lands inside the area, clear of the pointer", () => {
+    const area = { w: 340, h: 170 };
+    const box = { w: 210, h: 48 };
+    const rand = seeded(7);
+    for (let i = 0; i < 200; i++) {
+      const pointer = { x: rand() * area.w, y: rand() * area.h };
+      const p = farSpot(area, box, pointer, rand);
+      expect(p.x).toBeGreaterThanOrEqual(0);
+      expect(p.y).toBeGreaterThanOrEqual(0);
+      expect(p.x + box.w).toBeLessThanOrEqual(area.w);
+      expect(p.y + box.h).toBeLessThanOrEqual(area.h);
+      expect(gap(p, box, pointer)).toBeGreaterThanOrEqual(CLEARANCE);
+    }
+  });
+  test("an area too small for the clearance: the farthest spot tried", () => {
+    const p = farSpot({ w: 60, h: 60 }, { w: 50, h: 50 }, { x: 0, y: 0 }, seeded(3));
+    expect(p.x + p.y).toBeGreaterThan(0);
+    expect(gap({ x: 10, y: 10 }, { w: 5, h: 5 }, { x: 12, y: 12 })).toBe(0);
   });
 });
